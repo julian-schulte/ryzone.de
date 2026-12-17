@@ -6,11 +6,9 @@
   place-items: center;
   background: radial-gradient(
     ellipse 70% 60% at 50% 45%,
-    rgba(22, 26, 22, 0.97) 0%,
-    rgba(13, 14, 13, 0.99) 100%
+    #161a16 0%,
+    #0d0e0d 100%
   );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   opacity: 1;
   transition:
     opacity 420ms var(--ease-expo),

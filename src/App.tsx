@@ -22,13 +22,52 @@ const ContactSection = lazy(() =>
   import('./components/ContactSection').then((m) => ({ default: m.ContactSection })),
 );
 
-type LoadingStage = 'hexagon' | 'skeleton' | 'ready';
+type PreviewLoadingMode = 'hexagon' | 'skeleton' | null;
 
-function getPreviewLoadingMode(): 'hexagon' | 'skeleton' | null {
+function getPreviewLoadingMode(): PreviewLoadingMode {
   if (typeof window === 'undefined') return null;
   const mode = new URLSearchParams(window.location.search).get('loading');
   if (mode === 'hexagon' || mode === 'skeleton') return mode;
   return null;
+}
+
+function dismissBootLoader(immediate: boolean): () => void {
+  if (typeof document === 'undefined') return () => {};
+  const bootLoader = document.getElementById('boot-loader');
+  if (!bootLoader) return () => {};
+
+  const prefersReduced =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const inner = bootLoader.querySelector<HTMLElement>('.boot-loader-inner');
+  const innerOpacity = inner ? parseFloat(window.getComputedStyle(inner).opacity) : 0;
+
+  if (immediate || prefersReduced || innerOpacity < 0.05) {
+    bootLoader.remove();
+    return () => {};
+  }
+
+  let removed = false;
+  const remove = () => {
+    if (removed) return;
+    removed = true;
+    bootLoader.remove();
+  };
+
+  const onTransitionEnd = (event: TransitionEvent) => {
+    if (event.target === bootLoader && event.propertyName === 'opacity') {
+      remove();
+    }
+  };
+
+  bootLoader.addEventListener('transitionend', onTransitionEnd);
+  bootLoader.classList.add('is-exiting');
+  const fallbackTimer = window.setTimeout(remove, 360);
+
+  return () => {
+    bootLoader.removeEventListener('transitionend', onTransitionEnd);
+    window.clearTimeout(fallbackTimer);
+  };
 }
 
 export function App() {
@@ -36,73 +75,49 @@ export function App() {
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
 
   const previewMode = getPreviewLoadingMode();
-  const [stage, setStage] = useState<LoadingStage>(() => {
-    if (previewMode) return previewMode;
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return 'ready';
-    }
-    return 'hexagon';
-  });
-  const [loaderExiting, setLoaderExiting] = useState(false);
 
-  // Stage 1: Initial Hexagon Loader -> fade out -> switch to Skeleton stage
   useEffect(() => {
-    if (previewMode || stage !== 'hexagon') return;
+    if (previewMode) {
+      return dismissBootLoader(true);
+    }
 
     let active = true;
-    const minBeatMs = 380;
-    const startedAt = performance.now();
+    let cleanupDismiss: (() => void) | undefined;
+    let onWindowLoad: (() => void) | undefined;
+    let safetyTimer: number | undefined;
 
-    const fontsOrTimeout = Promise.race([
-      typeof document !== 'undefined' && 'fonts' in document
-        ? document.fonts.ready.catch(() => undefined)
-        : Promise.resolve(),
-      new Promise<void>((resolve) => window.setTimeout(resolve, 1000)),
-    ]);
+    const windowLoaded =
+      document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise<void>((resolve) => {
+            onWindowLoad = () => resolve();
+            window.addEventListener('load', onWindowLoad, { once: true });
+          });
 
-    let exitTimer: number | undefined;
-    let nextStageTimer: number | undefined;
+    const fontsReady =
+      'fonts' in document
+        ? document.fonts.ready.then(() => undefined, () => undefined)
+        : Promise.resolve();
 
-    fontsOrTimeout.then(() => {
+    const safetyTimeout = new Promise<void>((resolve) => {
+      safetyTimer = window.setTimeout(resolve, 3000);
+    });
+
+    Promise.race([Promise.all([windowLoaded, fontsReady]), safetyTimeout]).then(() => {
       if (!active) return;
-      const remaining = Math.max(0, minBeatMs - (performance.now() - startedAt));
-
-      exitTimer = window.setTimeout(() => {
-        if (!active) return;
-        setLoaderExiting(true);
-
-        nextStageTimer = window.setTimeout(() => {
-          if (!active) return;
-          setStage('skeleton');
-        }, 260);
-      }, remaining);
+      cleanupDismiss = dismissBootLoader(false);
     });
 
     return () => {
       active = false;
-      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
-      if (nextStageTimer !== undefined) window.clearTimeout(nextStageTimer);
+      if (onWindowLoad) window.removeEventListener('load', onWindowLoad);
+      if (safetyTimer !== undefined) window.clearTimeout(safetyTimer);
+      cleanupDismiss?.();
     };
-  }, [previewMode, stage]);
+  }, [previewMode]);
 
-  // Stage 2: Smooth Skeleton handoff -> reveal real lazy-loaded sections
-  useEffect(() => {
-    if (previewMode || stage !== 'skeleton') return;
-
-    const readyTimer = window.setTimeout(() => {
-      setStage('ready');
-    }, 240);
-
-    return () => {
-      window.clearTimeout(readyTimer);
-    };
-  }, [previewMode, stage]);
-
-  const showHexLoader = stage === 'hexagon';
-  const showSkeletons = stage === 'skeleton';
+  const showPreviewHexLoader = previewMode === 'hexagon';
+  const showPreviewSkeletons = previewMode === 'skeleton';
 
   return (
     <>
@@ -112,14 +127,14 @@ export function App() {
 
       <LiquidBackdrop />
 
-      {showHexLoader && <PageLoader exiting={loaderExiting} />}
+      {showPreviewHexLoader && <PageLoader exiting={false} />}
 
       <Header />
 
       <main id="main-content">
-        <Hero isLoading={showSkeletons} />
+        <Hero isLoading={showPreviewSkeletons} />
 
-        {showSkeletons ? (
+        {showPreviewSkeletons ? (
           <>
             <HubGridSkeleton />
             <AboutSkeleton />
