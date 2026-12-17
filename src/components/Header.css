@@ -107,6 +107,61 @@
   gap: 0.65rem;
 }
 
+.lang-toggle {
+  display: none;
+  align-items: center;
+  padding: 3px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background: rgba(26, 26, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+@media (min-width: 540px) {
+  .lang-toggle {
+    display: inline-flex;
+  }
+}
+
+.lang-toggle-mobile {
+  display: inline-flex;
+  height: 36px;
+}
+
+.lang-btn {
+  height: 100%;
+  padding: 0 0.62rem;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ry-ink-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo);
+}
+
+.lang-btn:hover {
+  color: var(--ry-ink-primary);
+}
+
+.lang-btn.is-active {
+  background: rgba(0, 254, 0, 0.15);
+  color: var(--ry-green);
+}
+
+.mobile-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
 .subdomain-switcher {
   position: relative;
 }

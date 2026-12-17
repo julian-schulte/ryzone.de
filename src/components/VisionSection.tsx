@@ -1,17 +1,31 @@
 import { Camera } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useReveal } from '../hooks/useReveal';
 import './VisionSection.css';
 
-const PROFILE_FACTS = [
-  { label: 'Name', value: 'Julian (RYZO)' },
-  { label: 'Bereiche', value: 'Code, Hardware, 3D-Druck, Design, Audio & Gaming' },
-  { label: 'Werkbank', value: 'Editor, CAD, 3D-Drucker, Homelab & DAW' },
-  { label: 'Standort', value: '[Ort ergänzen]' },
-  { label: 'Aktuell', value: '[Aktuelles Projekt ergänzen]' },
-];
-
 export function VisionSection() {
+  const { t } = useTranslation();
   const { ref, ready, visible } = useReveal<HTMLElement>(0.15);
+
+  const profileFacts = [
+    { label: t('name', 'Name'), value: 'Julian (RYZO)' },
+    {
+      label: t('bereiche', 'Bereiche'),
+      value: t('profileAreasValue', 'Code, Hardware, 3D-Druck, Design, Audio & Gaming'),
+    },
+    {
+      label: t('werkbank', 'Werkbank'),
+      value: t('profileWorkbenchValue', 'Editor, CAD, 3D-Drucker, Homelab & DAW'),
+    },
+    {
+      label: t('standort', 'Standort'),
+      value: t('profileLocationValue', '[Ort ergänzen]'),
+    },
+    {
+      label: t('aktuell', 'Aktuell'),
+      value: t('profileCurrentValue', '[Aktuelles Projekt ergänzen]'),
+    },
+  ];
 
   return (
     <section
@@ -23,9 +37,15 @@ export function VisionSection() {
       aria-labelledby="about-heading"
     >
       <div className="container about-grid">
-        {/* Portrait Placeholder Frame (ready to swap with real photo) */}
         <div className="about-portrait glass-panel">
-          <div className="portrait-frame" role="img" aria-label="Platzhalter für ein Portraitfoto von RYZO">
+          <div
+            className="portrait-frame"
+            role="img"
+            aria-label={t(
+              'platzhalterFurEinPortraitfotoVonRyzo',
+              'Platzhalter für ein Portraitfoto von RYZO',
+            )}
+          >
             <svg
               className="portrait-blueprint"
               viewBox="0 0 320 400"
@@ -61,34 +81,38 @@ export function VisionSection() {
                 <Camera size={24} strokeWidth={1.75} aria-hidden="true" />
               </span>
               <span className="display-heading portrait-placeholder-title">
-                FOTO-PLATZHALTER
+                {t('fotoplatzhalter', 'FOTO-PLATZHALTER')}
               </span>
               <span className="portrait-placeholder-sub">
-                4:5 Portrait von Julian / RYZO
+                {t('portraitVonJulianRyzo', '4:5 Portrait von Julian / RYZO')}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Bio & Steckbrief */}
         <div className="about-content">
           <h2 id="about-heading" className="display-heading about-title">
-            ÜBER RYZO
+            {t('uberRyzo', 'ÜBER RYZO')}
           </h2>
 
           <p className="about-lead">
-            Hinter RYZO steckt Julian. Was als einzelnes Hobby gestartet ist, hat sich über
-            die Jahre auf sechs eigene Themenfelder verteilt, die am Schreibtisch oft
-            direkt ineinandergreifen.
+            {t(
+              'hinterRyzoStecktJulianWasAlsEinzelnes',
+              'Hinter RYZO steckt Julian. Was als einzelnes Hobby gestartet ist, hat sich über die Jahre auf sechs eigene Themenfelder verteilt, die am Schreibtisch oft direkt ineinandergreifen.',
+            )}
           </p>
 
           <p className="about-body">
-            Ein Gehäuse entsteht im CAD und landet auf dem 3D-Drucker, die Steuerung läuft
-            auf einem Mikrocontroller im Heimnetz, und Musik, Schnitt oder Gameplay-Clips
-            entstehen direkt nebenan.
+            {t(
+              'einGehauseEntstehtImCadUndLandetAufDem',
+              'Ein Gehäuse entsteht im CAD und landet auf dem 3D-Drucker, die Steuerung läuft auf einem Mikrocontroller im Heimnetz, und Musik, Schnitt oder Gameplay-Clips entstehen direkt nebenan.',
+            )}
           </p>
 
-          <div className="profile-card glass-panel" aria-label="Steckbrief von RYZO">
+          <div
+            className="profile-card glass-panel"
+            aria-label={t('steckbriefVonRyzo', 'Steckbrief von RYZO')}
+          >
             <div className="profile-card-head">
               <img
                 src="./brand/ryzone-ico-green.svg"
@@ -97,11 +121,13 @@ export function VisionSection() {
                 height={22}
                 aria-hidden="true"
               />
-              <span className="display-heading profile-card-title">STECKBRIEF</span>
+              <span className="display-heading profile-card-title">
+                {t('steckbrief', 'STECKBRIEF')}
+              </span>
             </div>
 
             <dl className="profile-list">
-              {PROFILE_FACTS.map((fact) => (
+              {profileFacts.map((fact) => (
                 <div key={fact.label} className="profile-row">
                   <dt className="profile-label">{fact.label}</dt>
                   <dd className="profile-value">{fact.value}</dd>

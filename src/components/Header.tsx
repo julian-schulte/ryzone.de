@@ -1,20 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { ZONES } from '../data/zones';
 import { ZoneIcon } from './ZoneIcon';
 import './Header.css';
 
-const NAV_LINKS = [
-  { href: '#hub', label: 'Hub' },
-  { href: '#ueber', label: 'Über RYZO' },
-  { href: '#kontakt', label: 'Kontakt' },
+const LANGUAGE_OPTIONS: ReadonlyArray<{ code: 'de' | 'en'; label: string }> = [
+  { code: 'de', label: 'DE' },
+  { code: 'en', label: 'EN' },
 ];
 
 export function Header() {
+  const { t, i18n } = useTranslation();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const switcherRef = useRef<HTMLDivElement | null>(null);
+
+  const activeLang = (i18n.resolvedLanguage || i18n.language || 'de')
+    .toLowerCase()
+    .startsWith('en')
+    ? 'en'
+    : 'de';
+
+  const navLinks = [
+    { href: '#hub', label: t('hub', 'Hub') },
+    { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
+    { href: '#kontakt', label: t('kontakt', 'Kontakt') },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -43,28 +56,32 @@ export function Header() {
     };
   }, []);
 
+  const switchLanguage = (lng: 'de' | 'en') => {
+    void i18n.changeLanguage(lng);
+  };
+
   return (
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand-link" aria-label="RYZONE Hub Startseite">
+        <a href="#top" className="brand-link" aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}>
           <img
             src="./brand/ryzone-full-white.svg"
-            alt="RYZONE"
+            alt={t('ryzone', 'RYZONE')}
             width={156}
             height={45}
             className="brand-logo-full"
           />
           <img
             src="./brand/ryzone-ico-green.svg"
-            alt="RYZONE"
+            alt={t('ryzone', 'RYZONE')}
             width={34}
             height={34}
             className="brand-logo-compact"
           />
         </a>
 
-        <nav className="header-nav" aria-label="Hauptnavigation">
-          {NAV_LINKS.map((link) => (
+        <nav className="header-nav" aria-label={t('hauptnavigation', 'Hauptnavigation')}>
+          {navLinks.map((link) => (
             <a key={link.href} href={link.href} className="header-nav-link">
               {link.label}
             </a>
@@ -72,6 +89,24 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          <div
+            className="lang-toggle"
+            role="group"
+            aria-label={t('spracheWahlen', 'Sprache wählen')}
+          >
+            {LANGUAGE_OPTIONS.map((opt) => (
+              <button
+                key={opt.code}
+                type="button"
+                className={`lang-btn${activeLang === opt.code ? ' is-active' : ''}`}
+                aria-pressed={activeLang === opt.code}
+                onClick={() => switchLanguage(opt.code)}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
           <div className="subdomain-switcher" ref={switcherRef}>
             <button
               type="button"
@@ -81,7 +116,7 @@ export function Header() {
               aria-controls="zone-switcher-menu"
               onClick={() => setSwitcherOpen((prev) => !prev)}
             >
-              <span>RYZONES</span>
+              <span>{t('ryzones', 'RYZONES')}</span>
               <ChevronDown size={16} strokeWidth={2} className="switcher-chevron" aria-hidden="true" />
             </button>
 
@@ -90,7 +125,7 @@ export function Header() {
                 id="zone-switcher-menu"
                 role="menu"
                 className="switcher-popover"
-                aria-label="Direkt zu den RYZONES wechseln"
+                aria-label={t('direktZuDenRyzonesWechseln', 'Direkt zu den RYZONES wechseln')}
               >
                 {ZONES.map((item) => (
                   <a
@@ -121,7 +156,7 @@ export function Header() {
             className="mobile-menu-toggle"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            aria-label={mobileOpen ? 'Menü schließen' : 'Menü öffnen'}
+            aria-label={mobileOpen ? t('menuSchlieen', 'Menü schließen') : t('menuOffnen', 'Menü öffnen')}
             onClick={() => setMobileOpen((prev) => !prev)}
           >
             {mobileOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
@@ -132,20 +167,40 @@ export function Header() {
       {mobileOpen && (
         <div id="mobile-nav-drawer" className="mobile-drawer">
           <div className="container mobile-drawer-inner">
-            <nav className="mobile-anchor-list" aria-label="Mobile Navigation">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="mobile-anchor-link"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
+            <div className="mobile-top-row">
+              <nav className="mobile-anchor-list" aria-label={t('mobileNavigation', 'Mobile Navigation')}>
+                {navLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="mobile-anchor-link"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
 
-            <div className="mobile-subdomain-list" aria-label="Alle RYZONES">
+              <div
+                className="lang-toggle lang-toggle-mobile"
+                role="group"
+                aria-label={t('spracheWahlen', 'Sprache wählen')}
+              >
+                {LANGUAGE_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.code}
+                    type="button"
+                    className={`lang-btn${activeLang === opt.code ? ' is-active' : ''}`}
+                    aria-pressed={activeLang === opt.code}
+                    onClick={() => switchLanguage(opt.code)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mobile-subdomain-list" aria-label={t('alleRyzones', 'Alle RYZONES')}>
               {ZONES.map((item) => (
                 <a
                   key={item.id}

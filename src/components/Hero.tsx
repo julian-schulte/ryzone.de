@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { ZONES, type ZoneItem } from '../data/zones';
 import { ZoneIcon } from './ZoneIcon';
 import './Hero.css';
+import { useTranslation, Trans } from 'react-i18next'
 
 const CX = 300;
 const CY = 300;
@@ -85,6 +86,7 @@ const INNER_HEX_POINTS = Array.from({ length: 6 }, (_, i) => {
 }).join(' ');
 
 export function Hero() {
+  const { t, i18n } = useTranslation();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeZone = activeIndex !== null ? hexZones[activeIndex] : null;
@@ -107,10 +109,10 @@ export function Hero() {
     const ro = new ResizeObserver(updateHeight);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [activeIndex]);
+  }, [activeIndex, i18n.resolvedLanguage]);
 
   return (
-    <section id="top" className="hero-section" aria-label="RYZONE Hub Startbereich">
+    <section id="top" className="hero-section" aria-label={t('ryzoneHubStartbereich', 'RYZONE Hub Startbereich')}>
       {/* Dynamic Blueprint Backdrop seamlessly fading out into the main page */}
       <div className="hero-blueprint-backdrop" aria-hidden="true">
         <div className="hero-blueprint-grid" />
@@ -120,7 +122,7 @@ export function Hero() {
       <div className="container hero-grid">
         <div className="hero-copy">
           <h1 className="display-heading hero-title">
-            RYZONE<span className="hero-title-accent">.DE</span>
+            <Trans i18nKey="ryzonede">RYZONE<span className="hero-title-accent">.DE</span></Trans>
           </h1>
 
           {/* Smooth Height-Animated Preview Card synced with Hexagon Hover / Focus */}
@@ -158,12 +160,11 @@ export function Hero() {
                   <>
                     <div className="preview-head">
                       <span className="preview-host preview-host-accent">
-                        Zentraler Hub für alle RYZONES
+                        {t('zentralerHubFurAlleRyzones', 'Zentraler Hub für alle RYZONES')}
                       </span>
                     </div>
                     <p className="preview-summary">
-                      Wähle eine der sechs Ecken im Hexagon, um eine Vorschau zu sehen
-                      oder direkt in die jeweilige Zone zu springen.
+                      {t('wahleEineDerSechsEckenImHexagonUmEine', 'Wähle eine der sechs Ecken im Hexagon, um eine Vorschau zu sehen oder direkt in die jeweilige Zone zu springen.')}
                     </p>
                     <div className="preview-tags">
                       {hexZones.map((zone, idx) => (
@@ -188,11 +189,11 @@ export function Hero() {
 
           <div className="hero-cta-row">
             <a href="#hub" className="btn-primary">
-              <span>Mehr erfahren</span>
+              <span>{t('mehrErfahren', 'Mehr erfahren')}</span>
               <ArrowDown size={17} strokeWidth={2.2} aria-hidden="true" />
             </a>
             <a href="#ueber" className="btn-glass">
-              <span>Über RYZO</span>
+              <span>{t('uberRyzo2', 'Über RYZO')}</span>
             </a>
           </div>
         </div>
@@ -208,7 +209,7 @@ export function Hero() {
             viewBox="0 0 600 600"
             className="hero-hex-svg"
             role="img"
-            aria-label="Interaktives RYZONE Hexagon mit sechs Zonen"
+            aria-label={t('interaktivesRyzoneHexagonMitSechsZonen', 'Interaktives RYZONE Hexagon mit sechs Zonen')}
           >
             <defs>
               <radialGradient id="hexSectorGlow" cx="50%" cy="50%" r="55%">
@@ -267,7 +268,7 @@ export function Hero() {
                   href={zone.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${zone.shortLabel} (${zone.host}) öffnen`}
+                  aria-label={t('shortLabelHostOffnen', '{{shortLabel}} ({{host}}) öffnen', { shortLabel: zone.shortLabel, host: zone.host })}
                   className={`hex-sector-link${isActive ? ' is-active' : ''}`}
                   onMouseEnter={() => setActiveIndex(i)}
                   onFocus={() => setActiveIndex(i)}
@@ -336,7 +337,7 @@ export function Hero() {
                 onMouseEnter={() => setActiveIndex(i)}
                 onFocus={() => setActiveIndex(i)}
                 onBlur={() => setActiveIndex((prev) => (prev === i ? null : prev))}
-                aria-label={`${zone.title} auf ${zone.host} öffnen`}
+                aria-label={t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', { title: zone.title, host: zone.host })}
               >
                 <span className="hex-node-icon">
                   <ZoneIcon name={zone.icon} size={16} />

@@ -1,3 +1,5 @@
+import i18next from 'i18next';
+
 export type ZoneIconKey =
   | 'code'
   | 'cpu'
@@ -43,90 +45,210 @@ export const ZONES: ZoneItem[] = [
     host: 'dev.ryzone.de',
     url: 'https://dev.ryzone.de',
     shortLabel: 'Dev',
-    title: 'Software & Code',
-    summary:
-      'Eigene Programme, Web-Apps, kleine Helfer für die Kommandozeile und laufende Code-Experimente.',
-    compactDetail: 'Skripte, Web-Apps und kleine Tools für wiederkehrende Aufgaben.',
-    tags: ['Software', 'Web-Apps', 'CLI-Tools', 'Code'],
+    get title() {
+      return i18next.t('softwareCode', 'Software & Code');
+    },
+    get summary() {
+      return i18next.t(
+        'eigeneProgrammeWebappsKleineHelferFurDie',
+        'Eigene Programme, Web-Apps, kleine Helfer für die Kommandozeile und laufende Code-Experimente.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'skripteWebappsUndKleineToolsFur',
+        'Skripte, Web-Apps und kleine Tools für wiederkehrende Aufgaben.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tagSoftware', 'Software'),
+        i18next.t('tagWebApps', 'Web-Apps'),
+        i18next.t('tagCliTools', 'CLI-Tools'),
+        i18next.t('tagCode', 'Code'),
+      ];
+    },
     icon: 'code',
     span: 'wide',
     backdrop: 'code-grid',
-    ctaLabel: 'Zu dev.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'dev.ryzone.de' });
+    },
   },
   {
     id: 'tech',
     host: 'tech.ryzone.de',
     url: 'https://tech.ryzone.de',
     shortLabel: 'Tech',
-    title: 'Hardware & Smart Home',
-    summary:
-      'Heimnetzwerk, Smart-Home-Steuerung, Server-Setups und selbst gebaute Elektronik-Schaltungen.',
-    compactDetail: 'Sensoren, Homelab, Heimnetz und eigene Platinen.',
-    tags: ['Smart Home', 'Netzwerk', 'Homelab', 'Elektronik'],
+    get title() {
+      return i18next.t('hardwareSmartHome', 'Hardware & Smart Home');
+    },
+    get summary() {
+      return i18next.t(
+        'heimnetzwerkSmarthomesteuerung',
+        'Heimnetzwerk, Smart-Home-Steuerung, Server-Setups und selbst gebaute Elektronik-Schaltungen.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'sensorenHomelabHeimnetzUndEigenePlatinen',
+        'Sensoren, Homelab, Heimnetz und eigene Platinen.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tagSmartHome', 'Smart Home'),
+        i18next.t('tagNetzwerk', 'Netzwerk'),
+        i18next.t('tagHomelab', 'Homelab'),
+        i18next.t('tagElektronik', 'Elektronik'),
+      ];
+    },
     icon: 'cpu',
     span: 'compact',
     backdrop: 'tech-grid',
-    ctaLabel: 'Zu tech.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'tech.ryzone.de' });
+    },
   },
   {
     id: 'prints',
     host: 'prints.ryzone.de',
     url: 'https://prints.ryzone.de',
     shortLabel: 'Prints',
-    title: '3D-Druck & CAD',
-    summary:
-      'Eigene CAD-Konstruktionen, Ersatzteile, Halterungen und gedruckte Alltagshelfer direkt aus dem Drucker.',
-    compactDetail: 'Passgenaue Gehäuse, Halterungen und funktionale Druckteile.',
-    tags: ['3D-Druck', 'CAD', 'Bauteile', 'Prototypen'],
+    get title() {
+      return i18next.t('3ddruckCad', '3D-Druck & CAD');
+    },
+    get summary() {
+      return i18next.t(
+        'eigeneCadkonstruktionenErsatzteile',
+        'Eigene CAD-Konstruktionen, Ersatzteile, Halterungen und gedruckte Alltagshelfer direkt aus dem Drucker.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'passgenaueGehauseHalterungenUnd',
+        'Passgenaue Gehäuse, Halterungen und funktionale Druckteile.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tag3dDruck', '3D-Druck'),
+        i18next.t('tagCad', 'CAD'),
+        i18next.t('tagBauteile', 'Bauteile'),
+        i18next.t('tagPrototypen', 'Prototypen'),
+      ];
+    },
     icon: 'box',
     span: 'compact',
     backdrop: 'prints-grid',
-    ctaLabel: 'Zu prints.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'prints.ryzone.de' });
+    },
   },
   {
     id: 'design',
     host: 'design.ryzone.de',
     url: 'https://design.ryzone.de',
     shortLabel: 'Design',
-    title: 'Design & Visuals',
-    summary:
-      'Grafik, Video-Schnitt, 3D-Renderings, Interface-Entwürfe und visuelle Gestaltung für eigene Projekte.',
-    compactDetail: 'Grafik, Video, 3D-Visuals und saubere Gestaltung.',
-    tags: ['Grafik', 'Video', '3D-Visuals', 'UI-Design'],
+    get title() {
+      return i18next.t('designVisuals', 'Design & Visuals');
+    },
+    get summary() {
+      return i18next.t(
+        'grafikVideoschnitt3drenderings',
+        'Grafik, Video-Schnitt, 3D-Renderings, Interface-Entwürfe und visuelle Gestaltung für eigene Projekte.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'grafikVideo3dvisualsUndSaubereGestaltung',
+        'Grafik, Video, 3D-Visuals und saubere Gestaltung.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tagGrafik', 'Grafik'),
+        i18next.t('tagVideo', 'Video'),
+        i18next.t('tag3dVisuals', '3D-Visuals'),
+        i18next.t('tagUiDesign', 'UI-Design'),
+      ];
+    },
     icon: 'design',
     span: 'wide',
     backdrop: 'design-grid',
-    ctaLabel: 'Zu design.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'design.ryzone.de' });
+    },
   },
   {
     id: 'audio',
     host: 'audio.ryzone.de',
     url: 'https://audio.ryzone.de',
     shortLabel: 'Audio',
-    title: 'Musik & Sounddesign',
-    summary:
-      'Eigene Tracks aus der DAW, Beats, Synthesizer-Experimente, Mixing und Sounddesign für Videos.',
-    compactDetail: 'Tracks, Beats, Synths und eigenes Sounddesign.',
-    tags: ['Musikproduktion', 'Sounddesign', 'DAW', 'Mixing'],
+    get title() {
+      return i18next.t('musikSounddesign', 'Musik & Sounddesign');
+    },
+    get summary() {
+      return i18next.t(
+        'eigeneTracksAusDerDawBeats',
+        'Eigene Tracks aus der DAW, Beats, Synthesizer-Experimente, Mixing und Sounddesign für Videos.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'tracksBeatsSynthsUndEigenesSounddesign',
+        'Tracks, Beats, Synths und eigenes Sounddesign.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tagMusikproduktion', 'Musikproduktion'),
+        i18next.t('tagSounddesign', 'Sounddesign'),
+        i18next.t('tagDaw', 'DAW'),
+        i18next.t('tagMixing', 'Mixing'),
+      ];
+    },
     icon: 'audio',
     span: 'wide',
     backdrop: 'waveform',
-    ctaLabel: 'Zu audio.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'audio.ryzone.de' });
+    },
   },
   {
     id: 'gaming',
     host: 'gaming.ryzone.de',
     url: 'https://gaming.ryzone.de',
     shortLabel: 'Gaming',
-    title: 'Gaming & Setups',
-    summary:
-      'Lieblingsspiele, Custom-Peripherie, Mods, Clips und kleine Experimente rund ums Gaming-Setup.',
-    compactDetail: 'Games, Mods, Peripherie-Mods und eigene Clips.',
-    tags: ['Gaming', 'Setups', 'Mods', 'Clips'],
+    get title() {
+      return i18next.t('gamingSetups', 'Gaming & Setups');
+    },
+    get summary() {
+      return i18next.t(
+        'lieblingsspieleCustomperipherieModsClips',
+        'Lieblingsspiele, Custom-Peripherie, Mods, Clips und kleine Experimente rund ums Gaming-Setup.',
+      );
+    },
+    get compactDetail() {
+      return i18next.t(
+        'gamesModsPeripheriemodsUndEigeneClips',
+        'Games, Mods, Peripherie-Mods und eigene Clips.',
+      );
+    },
+    get tags() {
+      return [
+        i18next.t('tagGaming', 'Gaming'),
+        i18next.t('tagSetups', 'Setups'),
+        i18next.t('tagMods', 'Mods'),
+        i18next.t('tagClips', 'Clips'),
+      ];
+    },
     icon: 'gaming',
     span: 'compact',
     backdrop: 'gaming-grid',
-    ctaLabel: 'Zu gaming.ryzone.de',
+    get ctaLabel() {
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'gaming.ryzone.de' });
+    },
   },
 ];
 
@@ -137,8 +259,32 @@ export interface SocialLink {
 }
 
 export const SOCIAL_LINKS: SocialLink[] = [
-  { id: 'github', label: 'GitHub', href: 'https://github.com/julian-schulte' },
-  { id: 'youtube', label: 'YouTube', href: 'https://youtube.com' },
-  { id: 'instagram', label: 'Instagram', href: 'https://instagram.com' },
-  { id: 'mail', label: 'E-Mail', href: 'mailto:hi@ryzone.de' },
+  {
+    id: 'github',
+    get label() {
+      return i18next.t('github', 'GitHub');
+    },
+    href: 'https://github.com/julian-schulte',
+  },
+  {
+    id: 'youtube',
+    get label() {
+      return i18next.t('youtube', 'YouTube');
+    },
+    href: 'https://youtube.com',
+  },
+  {
+    id: 'instagram',
+    get label() {
+      return i18next.t('instagram', 'Instagram');
+    },
+    href: 'https://instagram.com',
+  },
+  {
+    id: 'mail',
+    get label() {
+      return i18next.t('email', 'E-Mail');
+    },
+    href: 'mailto:hi@ryzone.de',
+  },
 ];

@@ -11,7 +11,8 @@ Central hub for all **RYZONES**. Connects six separate project zones from a sing
 
 ## Structure & Features
 
-- **Header**: Sticky glass navigation bar with the RYZONE logo, section anchor links (`Hub`, `Über RYZO`, `Kontakt`), and a direct `RYZONES` switcher menu.
+- **Header**: Sticky glass navigation bar with the RYZONE logo, section anchor links (`Hub`, `Über RYZO`, `Kontakt`), a `DE / EN` language toggle, and a direct `RYZONES` switcher menu.
+- **Localization (`i18next`)**: Automatic browser language detection (`de` and `en`) with manual switching persisted in `localStorage` and local JSON catalogs under `src/locales/`.
 - **Interactive Hexagon Hero**: Each of the six hexagon corners maps to one zone. Hovering highlights the corner, its sector, and the matching blueprint axis while updating the preview card smoothly without layout jumps. Clicking opens the selected zone directly.
 - **RYZONE Hub**: Six modular frosted-glass cards with technical blueprint vector backdrops and a cursor-localized 3D lift hover effect.
 - **About RYZO**: Elevated dark band with a 4:5 portrait placeholder and a compact profile summary.
@@ -28,6 +29,8 @@ public/
   brand/                    RYZONE SVG logos (full lockup and icon mark)
 src/
   App.tsx                   Main page composition
+  i18n.ts                   i18next setup with browser language detection (de / en)
+  locales/                  Translation JSON files (de, en)
   data/zones.ts             Central configuration for all RYZONES and social links
   components/               UI sections (Header, Hero, HubGrid, VisionSection, ContactSection, Footer)
   styles/                   Central color, typography, and layout tokens (Teko & Inter)

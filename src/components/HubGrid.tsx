@@ -2,8 +2,10 @@ import { ZONES } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
 import { ZoneCard } from './ZoneCard';
 import './SubdomainPortal.css';
+import { useTranslation } from 'react-i18next'
 
 export function HubGrid() {
+  const { t } = useTranslation()
   const { ref, ready, visible } = useReveal<HTMLDivElement>(0.15);
 
   return (
@@ -16,11 +18,10 @@ export function HubGrid() {
           data-visible={visible || undefined}
         >
           <h2 id="hub-heading" className="display-heading">
-            RYZONE HUB
+            {t('ryzoneHub', 'RYZONE HUB')}
           </h2>
           <p>
-            RYZONE ist mein privater Sammelpunkt für alles, woran ich in meiner Freizeit
-            schraube, programmiere, gestalte und zocke.
+            {t('ryzoneIstMeinPrivaterSammelpunktFurAlles', 'RYZONE ist mein privater Sammelpunkt für alles, woran ich in meiner Freizeit schraube, programmiere, gestalte und zocke.')}
           </p>
         </div>
 

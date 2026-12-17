@@ -7,14 +7,16 @@ import { HubGrid } from './components/HubGrid';
 import { LegalDialog, type LegalDocType } from './components/LegalDialog';
 import { LiquidBackdrop } from './components/LiquidBackdrop';
 import { VisionSection } from './components/VisionSection';
+import { useTranslation } from 'react-i18next'
 
 export function App() {
+  const { t } = useTranslation()
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
 
   return (
     <>
       <a href="#main-content" className="skip-link">
-        Zum Hauptinhalt springen
+        {t('zumHauptinhaltSpringen', 'Zum Hauptinhalt springen')}
       </a>
 
       <LiquidBackdrop />

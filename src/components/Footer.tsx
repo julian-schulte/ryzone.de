@@ -2,6 +2,7 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { SOCIAL_LINKS, ZONES } from '../data/zones';
 import type { LegalDocType } from './LegalDialog';
 import './Footer.css';
+import { useTranslation } from 'react-i18next'
 
 interface FooterProps {
   onOpenLegal: (doc: Exclude<LegalDocType, null>) => void;
@@ -37,28 +38,29 @@ function SocialGlyph({ id }: { id: string }) {
 }
 
 export function Footer({ onOpenLegal }: FooterProps) {
+  const { t } = useTranslation()
   const year = new Date().getFullYear();
 
   return (
     <footer id="footer" className="site-footer">
       <div className="container footer-top">
         <div className="footer-brand">
-          <a href="#top" className="footer-logo-link" aria-label="Nach oben zu RYZONE">
+          <a href="#top" className="footer-logo-link" aria-label={t('nachObenZuRyzone', 'Nach oben zu RYZONE')}>
             <img
               src="./brand/ryzone-full-white.svg"
-              alt="RYZONE"
+              alt={t('ryzone', 'RYZONE')}
               width={156}
               height={45}
               className="footer-logo"
             />
           </a>
           <p className="footer-tagline">
-            Zentraler Hub für alle RYZONES.
+            {t('zentralerHubFurAlleRyzones2', 'Zentraler Hub für alle RYZONES.')}
           </p>
         </div>
 
-        <nav className="footer-subdomains" aria-label="Alle RYZONES">
-          <h3 className="display-heading footer-col-heading">RYZONES</h3>
+        <nav className="footer-subdomains" aria-label={t('alleRyzones', 'Alle RYZONES')}>
+          <h3 className="display-heading footer-col-heading">{t('ryzones', 'RYZONES')}</h3>
           <ul className="footer-link-list">
             {ZONES.map((item) => (
               <li key={item.id}>
@@ -77,7 +79,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         </nav>
 
         <div className="footer-social-col">
-          <h3 className="display-heading footer-col-heading">KANÄLE</h3>
+          <h3 className="display-heading footer-col-heading">{t('kanale', 'KANÄLE')}</h3>
           <div className="footer-social-row">
             {SOCIAL_LINKS.map((social) => (
               <a
@@ -97,14 +99,14 @@ export function Footer({ onOpenLegal }: FooterProps) {
       </div>
 
       <div className="container footer-bottom">
-        <p className="footer-copy">© {year} RYZONE. Alle Rechte vorbehalten.</p>
+        <p className="footer-copy">{t('yearRyzoneAlleRechteVorbehalten', '© {{year}} RYZONE. Alle Rechte vorbehalten.', { year })}</p>
         <div className="footer-legal">
           <button
             type="button"
             className="footer-legal-btn"
             onClick={() => onOpenLegal('impressum')}
           >
-            Impressum
+            {t('impressum2', 'Impressum')}
           </button>
           <span className="footer-legal-sep" aria-hidden="true">·</span>
           <button
@@ -112,7 +114,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
             className="footer-legal-btn"
             onClick={() => onOpenLegal('datenschutz')}
           >
-            Datenschutz
+            {t('datenschutz2', 'Datenschutz')}
           </button>
         </div>
       </div>

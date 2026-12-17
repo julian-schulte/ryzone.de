@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { CardBackdropKind, ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
 import { ZoneIcon } from './ZoneIcon';
+import { useTranslation } from 'react-i18next'
 
 interface ZoneCardProps {
   item: ZoneItem;
@@ -190,6 +191,7 @@ function CardVectorBackdrop({ kind }: { kind: CardBackdropKind }) {
 }
 
 export function ZoneCard({ item, index }: ZoneCardProps) {
+  const { t } = useTranslation()
   const cardRef = useRef<HTMLAnchorElement | null>(null);
   const { ref: revealRef, ready, visible } = useReveal<HTMLAnchorElement>(0.12);
 
@@ -230,7 +232,7 @@ export function ZoneCard({ item, index }: ZoneCardProps) {
       href={item.url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${item.host}: ${item.title} öffnen`}
+      aria-label={t('hostTitleOffnen', '{{host}}: {{title}} öffnen', { host: item.host, title: item.title })}
       className={`portal-card glass-panel reveal is-span-${item.span}`}
       data-reveal-ready={ready || undefined}
       data-visible={visible || undefined}
@@ -261,7 +263,7 @@ export function ZoneCard({ item, index }: ZoneCardProps) {
         </div>
 
         <div className="portal-card-footer">
-          <ul className="portal-card-tags" aria-label={`Themen in ${item.shortLabel}`}>
+          <ul className="portal-card-tags" aria-label={t('themenInShortLabel', 'Themen in {{shortLabel}}', { shortLabel: item.shortLabel })}>
             {item.tags.map((tag) => (
               <li key={tag} className="portal-tag">
                 {tag}
