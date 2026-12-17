@@ -6,10 +6,17 @@ dist/
 # Local brand source assets (excluded from Git)
 brand-sources/
 
+# Project & deploy configuration (excluded from Git)
+package.json
+package-lock.json
+tsconfig.json
+vite.config.ts
+.env.deploy.example
+scripts/
+
 # Secrets & local deploy config
 .env
 .env.*
-!.env.deploy.example
 *.pem
 *.key
 
