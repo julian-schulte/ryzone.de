@@ -85,7 +85,11 @@ const INNER_HEX_POINTS = Array.from({ length: 6 }, (_, i) => {
   return `${(CX + INNER_R * Math.cos(angle)).toFixed(1)},${(CY + INNER_R * Math.sin(angle)).toFixed(1)}`;
 }).join(' ');
 
-export function Hero() {
+interface HeroProps {
+  isLoading?: boolean;
+}
+
+export function Hero({ isLoading = false }: HeroProps) {
   const { t, i18n } = useTranslation();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -109,7 +113,7 @@ export function Hero() {
     const ro = new ResizeObserver(updateHeight);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [activeIndex, i18n.resolvedLanguage]);
+  }, [activeIndex, i18n.resolvedLanguage, isLoading]);
 
   return (
     <section id="top" className="hero-section" aria-label={t('ryzoneHubStartbereich', 'RYZONE Hub Startbereich')}>
@@ -136,10 +140,24 @@ export function Hero() {
             >
               <div
                 ref={previewMeasureRef}
-                key={activeZone ? activeZone.id : 'idle'}
+                key={isLoading ? 'loading' : activeZone ? activeZone.id : 'idle'}
                 className="preview-content-frame"
               >
-                {activeZone ? (
+                {isLoading ? (
+                  <>
+                    <div className="preview-head">
+                      <div className="skel skel-host" />
+                    </div>
+                    <div className="skel skel-line" />
+                    <div className="skel skel-line skel-line-short" />
+                    <div className="skel-tags-row">
+                      <div className="skel skel-tag skel-tag-sm" />
+                      <div className="skel skel-tag skel-tag-sm" />
+                      <div className="skel skel-tag skel-tag-sm" />
+                      <div className="skel skel-tag skel-tag-sm" />
+                    </div>
+                  </>
+                ) : activeZone ? (
                   <>
                     <div className="preview-head">
                       <span className="preview-icon">
@@ -200,7 +218,7 @@ export function Hero() {
 
         {/* Large Interactive 6-Corner RYZONE Hexagon with seamless Blueprint Rays */}
         <div
-          className={`hero-hex-stage${activeIndex !== null ? ' has-active' : ''}`}
+          className={`hero-hex-stage${activeIndex !== null ? ' has-active' : ''}${isLoading ? ' is-loading' : ''}`}
           onMouseLeave={() => setActiveIndex(null)}
         >
           <div className="hero-hex-ambient" aria-hidden="true" />

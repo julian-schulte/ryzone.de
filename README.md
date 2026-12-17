@@ -17,6 +17,7 @@ Central hub for all **RYZONES**. Connects six separate project zones from a sing
 - **RYZONE Hub**: Six modular frosted-glass cards with technical blueprint vector backdrops and a cursor-localized 3D lift hover effect.
 - **About RYZO**: Elevated dark band with a 4:5 portrait placeholder and a compact profile summary.
 - **Contact**: Form with a visual math captcha, honeypot field, and server-side PHP mail delivery to `hi@ryzone.de`.
+- **Loading View**: Initial page boot uses an animated RYZONE hexagon loader; lazy-loaded page sections render frosted-glass animated skeleton views while loading.
 - **Footer**: Direct links to all RYZONES, social links, and modal placeholders for legal notice and privacy policy.
 
 ## Directory Layout

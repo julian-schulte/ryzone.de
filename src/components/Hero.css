@@ -470,6 +470,17 @@
   opacity: 0.22;
 }
 
+.hero-hex-stage.is-loading .hex-pulse-stroke {
+  stroke-opacity: 0.95;
+  stroke-width: 2.6;
+  stroke-dasharray: 240 816;
+  animation-duration: 1.8s;
+}
+
+.hero-hex-stage.is-loading .hex-node {
+  opacity: 0.55;
+}
+
 .hex-core-polygon {
   fill: rgba(16, 17, 16, 0.92);
   stroke: rgba(0, 254, 0, 0.34);
