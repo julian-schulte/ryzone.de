@@ -3,6 +3,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# Local brand source assets (excluded from Git)
+brand-sources/
+
 # Secrets & local deploy config
 .env
 .env.*
