@@ -1,46 +1,46 @@
 # ryzone.de
 
-Zentraler Hub für alle **RYZONES**. Von hier aus geht es direkt in die sechs Themenbereiche:
+Central hub for all **RYZONES**. Connects six separate project zones from a single landing page:
 
-- **Dev** (`dev.ryzone.de`): Software, Web-Apps, CLI-Tools und Code-Experimente
-- **Tech** (`tech.ryzone.de`): Hardware-Setups, Smart Home, Netzwerk und Elektronik
-- **Prints** (`prints.ryzone.de`): 3D-Druck, CAD-Konstruktionen und funktionale Bauteile
-- **Design** (`design.ryzone.de`): Grafik, Video, 3D-Visuals und Interface-Design
-- **Audio** (`audio.ryzone.de`): Musikproduktion, Sounddesign, DAW und Mixing
-- **Gaming** (`gaming.ryzone.de`): Games, Setups, Mods und Clips
+- **Dev** (`dev.ryzone.de`): software, web apps, CLI tools, and code experiments
+- **Tech** (`tech.ryzone.de`): hardware setups, smart home, networking, and DIY electronics
+- **Prints** (`prints.ryzone.de`): 3D printing, CAD designs, and functional parts
+- **Design** (`design.ryzone.de`): graphics, video editing, 3D visuals, and UI work
+- **Audio** (`audio.ryzone.de`): music production, sound design, DAW projects, and mixing
+- **Gaming** (`gaming.ryzone.de`): games, setups, mods, and clips
 
-## Aufbau der Seite
+## Structure & Features
 
-- **Header**: Fixierte Navigation mit RYZONE-Logo, Sprungmarken (`Hub`, `Über RYZO`, `Kontakt`) und direktem `RYZONES`-Switcher.
-- **Hero mit interaktivem Hexagon**: Jede der sechs Ecken steht für eine Zone. Beim Überfahren leuchten Ecke, Sektor und die passende Blueprint-Achse auf; links erscheint eine Vorschau ohne Layout-Sprünge. Ein Klick öffnet direkt die gewählte Zone.
-- **RYZONE Hub**: Sechs modulare Frosted-Glass-Karten mit technischen Blueprint-Hintergründen und 3D-Hover-Effekt.
-- **Über RYZO**: Abgehobener Bereich mit 4:5-Portrait-Platzhalter und kurzem Steckbrief.
-- **Kontakt**: Formular mit visuellem Rechen-Captcha, Honeypot-Schutz und PHP-Mailversand an `hi@ryzone.de`.
-- **Footer**: Links zu allen RYZONES, Social-Kanälen sowie Dialoge für Impressum und Datenschutz.
+- **Header**: Sticky glass navigation bar with the RYZONE logo, section anchor links (`Hub`, `Über RYZO`, `Kontakt`), and a direct `RYZONES` switcher menu.
+- **Interactive Hexagon Hero**: Each of the six hexagon corners maps to one zone. Hovering highlights the corner, its sector, and the matching blueprint axis while updating the preview card smoothly without layout jumps. Clicking opens the selected zone directly.
+- **RYZONE Hub**: Six modular frosted-glass cards with technical blueprint vector backdrops and a cursor-localized 3D lift hover effect.
+- **About RYZO**: Elevated dark band with a 4:5 portrait placeholder and a compact profile summary.
+- **Contact**: Form with a visual math captcha, honeypot field, and server-side PHP mail delivery to `hi@ryzone.de`.
+- **Footer**: Direct links to all RYZONES, social links, and modal placeholders for legal notice and privacy policy.
 
-## Ordnerstruktur
+## Directory Layout
 
 ```text
-index.html                  Einstiegspunkt der Seite
+index.html                  Entry HTML document
 public/
-  .htaccess                 HTTPS-Weiterleitung, Caching und Security-Header für Apache
-  api/contact.php           Serverseitiger Mailversand an hi@ryzone.de (inkl. Captcha-Prüfung)
-  brand/                    RYZONE SVG-Logos (Vollmarke und Icon)
+  .htaccess                 Apache HTTPS redirect, caching, and security headers
+  api/contact.php           Server-side mail handler for hi@ryzone.de (with captcha check)
+  brand/                    RYZONE SVG logos (full lockup and icon mark)
 src/
-  App.tsx                   Seitenaufbau
-  data/zones.ts             Zentrale Liste aller RYZONES und Social-Links
-  components/               Einzelne Bereiche (Header, Hero, HubGrid, VisionSection, ContactSection, Footer)
-  styles/                   Zentrale Farb-, Typografie- und Layout-Tokens (Teko & Inter)
-  assets/fonts/             Lokal eingebundene WOFF2-Schriften
+  App.tsx                   Main page composition
+  data/zones.ts             Central configuration for all RYZONES and social links
+  components/               UI sections (Header, Hero, HubGrid, VisionSection, ContactSection, Footer)
+  styles/                   Central color, typography, and layout tokens (Teko & Inter)
+  assets/fonts/             Self-hosted WOFF2 font subsets
 ```
 
-## Inhalte anpassen
+## Customization
 
-- **Neue Zone hinzufügen oder Texte ändern**: Einfach einen Eintrag in `src/data/zones.ts` anpassen oder ergänzen. Header-Switcher, Hub-Karten und Footer übernehmen die Änderung automatisch.
-- **Portraitfoto einfügen**: Den Platzhalter in `src/components/VisionSection.tsx` durch ein eigenes Foto (Format 4:5) ersetzen.
-- **Impressum & Datenschutz**: Die Platzhaltertexte liegen in `src/components/LegalDialog.tsx` und sollten vor der endgültigen Veröffentlichung ergänzt werden.
+- **Add or edit zones**: Update `src/data/zones.ts`. The header switcher, hub grid, and footer update automatically.
+- **Replace the portrait placeholder**: Swap the placeholder frame in `src/components/VisionSection.tsx` with a 4:5 portrait image.
+- **Legal notice & privacy policy**: Replace the placeholder copy in `src/components/LegalDialog.tsx` before going public.
 
-## Kontakt
+## Contact
 
-E-Mail: [hi@ryzone.de](mailto:hi@ryzone.de)  
+Email: [hi@ryzone.de](mailto:hi@ryzone.de)  
 GitHub: [github.com/julian-schulte](https://github.com/julian-schulte)
