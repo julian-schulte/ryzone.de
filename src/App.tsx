@@ -48,45 +48,56 @@ export function App() {
   });
   const [loaderExiting, setLoaderExiting] = useState(false);
 
+  // Stage 1: Initial Hexagon Loader -> fade out -> switch to Skeleton stage
   useEffect(() => {
-    if (previewMode) return;
-    if (stage !== 'hexagon') return;
+    if (previewMode || stage !== 'hexagon') return;
 
-    let cancelled = false;
-    const minBeatMs = 620;
+    let active = true;
+    const minBeatMs = 380;
     const startedAt = performance.now();
 
-    const fontsReady =
+    const fontsOrTimeout = Promise.race([
       typeof document !== 'undefined' && 'fonts' in document
         ? document.fonts.ready.catch(() => undefined)
-        : Promise.resolve();
+        : Promise.resolve(),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 1000)),
+    ]);
 
     let exitTimer: number | undefined;
-    let skeletonTimer: number | undefined;
+    let nextStageTimer: number | undefined;
 
-    fontsReady.then(() => {
-      if (cancelled) return;
+    fontsOrTimeout.then(() => {
+      if (!active) return;
       const remaining = Math.max(0, minBeatMs - (performance.now() - startedAt));
 
       exitTimer = window.setTimeout(() => {
-        if (cancelled) return;
+        if (!active) return;
         setLoaderExiting(true);
 
-        skeletonTimer = window.setTimeout(() => {
-          if (cancelled) return;
+        nextStageTimer = window.setTimeout(() => {
+          if (!active) return;
           setStage('skeleton');
-
-          window.setTimeout(() => {
-            if (!cancelled) setStage('ready');
-          }, 340);
-        }, 380);
+        }, 260);
       }, remaining);
     });
 
     return () => {
-      cancelled = true;
-      if (exitTimer) window.clearTimeout(exitTimer);
-      if (skeletonTimer) window.clearTimeout(skeletonTimer);
+      active = false;
+      if (exitTimer !== undefined) window.clearTimeout(exitTimer);
+      if (nextStageTimer !== undefined) window.clearTimeout(nextStageTimer);
+    };
+  }, [previewMode, stage]);
+
+  // Stage 2: Smooth Skeleton handoff -> reveal real lazy-loaded sections
+  useEffect(() => {
+    if (previewMode || stage !== 'skeleton') return;
+
+    const readyTimer = window.setTimeout(() => {
+      setStage('ready');
+    }, 240);
+
+    return () => {
+      window.clearTimeout(readyTimer);
     };
   }, [previewMode, stage]);
 
