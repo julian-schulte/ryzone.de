@@ -1,0 +1,789 @@
+.hero-section {
+  position: relative;
+  overflow: clip;
+  padding-top: clamp(2.2rem, 5vw, 4rem);
+  padding-bottom: clamp(3.4rem, 6vw, 5.2rem);
+}
+
+/* Blueprint Technical Grid Backdrop fading cleanly into the lower page */
+.hero-blueprint-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 70%, transparent 100%);
+}
+
+.hero-blueprint-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 254, 0, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 254, 0, 0.032) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse 84% 78% at 68% 48%, #000 22%, rgba(0, 0, 0, 0.45) 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 84% 78% at 68% 48%, #000 22%, rgba(0, 0, 0, 0.45) 62%, transparent 100%);
+}
+
+/* Subtle Blueprint Radar / Signal Sweep */
+.hero-blueprint-scan {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    46% 52% at 72% 48%,
+    rgba(0, 254, 0, 0.075) 0%,
+    rgba(0, 254, 0, 0.02) 45%,
+    transparent 74%
+  );
+  animation: blueprintBreath 8s ease-in-out infinite alternate;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.hero-copy > * {
+  animation: heroRise 640ms var(--ease-expo) backwards;
+}
+
+.hero-copy > :nth-child(2) {
+  animation-delay: 75ms;
+}
+
+.hero-copy > :nth-child(3) {
+  animation-delay: 145ms;
+}
+
+.hero-copy > :nth-child(4) {
+  animation-delay: 215ms;
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  letter-spacing: 0.025em;
+  line-height: 0.88;
+}
+
+.hero-title-accent {
+  color: var(--ry-green);
+}
+
+.hero-claim {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-lead);
+  line-height: 1.62;
+  color: var(--ry-ink-secondary);
+}
+
+/* Smooth-Height Live Zone Preview Card (Extra Air & Zero Abrupt Jumping) */
+.hero-zone-preview {
+  width: 100%;
+  max-width: 530px;
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius-md);
+  transition:
+    border-color var(--dur-mid) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo),
+    background-color var(--dur-mid) var(--ease-expo);
+}
+
+.hero-zone-preview.is-active {
+  border-color: var(--ry-green-border);
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.preview-height-shell {
+  overflow: hidden;
+  transition: height 320ms var(--ease-expo);
+}
+
+.preview-content-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+  animation: previewCrossfade 240ms var(--ease-expo);
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 30px;
+}
+
+.preview-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 254, 0, 0.11);
+  border: 1px solid rgba(0, 254, 0, 0.32);
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+.preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ry-green);
+  box-shadow: 0 0 10px var(--ry-green);
+  flex-shrink: 0;
+}
+
+.preview-host {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+}
+
+.preview-host-accent {
+  color: var(--ry-green);
+}
+
+.preview-hint {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ry-green);
+  white-space: nowrap;
+}
+
+.preview-summary {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--ry-ink-secondary);
+}
+
+.preview-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.1rem;
+}
+
+.preview-tag {
+  padding: 0.22rem 0.58rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(0, 254, 0, 0.2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ry-ink-primary);
+}
+
+.preview-tag-link {
+  border-color: rgba(255, 255, 255, 0.1);
+  color: var(--ry-ink-secondary);
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo);
+}
+
+.preview-tag-link:hover,
+.preview-tag-link:focus-visible {
+  border-color: var(--ry-green-border);
+  color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.08);
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 48px;
+  padding: 0 1.45rem;
+  border-radius: var(--radius-pill);
+  background: var(--ry-green);
+  color: var(--ry-ink-on-green);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  box-shadow: 0 12px 28px -8px rgba(0, 254, 0, 0.38);
+  transition:
+    transform var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-fast) var(--ease-expo),
+    filter var(--dur-fast) var(--ease-expo);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 36px -8px rgba(0, 254, 0, 0.52);
+  filter: brightness(1.04);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 48px;
+  padding: 0 1.35rem;
+  border-radius: var(--radius-pill);
+  background: rgba(26, 26, 26, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--ry-ink-primary);
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition:
+    transform var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo);
+}
+
+.btn-glass:hover {
+  transform: translateY(-2px);
+  border-color: var(--ry-green-border);
+  background: rgba(31, 36, 31, 0.8);
+}
+
+/* ==========================================================================
+   Large Interactive 6-Corner RYZONE Hexagon Stage + Seamless Blueprint Field
+   ========================================================================== */
+.hero-hex-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 580px);
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  user-select: none;
+}
+
+.hero-hex-ambient {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 254, 0, 0.12) 0%,
+    rgba(0, 254, 0, 0.035) 46%,
+    transparent 74%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  transition: opacity var(--dur-mid) var(--ease-expo), transform var(--dur-mid) var(--ease-expo);
+}
+
+.hero-hex-stage.has-active .hero-hex-ambient {
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.hero-hex-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Extended Blueprint Construction Geometry anchored directly to the Hexagon */
+.hex-blueprint-field {
+  pointer-events: none;
+}
+
+.hex-orbit-ring {
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 1;
+  stroke-dasharray: 4 10;
+  transform-origin: 300px 300px;
+  animation: hexOrbitSpin 64s linear infinite;
+}
+
+.hex-blueprint-ring-outer {
+  stroke: rgba(255, 255, 255, 0.065);
+  stroke-width: 1;
+  stroke-dasharray: 28 16 6 16;
+  transform-origin: 300px 300px;
+  animation: hexOrbitSpinReverse 92s linear infinite;
+}
+
+.hex-blueprint-ring-far {
+  stroke: rgba(0, 254, 0, 0.09);
+  stroke-width: 1;
+  stroke-dasharray: 2 14;
+  transform-origin: 300px 300px;
+  animation: hexOrbitSpin 120s linear infinite;
+}
+
+.hex-bp-ray {
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  transition: stroke var(--dur-mid) var(--ease-expo), stroke-opacity var(--dur-mid) var(--ease-expo);
+}
+
+.hex-bp-axis.is-active .hex-bp-ray {
+  stroke: rgba(0, 254, 0, 0.42);
+}
+
+.hex-bp-pulse {
+  stroke: var(--ry-green);
+  stroke-opacity: 0.45;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-dasharray: 34 360;
+  animation: blueprintRayFlow 6.5s linear infinite;
+}
+
+.hex-bp-axis.is-active .hex-bp-pulse {
+  stroke-opacity: 0.92;
+  stroke-width: 2.2;
+}
+
+.hex-bp-cross {
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1;
+  transition: stroke var(--dur-fast) var(--ease-expo);
+}
+
+.hex-bp-axis.is-active .hex-bp-cross {
+  stroke: var(--ry-green);
+}
+
+.hex-base-surface {
+  fill: rgba(20, 21, 20, 0.78);
+}
+
+.hex-sector-link {
+  cursor: pointer;
+  outline: none;
+}
+
+.hex-sector-fill {
+  fill: rgba(255, 255, 255, 0.012);
+  stroke: rgba(255, 255, 255, 0.045);
+  stroke-width: 1;
+  transition: fill var(--dur-mid) var(--ease-expo), stroke var(--dur-mid) var(--ease-expo);
+}
+
+.hex-sector-link.is-active .hex-sector-fill {
+  fill: url(#hexSectorGlow);
+  stroke: rgba(0, 254, 0, 0.25);
+}
+
+.hex-spoke {
+  stroke: rgba(255, 255, 255, 0.09);
+  stroke-width: 1.25;
+  transition: stroke var(--dur-fast) var(--ease-expo), stroke-width var(--dur-fast) var(--ease-expo);
+}
+
+.hex-sector-link.is-active .hex-spoke {
+  stroke: var(--ry-green);
+  stroke-width: 2;
+}
+
+.hex-corner-edge {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke var(--dur-fast) var(--ease-expo);
+}
+
+.hex-sector-link.is-active .hex-corner-edge {
+  stroke: var(--ry-green);
+}
+
+.hex-vertex-dot {
+  fill: rgba(255, 255, 255, 0.28);
+  stroke: rgba(16, 17, 16, 0.9);
+  stroke-width: 2;
+  transition: fill var(--dur-fast) var(--ease-expo), r var(--dur-fast) var(--ease-expo);
+}
+
+.hex-sector-link.is-active .hex-vertex-dot {
+  fill: var(--ry-green);
+}
+
+.hex-outer-stroke {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.15);
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+.hex-pulse-stroke {
+  fill: none;
+  stroke: var(--ry-green);
+  stroke-opacity: 0.72;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 120 936;
+  pointer-events: none;
+  animation: hexEdgePulse 9s linear infinite;
+}
+
+.hero-hex-stage.has-active .hex-pulse-stroke {
+  opacity: 0.22;
+}
+
+.hex-core-polygon {
+  fill: rgba(16, 17, 16, 0.92);
+  stroke: rgba(0, 254, 0, 0.34);
+  stroke-width: 1.5;
+  pointer-events: none;
+  transition: stroke var(--dur-fast) var(--ease-expo);
+}
+
+.hero-hex-stage.has-active .hex-core-polygon {
+  stroke: var(--ry-green);
+}
+
+/* Center Core Overlay */
+.hex-core-overlay {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-align: center;
+}
+
+.hex-core-logo {
+  width: clamp(38px, 8vw, 52px);
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(0, 254, 0, 0.32));
+  animation: coreBreathe 4.4s ease-in-out infinite;
+}
+
+.hex-core-active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.22rem;
+  animation: corePop 220ms var(--ease-expo);
+}
+
+.hex-core-zone-icon {
+  color: var(--ry-green);
+  filter: drop-shadow(0 0 10px rgba(0, 254, 0, 0.45));
+}
+
+.hex-core-label {
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  color: var(--ry-ink-primary);
+}
+
+/* 6 Frosted-Glass Interactive Corner Nodes */
+.hex-node {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.78rem;
+  border-radius: 12px;
+  background: rgba(20, 22, 20, 0.84);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 12px 30px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform var(--dur-mid) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+  white-space: nowrap;
+}
+
+.hex-node-top {
+  transform: translate(-50%, -108%);
+}
+
+.hex-node-bottom {
+  transform: translate(-50%, 10%);
+}
+
+.hex-node-right {
+  transform: translate(-6%, -50%);
+}
+
+.hex-node-left {
+  transform: translate(-94%, -50%);
+}
+
+.hex-node.is-active,
+.hex-node:hover,
+.hex-node:focus-visible {
+  border-color: var(--ry-green);
+  background: rgba(24, 30, 24, 0.94);
+  box-shadow:
+    0 16px 36px -10px rgba(0, 0, 0, 0.82),
+    0 0 24px -4px rgba(0, 254, 0, 0.34),
+    inset 0 1px 0 rgba(0, 254, 0, 0.28);
+}
+
+.hex-node-top.is-active,
+.hex-node-top:hover {
+  transform: translate(-50%, -118%) scale(1.04);
+}
+
+.hex-node-bottom.is-active,
+.hex-node-bottom:hover {
+  transform: translate(-50%, 20%) scale(1.04);
+}
+
+.hex-node-right.is-active,
+.hex-node-right:hover {
+  transform: translate(0%, -50%) scale(1.04);
+}
+
+.hex-node-left.is-active,
+.hex-node-left:hover {
+  transform: translate(-100%, -50%) scale(1.04);
+}
+
+.hex-node-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ry-green);
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-expo), border-color var(--dur-fast) var(--ease-expo);
+}
+
+.hex-node.is-active .hex-node-icon,
+.hex-node:hover .hex-node-icon {
+  background: rgba(0, 254, 0, 0.14);
+  border-color: rgba(0, 254, 0, 0.42);
+}
+
+.hex-node-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hex-node-name {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ry-ink-primary);
+}
+
+.hex-node-host {
+  font-size: 0.7rem;
+  color: var(--ry-ink-muted);
+}
+
+.hex-node.is-active .hex-node-host,
+.hex-node:hover .hex-node-host {
+  color: var(--ry-ink-secondary);
+}
+
+.hex-node-arrow {
+  color: var(--ry-ink-muted);
+  transition: transform var(--dur-fast) var(--ease-expo), color var(--dur-fast) var(--ease-expo);
+}
+
+.hex-node.is-active .hex-node-arrow,
+.hex-node:hover .hex-node-arrow {
+  color: var(--ry-green);
+  transform: translate(2px, -2px);
+}
+
+/* Compact Mobile Corner Badges */
+@media (max-width: 640px) {
+  .hero-blueprint-grid {
+    mask-image: radial-gradient(ellipse 95% 76% at 50% 62%, #000 20%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 95% 76% at 50% 62%, #000 20%, rgba(0, 0, 0, 0.4) 65%, transparent 100%);
+  }
+
+  .hero-hex-stage {
+    width: min(100%, 360px);
+    margin-block: 0.75rem;
+  }
+
+  .hex-node {
+    padding: 0.36rem 0.54rem;
+    gap: 0.36rem;
+    border-radius: 9px;
+  }
+
+  .hex-node-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+  }
+
+  .hex-node-name {
+    font-size: 1rem;
+  }
+
+  .hex-node-host,
+  .hex-node-arrow {
+    display: none;
+  }
+
+  .hex-node-top {
+    transform: translate(-50%, -95%);
+  }
+
+  .hex-node-bottom {
+    transform: translate(-50%, 6%);
+  }
+
+  .hex-node-right {
+    transform: translate(-22%, -50%);
+  }
+
+  .hex-node-left {
+    transform: translate(-78%, -50%);
+  }
+
+  .hex-node-right.is-active,
+  .hex-node-right:hover {
+    transform: translate(-18%, -50%) scale(1.04);
+  }
+
+  .hex-node-left.is-active,
+  .hex-node-left:hover {
+    transform: translate(-82%, -50%) scale(1.04);
+  }
+}
+
+@keyframes hexOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hexOrbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes blueprintRayFlow {
+  from {
+    stroke-dashoffset: 394;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes blueprintBreath {
+  0% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hexEdgePulse {
+  from {
+    stroke-dashoffset: 1056;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes coreBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(0, 254, 0, 0.28));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(0, 254, 0, 0.5));
+  }
+}
+
+@keyframes corePop {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes previewCrossfade {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

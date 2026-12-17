@@ -1,0 +1,37 @@
+.liquid-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #121312;
+}
+
+/* Schlichter, ruhiger Tech-Noir-Verlauf im RYZONE-Anthrazit */
+.backdrop-gradient {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      52% 44% at 72% 24%,
+      rgba(0, 254, 0, 0.055) 0%,
+      rgba(0, 254, 0, 0.012) 45%,
+      transparent 74%
+    ),
+    radial-gradient(
+      62% 54% at 24% 82%,
+      rgba(255, 255, 255, 0.025) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #131413 0%, #181918 52%, #111211 100%);
+}
+
+/* Sehr feine matte Körnung gegen Farb-Banding */
+.backdrop-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}

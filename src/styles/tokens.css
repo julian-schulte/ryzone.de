@@ -1,0 +1,116 @@
+/* ==========================================================================
+   RYZONE Design Tokens — Derived from RYZONE Brand Style Guide & Brandbook
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Teko';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/teko-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Teko';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('../assets/fonts/teko-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Core Brand Palette (Brandbook §3 & §04) */
+  --ry-green: #00fe00;
+  --ry-green-dim: #00cc00;
+  --ry-green-glow: rgba(0, 254, 0, 0.22);
+  --ry-green-subtle: rgba(0, 254, 0, 0.08);
+  --ry-green-border: rgba(0, 254, 0, 0.45);
+
+  --ry-grey: #1a1a1a;        /* RYZONE Grey / Obsidian Black */
+  --ry-bg-deep: #101110;     /* Deep matte charcoal ground */
+  --ry-bg-elevated: #222322; /* Subtle matte elevated layer */
+  --ry-onyx: #333333;        /* Onyx Black — structural facets */
+  --ry-graphite: #555555;    /* Graphite Gray — fine lines */
+  --ry-white: #ffffff;       /* Pure White */
+
+  /* Accessible Ink Tokens (WCAG AA/AAA verified on #1A1A1A & glass) */
+  --ry-ink-primary: #ffffff;
+  --ry-ink-secondary: #c4cac4;
+  --ry-ink-muted: #8f988f;
+  --ry-ink-on-green: #101210;
+
+  /* Frosted Glass Surfaces (Glassmorphism) */
+  --glass-bg: rgba(26, 26, 26, 0.62);
+  --glass-bg-hover: rgba(31, 35, 31, 0.74);
+  --glass-bg-nav: rgba(16, 17, 16, 0.76);
+  --glass-bg-popover: rgba(20, 22, 20, 0.9);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --glass-border-strong: rgba(255, 255, 255, 0.16);
+  --glass-blur: blur(18px) saturate(135%);
+  --glass-shadow:
+    0 20px 48px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow-hover:
+    0 28px 60px -16px rgba(0, 0, 0, 0.8),
+    0 10px 30px -10px rgba(0, 254, 0, 0.18),
+    inset 0 1px 0 rgba(0, 254, 0, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.52);
+
+  /* Typography (Brandbook §4: Teko Bold ALL-CAPS + Inter) */
+  --font-display: 'Teko', 'Arial Narrow', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Type Scale (Teko condensed display capped <= 6rem) */
+  --text-hero: clamp(4.1rem, 7.2vw, 5.9rem);
+  --text-h2: clamp(2.65rem, 4.3vw, 3.85rem);
+  --text-h3: clamp(2rem, 2.6vw, 2.45rem);
+  --text-lead: clamp(1.03rem, 1.25vw, 1.18rem);
+  --text-body: 0.965rem;
+  --text-sm: 0.855rem;
+  --text-xs: 0.78rem;
+
+  /* Radii & Spacing */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --container-max: 1320px;
+  --header-height: 76px;
+  --space-section: clamp(4.5rem, 8vw, 7.25rem);
+
+  /* Motion Curves */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 360ms;
+  --dur-reveal: 680ms;
+}

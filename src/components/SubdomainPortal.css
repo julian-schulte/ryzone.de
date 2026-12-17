@@ -1,0 +1,264 @@
+.portal-section {
+  padding-block: var(--space-section);
+}
+
+/* Modular 12-Column Responsive Bento Grid (expands cleanly for 4, 5, 6+ subdomains) */
+.portal-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1rem, 2vw, 1.4rem);
+  grid-auto-flow: dense;
+}
+
+@media (min-width: 720px) {
+  .portal-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .portal-bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .portal-card.is-span-wide {
+    grid-column: span 7;
+  }
+
+  .portal-card.is-span-compact {
+    grid-column: span 5;
+  }
+
+  .portal-card.is-span-standard {
+    grid-column: span 6;
+  }
+}
+
+/* Frosted-Glass Zone Card with Localized 3D Hover Lift */
+.portal-card {
+  --cx: 50%;
+  --cy: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 295px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  isolation: isolate;
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    transform 240ms var(--ease-expo),
+    border-color var(--dur-mid) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo),
+    background-color var(--dur-mid) var(--ease-expo);
+}
+
+.portal-card:hover {
+  transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px) scale(1.012);
+  border-color: var(--ry-green-border);
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+.portal-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--ry-green);
+}
+
+/* Subtle Architectural Vector Backdrop for Blueprint Cards */
+.portal-card-vector {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.72;
+  mask-image: linear-gradient(105deg, transparent 12%, #000 72%);
+  -webkit-mask-image: linear-gradient(105deg, transparent 12%, #000 72%);
+  transition: opacity var(--dur-mid) var(--ease-expo), transform 640ms var(--ease-expo);
+}
+
+.portal-card-vector svg {
+  width: 100%;
+  height: 100%;
+}
+
+.portal-card:hover .portal-card-vector {
+  opacity: 1;
+  transform: scale(1.03);
+}
+
+/* Pointer-Tracking Ambient Glow */
+.portal-card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    360px circle at var(--cx) var(--cy),
+    rgba(0, 254, 0, 0.13),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-expo);
+}
+
+.portal-card:hover .portal-card-glow {
+  opacity: 1;
+}
+
+.portal-card-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.35rem, 2.5vw, 1.85rem);
+}
+
+.portal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.portal-card-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.portal-card-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: rgba(18, 20, 18, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: var(--ry-green);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.portal-card:hover .portal-card-icon {
+  border-color: var(--ry-green-border);
+  box-shadow: 0 0 20px -4px rgba(0, 254, 0, 0.38);
+  transform: scale(1.04);
+}
+
+.portal-card-domain {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+  letter-spacing: 0.01em;
+}
+
+.portal-card-ext {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ry-ink-muted);
+  transition:
+    color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.portal-card:hover .portal-card-ext {
+  color: var(--ry-ink-on-green);
+  background: var(--ry-green);
+  border-color: var(--ry-green);
+  transform: translate(2px, -2px);
+}
+
+.portal-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.portal-card-title {
+  font-size: var(--text-h3);
+  line-height: 0.96;
+}
+
+.portal-card-summary {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 0.95rem;
+  line-height: 1.58;
+  color: var(--ry-ink-secondary);
+}
+
+.portal-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.portal-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.portal-tag {
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.77rem;
+  font-weight: 500;
+  color: var(--ry-ink-secondary);
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo);
+}
+
+.portal-card:hover .portal-tag {
+  border-color: rgba(0, 254, 0, 0.24);
+  color: var(--ry-ink-primary);
+}
+
+.portal-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ry-green);
+}
+
+.portal-cta-arrow {
+  transition: transform var(--dur-fast) var(--ease-expo);
+}
+
+.portal-card:hover .portal-cta-arrow {
+  transform: translateX(5px);
+}
