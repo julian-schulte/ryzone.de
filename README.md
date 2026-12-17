@@ -23,6 +23,8 @@ Central hub for all **RYZONES**. Connects six separate project zones from a sing
 
 ```text
 index.html                  Entry HTML document
+dev/
+  agytmpl/                  AGY Templates subsite (agytmpl.dev.ryzone.de, Git submodule)
 public/
   .htaccess                 Apache HTTPS redirect, caching, and security headers
   api/contact.php           Server-side mail handler for hi@ryzone.de (with captcha check)
