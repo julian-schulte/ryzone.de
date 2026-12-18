@@ -24,22 +24,3 @@ scripts/
 # OS files
 .DS_Store
 Thumbs.db
-
-# Craft Anything workspace metadata
-craft.json
-feed.json
-questions.json
-usage.json
-build-activity.log
-build-activity.old.log
-assets.json
-transcript.json
-extract-transcript.json
-agent-session.jsonl
-inbox/
-checks/
-capture/
-reference/
-attachments/
-investigation.cany/
-pinned/
