@@ -224,7 +224,7 @@ export function Hero() {
             )}
           </div>
 
-          {/* 6 Interactive Frosted-Glass Corner Nodes */}
+          {/* 6 Interactive Frosted-Glass Corner Nodes (Desktop / Tablet) */}
           {hexZones.map((zone, i) => {
             const g = HEX_GEOM[i];
             const isActive = activeIndex === i;
@@ -245,13 +245,47 @@ export function Hero() {
                 aria-label={t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', { title: zone.title, host: zone.host })}
               >
                 <span className="hex-node-icon">
-                  <ZoneIcon name={zone.icon} size={16} />
+                  <ZoneIcon name={zone.icon} size={18} />
                 </span>
                 <span className="hex-node-text">
                   <span className="hex-node-name">{zone.shortLabel}</span>
                   <span className="hex-node-host">{zone.host}</span>
                 </span>
-                <ArrowUpRight size={13} className="hex-node-arrow" aria-hidden="true" />
+                <ArrowUpRight size={14} className="hex-node-arrow" aria-hidden="true" />
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Dedicated Mobile 2x3 Interactive Zone Dock (paired with the Hexagon above) */}
+        <div
+          className="hero-mobile-zones"
+          aria-label={t('alleRyzones', 'Alle RYZONES')}
+          onMouseLeave={() => setActiveIndex(null)}
+        >
+          {hexZones.map((zone, i) => {
+            const isActive = activeIndex === i;
+            return (
+              <a
+                key={`mobile-${zone.id}`}
+                href={zone.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`hero-mobile-zone-card${isActive ? ' is-active' : ''}`}
+                onMouseEnter={() => setActiveIndex(i)}
+                onTouchStart={() => setActiveIndex(i)}
+                onFocus={() => setActiveIndex(i)}
+                onBlur={() => setActiveIndex((prev) => (prev === i ? null : prev))}
+                aria-label={t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', { title: zone.title, host: zone.host })}
+              >
+                <span className="hero-mobile-zone-icon">
+                  <ZoneIcon name={zone.icon} size={17} />
+                </span>
+                <span className="hero-mobile-zone-text">
+                  <span className="hero-mobile-zone-name">{zone.shortLabel}</span>
+                  <span className="hero-mobile-zone-host">{zone.host}</span>
+                </span>
+                <ArrowUpRight size={13} className="hero-mobile-zone-arrow" aria-hidden="true" />
               </a>
             );
           })}
