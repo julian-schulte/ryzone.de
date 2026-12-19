@@ -705,3 +705,351 @@
     transform: translateY(0);
   }
 }
+
+/* ==========================================================================
+   Desktop Cinematic Intro Build-Up (~6.8s, Center-Outward Blueprint Style)
+   1) 0.00–1.35s  Full RYZONE logo enters & holds in center
+   2) 1.35–2.35s  Wordmark dissolves; green Bildmarke morphs into dead center
+   3) 2.30–3.15s  Inner core hexagon traces around Bildmarke
+   4) 3.05–4.10s  6 spokes fire outward to vertices + vertex dots ignite
+   5) 3.85–5.15s  Outer hexagon traces + dark glass surface & edge pulse awaken
+   6) 4.65–5.95s  Blueprint rings expand & outward rays + crosshairs lock in
+   7) 5.45–6.85s  6 frosted-glass corner nodes + bottom scroll button appear
+   ========================================================================== */
+@media (min-width: 768px) {
+  .hero-intro-morph {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 6;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation:
+      introMorphContainer 2.55s var(--ease-expo) 0s both;
+  }
+
+  .hero-intro-logo-svg {
+    height: clamp(66px, 6.9vw, 112px);
+    width: auto;
+    overflow: visible;
+    filter: drop-shadow(0 0 18px rgba(0, 254, 0, 0.28));
+  }
+
+  .hero-intro-wordmark {
+    animation: introWordmarkOut 0.85s var(--ease-expo) 1.35s both;
+  }
+
+  .hero-intro-mark {
+    animation: introMarkCenter 1.0s var(--ease-expo) 1.35s both;
+  }
+
+  /* Ambient core glow awakens gently with logo */
+  .hero-hex-stage.is-intro .hero-hex-ambient {
+    animation: introAmbientIn 2.4s ease-out 0.1s both;
+  }
+
+  /* Permanent core logo takes over seamlessly right as morph lands */
+  .hero-hex-stage.is-intro .hex-core-overlay {
+    animation: introCoreTakeover 0.35s ease-out 2.2s both;
+  }
+
+  /* Phase 3: Inner Core Hexagon draws around Bildmarke (perimeter ~408) */
+  .hero-hex-stage.is-intro .hex-core-polygon {
+    stroke-dasharray: 420;
+    animation: introCoreHexDraw 0.9s var(--ease-expo) 2.3s both;
+  }
+
+  /* Phase 4: 6 Radial Spokes shoot outward from core to vertices (length 98) */
+  .hero-hex-stage.is-intro .hex-spoke {
+    stroke-dasharray: 104;
+    animation: introSpokeShoot 0.65s var(--ease-expo) calc(3.05s + var(--idx, 0) * 95ms) both;
+  }
+
+  .hero-hex-stage.is-intro .hex-vertex-dot {
+    animation: introVertexIgnite 0.42s var(--ease-expo) calc(3.45s + var(--idx, 0) * 95ms) both;
+  }
+
+  /* Phase 5: Outer Hexagon perimeter traces (perimeter ~996) + surface fades in */
+  .hero-hex-stage.is-intro .hex-outer-stroke {
+    stroke-dasharray: 1010;
+    animation: introOuterHexDraw 1.15s var(--ease-expo) 3.85s both;
+  }
+
+  .hero-hex-stage.is-intro .hex-base-surface {
+    animation: introFadeIn 0.85s ease-out 4.3s both;
+  }
+
+  .hero-hex-stage.is-intro .hex-sector-fill {
+    animation: introFadeIn 0.75s ease-out 4.5s both;
+  }
+
+  .hero-hex-stage.is-intro .hex-pulse-stroke {
+    animation:
+      introFadeIn 0.7s ease-out 4.95s both,
+      hexEdgePulse 9s linear 4.95s infinite;
+  }
+
+  /* Phase 6: Blueprint Rings expand outward, then begin smooth orbit spin */
+  .hero-hex-stage.is-intro .hex-orbit-ring {
+    animation:
+      introRingExpand 0.9s var(--ease-expo) 4.65s both,
+      hexOrbitSpin 64s linear 5.55s infinite;
+  }
+
+  .hero-hex-stage.is-intro .hex-blueprint-ring-outer {
+    animation:
+      introRingExpand 0.95s var(--ease-expo) 4.9s both,
+      hexOrbitSpinReverse 92s linear 5.85s infinite;
+  }
+
+  .hero-hex-stage.is-intro .hex-blueprint-ring-far {
+    animation:
+      introRingExpand 1.0s var(--ease-expo) 5.15s both,
+      hexOrbitSpin 120s linear 6.15s infinite;
+  }
+
+  .hero-hex-stage.is-intro .hex-sector-link {
+    pointer-events: none;
+  }
+
+  .hero-hex-stage.is-intro .hex-bp-ray {
+    stroke-dasharray: 384;
+    animation: introRayShootOut 0.8s var(--ease-expo) calc(4.75s + var(--idx, 0) * 70ms) both;
+  }
+
+  .hero-hex-stage.is-intro .hex-bp-cross {
+    animation: introCrossPop 0.45s var(--ease-expo) calc(5.2s + var(--idx, 0) * 70ms) both;
+  }
+
+  .hero-hex-stage.is-intro .hex-bp-pulse {
+    animation:
+      introFadeIn 0.65s ease-out 5.5s both,
+      blueprintRayFlow 6.5s linear 5.5s infinite;
+  }
+
+  /* Phase 7: 6 Frosted-Glass Corner Nodes emerge clockwise + Bottom Scroll Button */
+  .hero-hex-stage.is-intro .hex-node {
+    pointer-events: none;
+    animation: introNodeIn 0.62s var(--ease-expo) calc(5.45s + var(--idx, 0) * 115ms) both;
+  }
+
+  .hero-section.is-intro .hero-blueprint-grid {
+    animation: introFadeIn 1.8s ease-out 0.6s both;
+  }
+
+  .hero-section.is-intro .hero-scroll-btn {
+    animation: introScrollBtnIn 0.65s var(--ease-expo) 6.25s both;
+  }
+}
+
+@keyframes introMorphContainer {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  53% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  87% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.66);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.66);
+  }
+}
+
+@keyframes introWordmarkOut {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-1400px);
+  }
+}
+
+@keyframes introMarkCenter {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(5088px);
+  }
+}
+
+@keyframes introAmbientIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introCoreTakeover {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes introCoreHexDraw {
+  0% {
+    stroke-dashoffset: 420;
+    stroke: #00fe00;
+    fill-opacity: 0;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    stroke: #00fe00;
+    fill-opacity: 0.4;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 254, 0, 0.34);
+    fill-opacity: 1;
+  }
+}
+
+@keyframes introSpokeShoot {
+  0% {
+    stroke-dashoffset: 104;
+    stroke: #00fe00;
+    stroke-width: 2.2;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 254, 0, 0.85);
+    stroke-width: 1.8;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(255, 255, 255, 0.09);
+    stroke-width: 1.25;
+  }
+}
+
+@keyframes introVertexIgnite {
+  0% {
+    opacity: 0;
+    fill: #00fe00;
+  }
+  55% {
+    opacity: 1;
+    fill: #00fe00;
+  }
+  100% {
+    opacity: 1;
+    fill: rgba(255, 255, 255, 0.28);
+  }
+}
+
+@keyframes introOuterHexDraw {
+  0% {
+    stroke-dashoffset: 1010;
+    stroke: #00fe00;
+    stroke-width: 2.4;
+  }
+  72% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 254, 0, 0.78);
+    stroke-width: 2;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(255, 255, 255, 0.15);
+    stroke-width: 1.5;
+  }
+}
+
+@keyframes introRingExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.58);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes introRayShootOut {
+  0% {
+    stroke-dashoffset: 384;
+    stroke: rgba(0, 254, 0, 0.65);
+  }
+  70% {
+    stroke-dashoffset: 0;
+    stroke: rgba(0, 254, 0, 0.32);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    stroke: rgba(255, 255, 255, 0.07);
+  }
+}
+
+@keyframes introCrossPop {
+  0% {
+    opacity: 0;
+    stroke: #00fe00;
+  }
+  55% {
+    opacity: 1;
+    stroke: #00fe00;
+  }
+  100% {
+    opacity: 1;
+    stroke: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@keyframes introNodeIn {
+  0% {
+    opacity: 0;
+    border-color: rgba(0, 254, 0, 0.75);
+    box-shadow: 0 0 26px -4px rgba(0, 254, 0, 0.45);
+    filter: blur(5px);
+  }
+  60% {
+    opacity: 1;
+    border-color: rgba(0, 254, 0, 0.42);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    border-color: rgba(255, 255, 255, 0.12);
+    filter: blur(0px);
+  }
+}
+
+@keyframes introFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes introScrollBtnIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
