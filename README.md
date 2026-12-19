@@ -4,7 +4,7 @@ Central hub for all **RYZONES**. Connects six separate project zones from a sing
 
 - **Dev** (`dev.ryzone.de`): software, web apps, CLI tools, and code experiments
 - **Tech** (`tech.ryzone.de`): hardware setups, smart home, networking, and DIY electronics
-- **Prints** (`prints.ryzone.de`): 3D printing, CAD designs, and functional parts
+- **Prints** (`3d.ryzone.de`): 3D printing, CAD designs, and functional parts
 - **Design** (`design.ryzone.de`): graphics, video editing, 3D visuals, and UI work
 - **Audio** (`audio.ryzone.de`): music production, sound design, DAW projects, and mixing
 - **Gaming** (`gaming.ryzone.de`): games, setups, mods, and clips
@@ -42,7 +42,7 @@ src/
 
 - **Add or edit zones**: Update `src/data/zones.ts`. The header switcher, hub grid, and footer update automatically.
 - **Replace the portrait placeholder**: Swap the placeholder frame in `src/components/VisionSection.tsx` with a 4:5 portrait image.
-- **Legal notice & privacy policy**: Replace the placeholder copy in `src/components/LegalDialog.tsx` before going public.
+- **Legal notice & privacy policy**: Personal imprint/privacy details are injected at build time from a local gitignored `.env` (`PUBLIC_LEGAL_*`) and rendered via Canvas + click-to-reveal to protect against automated scraping.
 
 ## Contact
 

@@ -119,8 +119,8 @@ export const ZONES: ZoneItem[] = [
   },
   {
     id: 'prints',
-    host: 'prints.ryzone.de',
-    url: 'https://prints.ryzone.de',
+    host: '3d.ryzone.de',
+    url: 'https://3d.ryzone.de',
     shortLabel: 'Prints',
     get title() {
       return i18next.t('3ddruckCad', '3D-Druck & CAD');
@@ -149,7 +149,7 @@ export const ZONES: ZoneItem[] = [
     span: 'compact',
     backdrop: 'prints-grid',
     get ctaLabel() {
-      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'prints.ryzone.de' });
+      return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: '3d.ryzone.de' });
     },
     get launchLabel() {
       return i18next.t('launchPrints', 'Druck starten');

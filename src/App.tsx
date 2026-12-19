@@ -55,7 +55,11 @@ export function App() {
 
       <Footer onOpenLegal={setLegalDoc} />
 
-      <LegalDialog docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      <LegalDialog
+        docType={legalDoc}
+        onClose={() => setLegalDoc(null)}
+        onSwitchDoc={setLegalDoc}
+      />
     </>
   );
 }
