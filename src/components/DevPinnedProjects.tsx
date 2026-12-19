@@ -218,12 +218,12 @@ export function DevPinnedProjects() {
             </a>
 
             <h2 id="dev-pinned-heading" className="display-heading dev-pinned-title">
-              {isEn ? 'PINNED PROJECTS' : 'GEPINNTE PROJEKTE'}
+              {isEn ? 'PINNED PROJECTS' : 'ANGEPINNTE PROJEKTE'}
             </h2>
             <p className="dev-pinned-lead">
               {isEn
-                ? 'Directly synced showcase of the pinned repositories from my GitHub profile — with interactive preview animations, project details, and the tools & languages used.'
-                : 'Meine gepinnten Repositories direkt vom GitHub-Profil — mit animierten Previews, Kurzbeschreibung sowie den eingesetzten Sprachen, Tools und Tech-Stacks.'}
+                ? 'The projects currently pinned on my GitHub profile, each with a short preview, a brief overview, and the tools and languages used.'
+                : 'Die Projekte, die aktuell auf meinem GitHub-Profil angepinnt sind. Zu jedem Projekt gibt es eine kurze Vorschau, eine knappe Beschreibung und den verwendeten Tech-Stack.'}
             </p>
           </div>
         </div>
@@ -279,7 +279,7 @@ export function DevPinnedProjects() {
                       rel="noopener noreferrer"
                       className="dev-action-primary"
                     >
-                      <span>{isEn ? 'Open live' : 'Live öffnen'}</span>
+                      <span>{isEn ? 'Open live' : 'Live ansehen'}</span>
                       <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
                     </a>
                   )}
@@ -291,7 +291,7 @@ export function DevPinnedProjects() {
                     className={project.liveUrl ? 'dev-action-secondary' : 'dev-action-primary'}
                   >
                     <GitHubGlyph size={15} />
-                    <span>{isEn ? 'View on GitHub' : 'Auf GitHub ansehen'}</span>
+                    <span>{isEn ? 'GitHub' : 'Auf GitHub'}</span>
                     <ArrowUpRight size={14} strokeWidth={2.1} aria-hidden="true" />
                   </a>
                 </div>
@@ -306,8 +306,8 @@ export function DevPinnedProjects() {
             <GitHubGlyph size={18} />
             <span>
               {isEn
-                ? 'More experiments, scripts, and work-in-progress repos live on GitHub.'
-                : 'Weitere Experimente, Skripte und laufende Repositories findest du direkt auf GitHub.'}
+                ? 'More scripts, tests, and work-in-progress projects are up on GitHub.'
+                : 'Weitere Skripte, Tests und laufende Projekte liegen direkt auf GitHub.'}
             </span>
           </div>
           <div className="dev-more-links">

@@ -35,13 +35,13 @@ export const DEV_PINNED_PROJECTS: DevPinnedProject[] = [
     repoUrl: 'https://github.com/julian-schulte/antigravity-templates',
     liveUrl: 'https://agytmpl.ryzone.de/',
     liveHost: 'agytmpl.ryzone.de',
-    badgeDe: 'Pinned · Live',
+    badgeDe: 'Angepinnt · Live',
     badgeEn: 'Pinned · Live',
     title: 'ANTIGRAVITY TEMPLATES',
     descriptionDe:
-      'Open-Source-Registry und CLI für wiederverwendbare Antigravity-Komponenten: Agents, Skills, Commands, Hooks, MCPs, Plugins und Settings — inklusive One-Click-Installationsskripten und statischem Web-Katalog unter agytmpl.ryzone.de.',
+      'Offene Sammlung und CLI für Antigravity-Komponenten wie Agents, Skills, Commands, Hooks, MCPs, Plugins und Settings. Alles lässt sich direkt unter agytmpl.ryzone.de durchsuchen und per Befehl ins eigene Projekt übernehmen.',
     descriptionEn:
-      'Open-source registry and CLI for reusable Antigravity components: agents, skills, commands, hooks, MCPs, plugins, and settings — complete with one-click install scripts and a fast static catalog at agytmpl.ryzone.de.',
+      'Open-source catalog and CLI for Antigravity components like agents, skills, commands, hooks, MCPs, plugins, and settings. You can browse everything at agytmpl.ryzone.de and pull it straight into your project.',
     previewKind: 'agytmpl',
     labels: [
       { name: 'Python', kind: 'language', color: '#3572A5' },
@@ -58,13 +58,13 @@ export const DEV_PINNED_PROJECTS: DevPinnedProject[] = [
     repoName: 'bambu-filament-cost-calc',
     repoPath: 'julian-schulte/bambu-filament-cost-calc',
     repoUrl: 'https://github.com/julian-schulte/bambu-filament-cost-calc',
-    badgeDe: 'Pinned · v1.1',
+    badgeDe: 'Angepinnt · v1.1',
     badgeEn: 'Pinned · v1.1',
     title: 'BAMBU FILAMENT COST CALC',
     descriptionDe:
-      'Handgeschriebener Python-Kostenrechner für den 3D-Druck: berechnet die tatsächlichen Druckkosten inklusive Filament-Verbrauch, Stromkosten, Arbeitszeit, Puffer und individueller Gewinnmarge — mit sauberer Eingabe-Validierung und geplantem .3mf-Parser.',
+      'Kleines Python-Tool für den 3D-Druck, das die tatsächlichen Druckkosten berechnet. Mit dabei sind Filament, Strom, Arbeitszeit, Puffer und eigene Marge. Aktuell bei v1.1 mit Eingabeprüfung, ein .3mf-Parser ist als Nächstes geplant.',
     descriptionEn:
-      'Hand-crafted Python cost calculator for 3D printing: computes actual print costs including filament usage, energy, labor time, safety buffers, and custom profit margins — featuring reusable input validation and a .3mf parser on the roadmap.',
+      'A small Python CLI tool that calculates the actual cost of a 3D print, covering filament, power, labor, buffers, and custom margins. Currently at v1.1 with input validation, with a .3mf parser planned next.',
     previewKind: 'bambu-calc',
     labels: [
       { name: 'Python', kind: 'language', color: '#3572A5' },

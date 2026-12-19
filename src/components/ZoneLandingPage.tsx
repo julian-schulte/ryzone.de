@@ -124,11 +124,11 @@ export function ZoneLandingPage({
               <span>
                 {isDevZone
                   ? isEn
-                    ? 'Pinned projects'
-                    : 'Gepinnte Projekte'
+                    ? 'View projects'
+                    : 'Zu den Projekten'
                   : isEn
                     ? 'Explore zone'
-                    : 'Bereich entdecken'}
+                    : 'Bereich ansehen'}
               </span>
               <ArrowDown size={15} strokeWidth={2.2} aria-hidden="true" />
             </a>
@@ -232,8 +232,8 @@ export function ZoneLandingPage({
                 </h2>
                 <p>
                   {isEn
-                    ? `This RYZONE is live and being populated with dedicated builds, write-ups, and releases under ${zone.host}.`
-                    : `Diese RYZONE ist vorbereitet und wird Schritt für Schritt mit eigenen Projekten, Dokus und Releases unter ${zone.host} gefüllt.`}
+                    ? `Projects, notes, and builds for ${zone.host} will be added here step by step.`
+                    : `Hier kommen nach und nach eigene Projekte, Notizen und Builds für ${zone.host} hin.`}
                 </p>
               </div>
 
@@ -272,15 +272,15 @@ export function ZoneLandingPage({
                     <span className="zone-project-host">{zone.host}</span>
                   </div>
                   <h3 className="display-heading zone-project-title">
-                    {isEn ? 'MORE COMING SOON' : 'WEITERE PROJEKTE FOLGEN'}
+                    {isEn ? 'WORK IN PROGRESS' : 'IN ARBEIT'}
                   </h3>
                   <p className="zone-project-desc">
                     {isEn
-                      ? 'New entries, showcases, and technical breakdowns for this zone are currently being prepared on the workbench.'
-                      : 'Neue Einträge, Showcases und technische Einblicke für diesen Bereich entstehen gerade auf der Werkbank.'}
+                      ? 'I am currently putting together the first projects and notes for this section. Feel free to reach out via the contact form if you have any questions.'
+                      : 'Für diesen Bereich sammle und dokumentiere ich gerade die ersten Projekte. Wenn du Fragen hast, schreib mir gerne kurz über das Kontaktformular.'}
                   </p>
                   <a href={getHubHref('kontakt')} className="zone-project-cta">
-                    <span>{isEn ? 'Get in touch via ryzone.de' : 'Kontakt über ryzone.de'}</span>
+                    <span>{isEn ? 'Get in touch' : 'Kurz schreiben'}</span>
                     <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
                   </a>
                 </div>

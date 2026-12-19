@@ -103,29 +103,29 @@ export const ZONES: ZoneItem[] = [
         ? [
             {
               title: 'Web Apps & Interfaces',
-              description: 'Fast, self-hosted frontends, dashboards, and interactive web experiments built with clean architecture.',
+              description: 'Fast, self-hosted frontends, dashboards, and web projects.',
             },
             {
               title: 'CLI Tools & Automation',
-              description: 'Small scripts, workflow helpers, and developer utilities that remove friction from daily tasks.',
+              description: 'Small scripts and helpers that take care of repetitive tasks.',
             },
             {
               title: 'AI & Agent Workflows',
-              description: 'Reusable skills, agents, MCP integrations, and curated prompt templates for modern coding tools.',
+              description: 'Reusable skills, agents, MCP setups, and prompt templates for coding workflows.',
             },
           ]
         : [
             {
               title: 'Web-Apps & Interfaces',
-              description: 'Schnelle, selbst gehostete Frontends, Dashboards und interaktive Web-Experimente mit sauberer Architektur.',
+              description: 'Schnelle, selbst gehostete Frontends, Dashboards und kleine Web-Projekte.',
             },
             {
               title: 'CLI-Tools & Automation',
-              description: 'Kleine Skripte, Workflow-Helfer und Entwickler-Tools, die wiederkehrende Aufgaben vereinfachen.',
+              description: 'Kleine Skripte und Helfer für wiederkehrende Aufgaben im Alltag.',
             },
             {
               title: 'AI- & Agent-Workflows',
-              description: 'Wiederverwendbare Skills, Agents, MCP-Integrationen und kuratierte Templates für moderne Dev-Workflows.',
+              description: 'Wiederverwendbare Skills, Agents, MCP-Setups und Templates für Dev-Workflows.',
             },
           ];
     },
@@ -137,8 +137,8 @@ export const ZONES: ZoneItem[] = [
         url: 'https://agytmpl.ryzone.de/',
         badge: en ? 'Live Project' : 'Live-Projekt',
         description: en
-          ? 'Curated registry of reusable agents, skills, commands, hooks, and MCP configurations ready for one-click import.'
-          : 'Kuratierte Sammlung wiederverwendbarer Agents, Skills, Commands, Hooks und MCP-Konfigurationen zum direkten Übernehmen.',
+          ? 'Open catalog of reusable agents, skills, commands, hooks, and MCP configs ready to copy into your workspace.'
+          : 'Offene Sammlung von Agents, Skills, Commands, Hooks und MCP-Konfigurationen zum direkten Übernehmen.',
       };
     },
   },
@@ -195,21 +195,21 @@ export const ZONES: ZoneItem[] = [
             },
             {
               title: 'DIY Electronics & PCBs',
-              description: 'Microcontroller builds, ESP nodes, custom wiring harnesses, and bespoke circuit experiments.',
+              description: 'Microcontroller builds, ESP nodes, custom wiring, and small circuit projects.',
             },
           ]
         : [
             {
               title: 'Homelab & Netzwerk',
-              description: 'Selbst gehostete Dienste, strukturierte VLANs, lokale Server-Setups und übersichtliches Monitoring.',
+              description: 'Selbst gehostete Dienste, VLANs, lokale Server-Setups und einfaches Monitoring.',
             },
             {
               title: 'Smart-Home-Steuerung',
-              description: 'Lokal laufende Automationen, eigene Sensoren, Lichtszenen und zuverlässige Heim-Telemetrie.',
+              description: 'Lokal laufende Automationen, eigene Sensoren und Lichtszenen ohne Cloud-Zwang.',
             },
             {
               title: 'DIY-Elektronik & Platinen',
-              description: 'Mikrocontroller-Projekte, ESP-Nodes, eigene Verkabelungen und maßgeschneiderte Schaltungen.',
+              description: 'Mikrocontroller-Projekte, ESP-Nodes, eigene Verkabelungen und kleine Schaltungen.',
             },
           ];
     },
@@ -259,29 +259,29 @@ export const ZONES: ZoneItem[] = [
         ? [
             {
               title: 'Parametric CAD Models',
-              description: 'Precision-engineered enclosures, brackets, and modular assemblies designed from scratch.',
+              description: 'Custom enclosures, brackets, and modular parts designed from scratch.',
             },
             {
               title: 'Functional Prints',
-              description: 'Durable everyday helpers, workshop organizers, cable guides, and custom replacement parts.',
+              description: 'Practical everyday helpers, desk organizers, cable guides, and replacement parts.',
             },
             {
               title: 'Rapid Prototyping',
-              description: 'Iterative test fits, multi-material trials, and print-ready STL/STEP files straight from the bench.',
+              description: 'Quick test fits, material tests, and print-ready STL/STEP files.',
             },
           ]
         : [
             {
-              title: 'Parametrische CAD-Modelle',
-              description: 'Passgenaue Gehäuse, Halterungen und modulare Baugruppen von Grund auf selbst konstruiert.',
+              title: 'CAD-Modelle',
+              description: 'Passgenaue Gehäuse, Halterungen und modulare Teile, komplett selbst konstruiert.',
             },
             {
               title: 'Funktionale Druckteile',
-              description: 'Robuste Alltagshelfer, Werkstatt-Organizer, Kabelführungen und passgenaue Ersatzteile.',
+              description: 'Praktische Alltagshelfer, Organizer, Kabelführungen und Ersatzteile.',
             },
             {
-              title: 'Rapid Prototyping',
-              description: 'Iterative Passproben, Material-Tests und druckfertige Konstruktionen direkt von der Werkbank.',
+              title: 'Prototypen & Tests',
+              description: 'Passproben, Material-Tests und druckfertige Dateien direkt für den Drucker.',
             },
           ];
     },
@@ -331,29 +331,29 @@ export const ZONES: ZoneItem[] = [
         ? [
             {
               title: 'Brand & UI Systems',
-              description: 'Cohesive visual identities, dark-mode interfaces, vector icon sets, and typography studies.',
+              description: 'Logos, dark-mode interfaces, vector icons, and typography work.',
             },
             {
               title: '3D Visuals & Renders',
-              description: 'Product visualizations, lighting scenes, and architectural Tech-Noir compositions.',
+              description: 'Product renders, lighting setups, and clean 3D scenes.',
             },
             {
               title: 'Video & Motion',
-              description: 'Clean edits, kinetic title sequences, transitions, and visual storytelling for side projects.',
+              description: 'Edits, title animations, and visual work for side projects.',
             },
           ]
         : [
             {
-              title: 'Brand- & UI-Systeme',
-              description: 'Stimmige Markenauftritte, Dark-Mode-Interfaces, Vektor-Grafiken und Typografie-Studien.',
+              title: 'Brand & UI',
+              description: 'Logos, Dark-Mode-Interfaces, Vektor-Grafiken und Typografie für eigene Projekte.',
             },
             {
               title: '3D-Visuals & Renderings',
-              description: 'Produktvisualisierungen, Lichtstimmungen und kontraststarke Tech-Noir-Kompositionen.',
+              description: 'Produkt-Renderings, Licht-Setups und eigene 3D-Szenen.',
             },
             {
               title: 'Video & Motion',
-              description: 'Sauberer Schnitt, animierte Titel-Sequenzen, Übergänge und visuelle Gestaltung.',
+              description: 'Videoschnitt, animierte Titel und visuelle Begleitung für Nebenprojekte.',
             },
           ];
     },
@@ -403,29 +403,29 @@ export const ZONES: ZoneItem[] = [
         ? [
             {
               title: 'Original Tracks & Beats',
-              description: 'Electronic productions, atmospheric instrumentals, and sketches straight from the DAW.',
+              description: 'Electronic tracks, instrumentals, and sketches straight from the DAW.',
             },
             {
               title: 'Synth & Patch Design',
-              description: 'Layered textures, bass patches, modular routing ideas, and bespoke sonic experiments.',
+              description: 'Custom bass patches, textures, and small synth experiments.',
             },
             {
               title: 'Mixing & Audio FX',
-              description: 'Soundscapes, UI cues, video sound design, and clean mixdowns for personal releases.',
+              description: 'Sound design for videos, short audio cues, and clean mixdowns.',
             },
           ]
         : [
             {
               title: 'Eigene Tracks & Beats',
-              description: 'Elektronische Produktionen, atmosphärische Instrumentals und Skizzen direkt aus der DAW.',
+              description: 'Elektronische Tracks, Instrumentals und Skizzen direkt aus der DAW.',
             },
             {
-              title: 'Synth- & Patch-Design',
-              description: 'Vielschichtige Texturen, eigene Bass-Patches, Modulationen und Klangexperimente.',
+              title: 'Synth & Patches',
+              description: 'Eigene Bass-Patches, Sounds und kleine Experimente mit Synthesizern.',
             },
             {
               title: 'Mixing & Sounddesign',
-              description: 'Soundscapes, Audio-FX für Videos und aufgeräumte Mixdowns für eigene Projekte.',
+              description: 'Sounddesign für Videos, kurze Audio-FX und saubere Mixdowns.',
             },
           ];
     },
@@ -479,25 +479,25 @@ export const ZONES: ZoneItem[] = [
             },
             {
               title: 'Mods & Configs',
-              description: 'Curated modpacks, performance profiles, custom HUD tweaks, and community scripts.',
+              description: 'Modpacks, performance configs, HUD tweaks, and small scripts.',
             },
             {
               title: 'Highlights & Clips',
-              description: 'Favorite moments, gameplay edits, and co-op sessions captured along the way.',
+              description: 'Favorite moments, short edits, and co-op sessions.',
             },
           ]
         : [
             {
               title: 'Setup & Peripherie',
-              description: 'Desk-Setups, Audio-Routing, Custom-Peripherie, Controller-Tweaks und Hardware-Feintuning.',
+              description: 'Desk-Setup, Audio-Routing, Custom-Peripherie und Hardware-Feintuning.',
             },
             {
               title: 'Mods & Configs',
-              description: 'Kuratierte Modpacks, Performance-Profile, eigene HUD-Anpassungen und Skripte.',
+              description: 'Modpacks, Performance-Profile, eigene HUD-Tweaks und kleine Skripte.',
             },
             {
               title: 'Highlights & Clips',
-              description: 'Lieblingsmomente, Gameplay-Edits und ausgewählte Sessions aus den aktuellen Games.',
+              description: 'Lieblingsmomente, kurze Gameplay-Edits und ausgewählte Sessions.',
             },
           ];
     },
