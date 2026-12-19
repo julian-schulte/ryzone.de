@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
+import { getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import { HoldLaunchButton, type HoldLaunchHandle } from './HoldLaunchButton';
 import { ZoneIcon } from './ZoneIcon';
 import './Hero.css';
@@ -98,6 +99,7 @@ interface HeroProps {
 
 export function Hero({ isIntro = false, introKey = 0, onReplayIntro }: HeroProps) {
   const { t } = useTranslation();
+  const localPreview = isLocalPreview();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -627,7 +629,8 @@ export function Hero({ isIntro = false, introKey = 0, onReplayIntro }: HeroProps
                         }}
                         label={zone.launchLabel}
                         hint={t('holdToLaunch', 'Halten')}
-                        url={zone.url}
+                        url={getZoneHref(zone)}
+                        sameTab={localPreview}
                         ariaLabel={t(
                           'holdToLaunchAria',
                           '{{label}} – gedrückt halten, um {{host}} zu öffnen',
@@ -717,7 +720,8 @@ export function Hero({ isIntro = false, introKey = 0, onReplayIntro }: HeroProps
                       }}
                       label={zone.launchLabel}
                       hint={t('holdToLaunch', 'Halten')}
-                      url={zone.url}
+                      url={getZoneHref(zone)}
+                      sameTab={localPreview}
                       ariaLabel={t(
                         'holdToLaunchAria',
                         '{{label}} – gedrückt halten, um {{host}} zu öffnen',

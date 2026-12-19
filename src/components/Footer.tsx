@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { SOCIAL_LINKS, ZONES } from '../data/zones';
+import { getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import type { LegalDocType } from './LegalDialog';
 import './Footer.css';
 import { useTranslation } from 'react-i18next'
@@ -39,6 +40,7 @@ function SocialGlyph({ id }: { id: string }) {
 
 export function Footer({ onOpenLegal }: FooterProps) {
   const { t } = useTranslation()
+  const localPreview = isLocalPreview();
   const year = new Date().getFullYear();
 
   return (
@@ -65,9 +67,9 @@ export function Footer({ onOpenLegal }: FooterProps) {
             {ZONES.map((item) => (
               <li key={item.id}>
                 <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={getZoneHref(item)}
+                  target={localPreview ? undefined : '_blank'}
+                  rel={localPreview ? undefined : 'noopener noreferrer'}
                   className="footer-sub-link"
                 >
                   <span>{item.host}</span>

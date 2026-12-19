@@ -17,10 +17,11 @@ interface HoldLaunchButtonProps {
   url: string;
   ariaLabel: string;
   disabled?: boolean;
+  sameTab?: boolean;
 }
 
 export const HoldLaunchButton = forwardRef<HoldLaunchHandle, HoldLaunchButtonProps>(
-  function HoldLaunchButton({ label, hint, url, ariaLabel, disabled = false }, ref) {
+  function HoldLaunchButton({ label, hint, url, ariaLabel, disabled = false, sameTab = false }, ref) {
     const buttonRef = useRef<HTMLButtonElement | null>(null);
     const rafRef = useRef<number | null>(null);
     const resetTimerRef = useRef<number | null>(null);
@@ -47,11 +48,15 @@ export const HoldLaunchButton = forwardRef<HoldLaunchHandle, HoldLaunchButtonPro
       setIsLaunched(true);
       setVisualProgress(1);
 
-      const win = window.open(url, '_blank');
-      if (win) {
-        win.opener = null;
-      } else {
+      if (sameTab) {
         window.location.assign(url);
+      } else {
+        const win = window.open(url, '_blank');
+        if (win) {
+          win.opener = null;
+        } else {
+          window.location.assign(url);
+        }
       }
 
       if (resetTimerRef.current !== null) {
@@ -61,7 +66,7 @@ export const HoldLaunchButton = forwardRef<HoldLaunchHandle, HoldLaunchButtonPro
         setIsLaunched(false);
         setVisualProgress(0);
       }, 650);
-    }, [setVisualProgress, url]);
+    }, [sameTab, setVisualProgress, url]);
 
     const startHold = useCallback(() => {
       if (disabled || holdingRef.current || isLaunched) return;

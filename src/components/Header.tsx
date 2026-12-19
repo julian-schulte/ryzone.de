@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
+import { getHubHref, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import { ZoneIcon } from './ZoneIcon';
 import './Header.css';
 
@@ -27,9 +28,12 @@ export function Header({ activeZone = null }: HeaderProps) {
     ? 'en'
     : 'de';
 
+  const localPreview = isLocalPreview();
+  const hubHref = getHubHref();
+
   const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean }> = activeZone
     ? [
-        { href: 'https://ryzone.de/', label: t('hub', 'Hub') },
+        { href: hubHref, label: t('hub', 'Hub') },
         { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
         { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
         {
@@ -84,7 +88,7 @@ export function Header({ activeZone = null }: HeaderProps) {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="container header-inner">
         <a
-          href={activeZone ? 'https://ryzone.de/' : '#top'}
+          href={activeZone ? hubHref : '#top'}
           className="brand-link"
           aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}
         >
@@ -162,12 +166,13 @@ export function Header({ activeZone = null }: HeaderProps) {
               >
                 {ZONES.map((item) => {
                   const isCurrent = activeZone?.id === item.id;
+                  const openExternal = !isCurrent && !localPreview;
                   return (
                     <a
                       key={item.id}
-                      href={isCurrent ? '#top' : item.url}
-                      target={isCurrent ? undefined : '_blank'}
-                      rel={isCurrent ? undefined : 'noopener noreferrer'}
+                      href={isCurrent ? '#top' : getZoneHref(item)}
+                      target={openExternal ? '_blank' : undefined}
+                      rel={openExternal ? 'noopener noreferrer' : undefined}
                       role="menuitem"
                       aria-current={isCurrent ? 'page' : undefined}
                       className={`switcher-item${isCurrent ? ' is-current' : ''}`}
@@ -245,12 +250,13 @@ export function Header({ activeZone = null }: HeaderProps) {
             <div className="mobile-subdomain-list" aria-label={t('alleRyzones', 'Alle RYZONES')}>
               {ZONES.map((item) => {
                 const isCurrent = activeZone?.id === item.id;
+                const openExternal = !isCurrent && !localPreview;
                 return (
                   <a
                     key={item.id}
-                    href={isCurrent ? '#top' : item.url}
-                    target={isCurrent ? undefined : '_blank'}
-                    rel={isCurrent ? undefined : 'noopener noreferrer'}
+                    href={isCurrent ? '#top' : getZoneHref(item)}
+                    target={openExternal ? '_blank' : undefined}
+                    rel={openExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isCurrent ? 'page' : undefined}
                     className={`switcher-item${isCurrent ? ' is-current' : ''}`}
                     onClick={() => setMobileOpen(false)}

@@ -2,6 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, Layers, RotateCcw, Sparkles } from 
 import { useTranslation } from 'react-i18next';
 import type { ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
+import { getHubHref } from '../utils/zoneRouting';
 import { ZoneBlueprintBackdrop } from './ZoneBlueprintBackdrop';
 import { ZoneIcon } from './ZoneIcon';
 import './ZoneLandingPage.css';
@@ -134,7 +135,7 @@ export function ZoneLandingPage({
               </a>
             )}
 
-            <a href="https://ryzone.de/" className="zone-btn-ghost">
+            <a href={getHubHref()} className="zone-btn-ghost">
               <ArrowLeft size={15} strokeWidth={2} aria-hidden="true" />
               <span>{isEn ? 'Back to Hub' : 'Zum Hub'}</span>
             </a>
@@ -248,7 +249,7 @@ export function ZoneLandingPage({
                   ? 'New entries, showcases, and technical breakdowns for this zone are currently being prepared on the workbench.'
                   : 'Neue Einträge, Showcases und technische Einblicke für diesen Bereich entstehen gerade auf der Werkbank.'}
               </p>
-              <a href="https://ryzone.de/#kontakt" className="zone-project-cta">
+              <a href={getHubHref('kontakt')} className="zone-project-cta">
                 <span>{isEn ? 'Get in touch via ryzone.de' : 'Kontakt über ryzone.de'}</span>
                 <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
               </a>

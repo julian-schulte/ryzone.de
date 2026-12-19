@@ -1,5 +1,24 @@
 import { ZONES, type ZoneItem } from '../data/zones';
 
+export function isLocalPreview(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname.toLowerCase();
+  return host !== 'ryzone.de' && !host.endsWith('.ryzone.de');
+}
+
+export function getZoneHref(zone: ZoneItem): string {
+  return isLocalPreview() ? `?zone=${zone.slug}` : zone.url;
+}
+
+export function getHubHref(hash?: string): string {
+  const suffix = hash ? `#${hash}` : '';
+  if (isLocalPreview()) {
+    const cleanPath = window.location.pathname || '/';
+    return `${cleanPath}${suffix}`;
+  }
+  return `https://ryzone.de/${suffix}`;
+}
+
 export function detectActiveZone(): ZoneItem | null {
   if (typeof window === 'undefined') return null;
 
