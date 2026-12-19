@@ -1,7 +1,8 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
+import { HoldLaunchButton } from './HoldLaunchButton';
 import { ZoneIcon } from './ZoneIcon';
 import './Hero.css';
 
@@ -10,6 +11,8 @@ const CY = 300;
 const HEX_R = 166;
 const INNER_R = 68;
 const RAY_OUTER_R = 540;
+const MAGNET_RADIUS = 210;
+const MAGNET_MAX_PULL = 14;
 
 interface HexCornerGeom {
   vx: number;
@@ -94,14 +97,121 @@ interface HeroProps {
 export function Hero({ isIntro = false }: HeroProps) {
   const { t } = useTranslation();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const anchorRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const magnetRafRef = useRef<number | null>(null);
+  const pointerPosRef = useRef<{ x: number; y: number } | null>(null);
+
+  const activeIndex = selectedIndex !== null ? selectedIndex : hoveredIndex;
   const activeZone = activeIndex !== null ? hexZones[activeIndex] : null;
+  const hasSelection = selectedIndex !== null;
+
+  const resetMagnets = useCallback(() => {
+    if (magnetRafRef.current !== null) {
+      window.cancelAnimationFrame(magnetRafRef.current);
+      magnetRafRef.current = null;
+    }
+    pointerPosRef.current = null;
+    for (const node of nodeRefs.current) {
+      if (!node) continue;
+      node.style.setProperty('--mag-x', '0px');
+      node.style.setProperty('--mag-y', '0px');
+    }
+  }, []);
+
+  const applyMagnets = useCallback(() => {
+    magnetRafRef.current = null;
+    const pos = pointerPosRef.current;
+    if (!pos) return;
+
+    for (let i = 0; i < hexZones.length; i += 1) {
+      const anchor = anchorRefs.current[i];
+      const node = nodeRefs.current[i];
+      if (!anchor || !node) continue;
+
+      const rect = anchor.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) continue;
+
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = pos.x - cx;
+      const dy = pos.y - cy;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist < MAGNET_RADIUS) {
+        const strength = Math.pow(1 - dist / MAGNET_RADIUS, 1.35);
+        const pullX = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dx * 0.17 * strength));
+        const pullY = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dy * 0.17 * strength));
+        node.style.setProperty('--mag-x', `${pullX.toFixed(2)}px`);
+        node.style.setProperty('--mag-y', `${pullY.toFixed(2)}px`);
+      } else {
+        node.style.setProperty('--mag-x', '0px');
+        node.style.setProperty('--mag-y', '0px');
+      }
+    }
+  }, [hexZones.length]);
+
+  const handleSectionPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== 'mouse' || isIntro || hasSelection) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      pointerPosRef.current = { x: e.clientX, y: e.clientY };
+      if (magnetRafRef.current === null) {
+        magnetRafRef.current = window.requestAnimationFrame(applyMagnets);
+      }
+    },
+    [applyMagnets, hasSelection, isIntro],
+  );
+
+  useEffect(() => {
+    if (hasSelection || isIntro) {
+      resetMagnets();
+    }
+  }, [hasSelection, isIntro, resetMagnets]);
+
+  useEffect(() => {
+    if (!hasSelection) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedIndex(null);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [hasSelection]);
+
+  useEffect(() => {
+    return () => {
+      if (magnetRafRef.current !== null) {
+        window.cancelAnimationFrame(magnetRafRef.current);
+      }
+    };
+  }, []);
+
+  const toggleSelect = (index: number) => {
+    if (isIntro) return;
+    setSelectedIndex((prev) => (prev === index ? null : index));
+  };
 
   return (
     <section
       id="top"
       className={`hero-section${isIntro ? ' is-intro' : ''}`}
       aria-label={t('ryzoneHubStartbereich', 'RYZONE Hub Startbereich')}
+      onPointerMove={handleSectionPointerMove}
+      onPointerLeave={() => {
+        resetMagnets();
+        setHoveredIndex(null);
+      }}
+      onClick={() => {
+        if (hasSelection) {
+          setSelectedIndex(null);
+        }
+      }}
     >
       <h1 className="sr-only">
         {t('zentralerHubFurAlleRyzones', 'Zentraler Hub für alle RYZONES')}
@@ -113,14 +223,17 @@ export function Hero({ isIntro = false }: HeroProps) {
           <div className="hero-blueprint-grid" />
           <div className="hero-blueprint-scan" />
           <div className="hero-blueprint-vignette" />
+          <div className="hero-blueprint-grain" />
         </div>
       </div>
 
       <div className="hero-canvas">
         {/* Centered Interactive 6-Corner RYZONE Hexagon */}
         <div
-          className={`hero-hex-stage${activeIndex !== null ? ' has-active' : ''}${isIntro ? ' is-intro' : ''}`}
-          onMouseLeave={() => setActiveIndex(null)}
+          className={`hero-hex-stage${activeIndex !== null ? ' has-active' : ''}${hasSelection ? ' has-selection' : ''}${isIntro ? ' is-intro' : ''}`}
+          onMouseLeave={() => {
+            if (!hasSelection) setHoveredIndex(null);
+          }}
         >
           <div className="hero-hex-ambient" aria-hidden="true" />
 
@@ -232,17 +345,37 @@ export function Hero({ isIntro = false }: HeroProps) {
               const g = HEX_GEOM[i];
               const isActive = activeIndex === i;
               return (
-                <a
+                <g
                   key={zone.id}
-                  href={zone.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t('shortLabelHostOffnen', '{{shortLabel}} ({{host}}) öffnen', { shortLabel: zone.shortLabel, host: zone.host })}
+                  role="button"
+                  tabIndex={isIntro ? -1 : 0}
+                  aria-expanded={selectedIndex === i}
+                  aria-label={t('shortLabelHostOffnen', '{{shortLabel}} ({{host}}) öffnen', {
+                    shortLabel: zone.shortLabel,
+                    host: zone.host,
+                  })}
                   className={`hex-sector-link${isActive ? ' is-active' : ''}`}
                   style={{ '--idx': i } as React.CSSProperties}
-                  onMouseEnter={() => setActiveIndex(i)}
-                  onFocus={() => setActiveIndex(i)}
-                  onBlur={() => setActiveIndex((prev) => (prev === i ? null : prev))}
+                  onMouseEnter={() => {
+                    if (!hasSelection) setHoveredIndex(i);
+                  }}
+                  onFocus={() => {
+                    if (!hasSelection) setHoveredIndex(i);
+                  }}
+                  onBlur={() => {
+                    if (!hasSelection) setHoveredIndex((prev) => (prev === i ? null : prev));
+                  }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleSelect(i);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      toggleSelect(i);
+                    }
+                  }}
                 >
                   <polygon points={g.sectorPoints} className="hex-sector-fill" />
                   <path d={g.spokePath} className="hex-spoke" />
@@ -257,7 +390,7 @@ export function Hero({ isIntro = false }: HeroProps) {
                     r={isActive ? 7.5 : 4.5}
                     className="hex-vertex-dot"
                   />
-                </a>
+                </g>
               );
             })}
 
@@ -289,70 +422,172 @@ export function Hero({ isIntro = false }: HeroProps) {
             )}
           </div>
 
-          {/* 6 Interactive Frosted-Glass Corner Nodes (Desktop / Tablet) */}
+          {/* 6 Interactive Magnetic & Expandable Frosted-Glass Corner Badges (Desktop / Tablet) */}
           {hexZones.map((zone, i) => {
             const g = HEX_GEOM[i];
+            const isSelected = selectedIndex === i;
             const isActive = activeIndex === i;
+            const isDimmed = hasSelection && !isSelected;
+
             return (
-              <a
+              <div
                 key={zone.id}
-                href={zone.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`hex-node hex-node-${g.badgeAlign}${isActive ? ' is-active' : ''}`}
+                ref={(el) => {
+                  anchorRefs.current[i] = el;
+                }}
+                className={`hex-node-anchor hex-node-anchor-${g.badgeAlign}${isSelected ? ' is-selected' : ''}${isDimmed ? ' is-dimmed' : ''}`}
                 style={{
                   left: `${g.leftPct.toFixed(2)}%`,
                   top: `${g.topPct.toFixed(2)}%`,
                   '--idx': i,
                 } as React.CSSProperties}
-                onMouseEnter={() => setActiveIndex(i)}
-                onFocus={() => setActiveIndex(i)}
-                onBlur={() => setActiveIndex((prev) => (prev === i ? null : prev))}
-                aria-label={t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', { title: zone.title, host: zone.host })}
               >
-                <span className="hex-node-icon">
-                  <ZoneIcon name={zone.icon} size={18} />
-                </span>
-                <span className="hex-node-text">
-                  <span className="hex-node-name">{zone.shortLabel}</span>
-                  <span className="hex-node-host">{zone.host}</span>
-                </span>
-                <ArrowUpRight size={14} className="hex-node-arrow" aria-hidden="true" />
-              </a>
+                <div
+                  ref={(el) => {
+                    nodeRefs.current[i] = el;
+                  }}
+                  className={`hex-node${isActive ? ' is-active' : ''}${isSelected ? ' is-selected' : ''}`}
+                  onMouseEnter={() => {
+                    if (!hasSelection) setHoveredIndex(i);
+                  }}
+                  onMouseLeave={() => {
+                    if (!hasSelection) setHoveredIndex((prev) => (prev === i ? null : prev));
+                  }}
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <button
+                    type="button"
+                    className="hex-node-header"
+                    aria-expanded={isSelected}
+                    aria-label={
+                      isSelected
+                        ? `${zone.shortLabel} – ${t('karteSchlieen', 'Vorschau schließen')}`
+                        : t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', {
+                            title: zone.title,
+                            host: zone.host,
+                          })
+                    }
+                    onClick={() => toggleSelect(i)}
+                    onFocus={() => {
+                      if (!hasSelection) setHoveredIndex(i);
+                    }}
+                    onBlur={() => {
+                      if (!hasSelection) setHoveredIndex((prev) => (prev === i ? null : prev));
+                    }}
+                  >
+                    <span className="hex-node-icon">
+                      <ZoneIcon name={zone.icon} size={18} />
+                    </span>
+                    <span className="hex-node-text">
+                      <span className="hex-node-name">{zone.shortLabel}</span>
+                      <span className="hex-node-host">{zone.host}</span>
+                    </span>
+                    <span className="hex-node-action" aria-hidden="true">
+                      {isSelected ? (
+                        <X size={15} strokeWidth={2.2} className="hex-node-close-icon" />
+                      ) : (
+                        <ArrowUpRight size={14} className="hex-node-arrow" />
+                      )}
+                    </span>
+                  </button>
+
+                  <div className="hex-node-details" aria-hidden={!isSelected}>
+                    <div className="hex-node-details-inner">
+                      <p className="hex-node-summary">{zone.summary}</p>
+                      <div className="hex-node-tags">
+                        {zone.tags.map((tag) => (
+                          <span key={tag} className="hex-node-tag">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                      <HoldLaunchButton
+                        label={zone.launchLabel}
+                        hint={t('holdToLaunch', 'Halten')}
+                        url={zone.url}
+                        ariaLabel={t(
+                          'holdToLaunchAria',
+                          '{{label}} – gedrückt halten, um {{host}} zu öffnen',
+                          { label: zone.launchLabel, host: zone.host },
+                        )}
+                        disabled={!isSelected}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
 
-        {/* Dedicated Mobile 2x3 Interactive Zone Dock (paired with the Hexagon above) */}
+        {/* Dedicated Mobile 2x3 Interactive Expandable Zone Dock */}
         <div
-          className="hero-mobile-zones"
+          className={`hero-mobile-zones${hasSelection ? ' has-selection' : ''}`}
           aria-label={t('alleRyzones', 'Alle RYZONES')}
-          onMouseLeave={() => setActiveIndex(null)}
         >
           {hexZones.map((zone, i) => {
+            const isSelected = selectedIndex === i;
             const isActive = activeIndex === i;
+            const isDimmed = hasSelection && !isSelected;
+
             return (
-              <a
+              <div
                 key={`mobile-${zone.id}`}
-                href={zone.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`hero-mobile-zone-card${isActive ? ' is-active' : ''}`}
-                onMouseEnter={() => setActiveIndex(i)}
-                onTouchStart={() => setActiveIndex(i)}
-                onFocus={() => setActiveIndex(i)}
-                onBlur={() => setActiveIndex((prev) => (prev === i ? null : prev))}
-                aria-label={t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', { title: zone.title, host: zone.host })}
+                className={`hero-mobile-zone-card${isActive ? ' is-active' : ''}${isSelected ? ' is-selected' : ''}${isDimmed ? ' is-dimmed' : ''}`}
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hero-mobile-zone-icon">
-                  <ZoneIcon name={zone.icon} size={17} />
-                </span>
-                <span className="hero-mobile-zone-text">
-                  <span className="hero-mobile-zone-name">{zone.shortLabel}</span>
-                  <span className="hero-mobile-zone-host">{zone.host}</span>
-                </span>
-                <ArrowUpRight size={13} className="hero-mobile-zone-arrow" aria-hidden="true" />
-              </a>
+                <button
+                  type="button"
+                  className="hero-mobile-zone-header"
+                  aria-expanded={isSelected}
+                  aria-label={
+                    isSelected
+                      ? `${zone.shortLabel} – ${t('karteSchlieen', 'Vorschau schließen')}`
+                      : t('titleAufHostOffnen', '{{title}} auf {{host}} öffnen', {
+                          title: zone.title,
+                          host: zone.host,
+                        })
+                  }
+                  onClick={() => toggleSelect(i)}
+                >
+                  <span className="hero-mobile-zone-icon">
+                    <ZoneIcon name={zone.icon} size={17} />
+                  </span>
+                  <span className="hero-mobile-zone-text">
+                    <span className="hero-mobile-zone-name">{zone.shortLabel}</span>
+                    <span className="hero-mobile-zone-host">{zone.host}</span>
+                  </span>
+                  {isSelected ? (
+                    <X size={15} strokeWidth={2.2} className="hero-mobile-zone-close" aria-hidden="true" />
+                  ) : (
+                    <ArrowUpRight size={13} className="hero-mobile-zone-arrow" aria-hidden="true" />
+                  )}
+                </button>
+
+                <div className="hero-mobile-zone-details" aria-hidden={!isSelected}>
+                  <div className="hero-mobile-zone-details-inner">
+                    <p className="hex-node-summary">{zone.summary}</p>
+                    <div className="hex-node-tags">
+                      {zone.tags.map((tag) => (
+                        <span key={tag} className="hex-node-tag">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <HoldLaunchButton
+                      label={zone.launchLabel}
+                      hint={t('holdToLaunch', 'Halten')}
+                      url={zone.url}
+                      ariaLabel={t(
+                        'holdToLaunchAria',
+                        '{{label}} – gedrückt halten, um {{host}} zu öffnen',
+                        { label: zone.launchLabel, host: zone.host },
+                      )}
+                      disabled={!isSelected}
+                    />
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
@@ -364,6 +599,7 @@ export function Hero({ isIntro = false }: HeroProps) {
         className="hero-scroll-btn"
         aria-label={t('nachUntenZumHubScrollen', 'Nach unten zum Hub scrollen')}
         title={t('nachUntenZumHubScrollen', 'Nach unten zum Hub scrollen')}
+        onClick={(e) => e.stopPropagation()}
       >
         <ArrowDown size={18} strokeWidth={2.1} className="hero-scroll-icon" aria-hidden="true" />
       </a>

@@ -32,6 +32,7 @@ export interface ZoneItem {
   span: BentoSpan;
   backdrop: CardBackdropKind;
   ctaLabel: string;
+  launchLabel: string;
 }
 
 /**
@@ -74,6 +75,9 @@ export const ZONES: ZoneItem[] = [
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'dev.ryzone.de' });
     },
+    get launchLabel() {
+      return i18next.t('launchDev', 'Run Code');
+    },
   },
   {
     id: 'tech',
@@ -108,6 +112,9 @@ export const ZONES: ZoneItem[] = [
     backdrop: 'tech-grid',
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'tech.ryzone.de' });
+    },
+    get launchLabel() {
+      return i18next.t('launchTech', 'System booten');
     },
   },
   {
@@ -144,6 +151,9 @@ export const ZONES: ZoneItem[] = [
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'prints.ryzone.de' });
     },
+    get launchLabel() {
+      return i18next.t('launchPrints', 'Druck starten');
+    },
   },
   {
     id: 'design',
@@ -178,6 +188,9 @@ export const ZONES: ZoneItem[] = [
     backdrop: 'design-grid',
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'design.ryzone.de' });
+    },
+    get launchLabel() {
+      return i18next.t('launchDesign', 'Canvas öffnen');
     },
   },
   {
@@ -214,6 +227,9 @@ export const ZONES: ZoneItem[] = [
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'audio.ryzone.de' });
     },
+    get launchLabel() {
+      return i18next.t('launchAudio', 'Play Now');
+    },
   },
   {
     id: 'gaming',
@@ -248,6 +264,9 @@ export const ZONES: ZoneItem[] = [
     backdrop: 'gaming-grid',
     get ctaLabel() {
       return i18next.t('ctaVisitHost', 'Zu {{host}}', { host: 'gaming.ryzone.de' });
+    },
+    get launchLabel() {
+      return i18next.t('launchGaming', 'Start Game');
     },
   },
 ];
