@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
 import { getHubHref } from '../utils/zoneRouting';
+import { DevPinnedProjects } from './DevPinnedProjects';
 import { ZoneBlueprintBackdrop } from './ZoneBlueprintBackdrop';
 import { ZoneIcon } from './ZoneIcon';
 import './ZoneLandingPage.css';
@@ -28,6 +29,7 @@ export function ZoneLandingPage({
   const overviewReveal = useReveal<HTMLDivElement>(0.12);
   const projectsReveal = useReveal<HTMLDivElement>(0.12);
 
+  const isDevZone = zone.slug === 'dev';
   const subdomainPrefix = zone.host.replace(/\.ryzone\.de$/i, '');
 
   return (
@@ -119,7 +121,15 @@ export function ZoneLandingPage({
           {/* Action Row */}
           <div className="zone-hero-actions">
             <a href="#projects" className="zone-btn-primary">
-              <span>{isEn ? 'Explore zone' : 'Bereich entdecken'}</span>
+              <span>
+                {isDevZone
+                  ? isEn
+                    ? 'Pinned projects'
+                    : 'Gepinnte Projekte'
+                  : isEn
+                    ? 'Explore zone'
+                    : 'Bereich entdecken'}
+              </span>
               <ArrowDown size={15} strokeWidth={2.2} aria-hidden="true" />
             </a>
 
@@ -144,119 +154,141 @@ export function ZoneLandingPage({
 
         {/* Minimal Bottom Scroll-Down Button */}
         <a
-          href="#overview"
+          href={isDevZone ? '#projects' : '#overview'}
           className="zone-scroll-btn"
-          aria-label={isEn ? 'Scroll to overview' : 'Nach unten zum Überblick scrollen'}
-          title={isEn ? 'Scroll to overview' : 'Nach unten zum Überblick scrollen'}
+          aria-label={
+            isDevZone
+              ? isEn
+                ? 'Scroll to pinned projects'
+                : 'Nach unten zu den gepinnten Projekten scrollen'
+              : isEn
+                ? 'Scroll to overview'
+                : 'Nach unten zum Überblick scrollen'
+          }
+          title={
+            isDevZone
+              ? isEn
+                ? 'Scroll to pinned projects'
+                : 'Nach unten zu den gepinnten Projekten scrollen'
+              : isEn
+                ? 'Scroll to overview'
+                : 'Nach unten zum Überblick scrollen'
+          }
         >
           <ArrowDown size={18} strokeWidth={2.1} className="zone-scroll-icon" aria-hidden="true" />
         </a>
       </section>
 
-      {/* Section 1: Focus Pillars */}
-      <section id="overview" className="zone-section" aria-labelledby="zone-overview-heading">
-        <div className="container">
-          <div
-            ref={overviewReveal.ref}
-            className="section-header reveal"
-            data-reveal-ready={overviewReveal.ready || undefined}
-            data-visible={overviewReveal.visible || undefined}
-          >
-            <h2 id="zone-overview-heading" className="display-heading">
-              {isEn ? 'FOCUS AREAS' : 'FOKUS & THEMEN'}
-            </h2>
-            <p>{zone.compactDetail}</p>
-          </div>
-
-          <div className="zone-pillars-grid">
-            {zone.highlights.map((item, idx) => (
-              <article
-                key={item.title}
-                className="zone-pillar-card glass-panel"
+      {isDevZone ? (
+        <DevPinnedProjects />
+      ) : (
+        <>
+          {/* Section 1: Focus Pillars */}
+          <section id="overview" className="zone-section" aria-labelledby="zone-overview-heading">
+            <div className="container">
+              <div
+                ref={overviewReveal.ref}
+                className="section-header reveal"
+                data-reveal-ready={overviewReveal.ready || undefined}
+                data-visible={overviewReveal.visible || undefined}
               >
-                <div className="zone-pillar-head">
-                  <span className="zone-pillar-index">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span className="zone-pillar-dot" aria-hidden="true" />
-                </div>
-                <h3 className="display-heading zone-pillar-title">{item.title}</h3>
-                <p className="zone-pillar-desc">{item.description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Projects & Modular Showcase Slots */}
-      <section id="projects" className="zone-section zone-section-last" aria-labelledby="zone-projects-heading">
-        <div className="container">
-          <div
-            ref={projectsReveal.ref}
-            className="section-header reveal"
-            data-reveal-ready={projectsReveal.ready || undefined}
-            data-visible={projectsReveal.visible || undefined}
-          >
-            <h2 id="zone-projects-heading" className="display-heading">
-              {isEn ? 'PROJECTS & LABS' : 'PROJEKTE & INHALTE'}
-            </h2>
-            <p>
-              {isEn
-                ? `This RYZONE is live and being populated with dedicated builds, write-ups, and releases under ${zone.host}.`
-                : `Diese RYZONE ist vorbereitet und wird Schritt für Schritt mit eigenen Projekten, Dokus und Releases unter ${zone.host} gefüllt.`}
-            </p>
-          </div>
-
-          <div className="zone-projects-grid">
-            {zone.featuredProject && (
-              <a
-                href={zone.featuredProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="zone-project-card zone-project-featured glass-panel"
-              >
-                <div className="zone-project-top">
-                  <span className="zone-project-badge is-live">
-                    <Sparkles size={13} aria-hidden="true" />
-                    <span>{zone.featuredProject.badge}</span>
-                  </span>
-                  <span className="zone-project-host">{zone.featuredProject.host}</span>
-                </div>
-                <h3 className="display-heading zone-project-title">
-                  {zone.featuredProject.title}
-                </h3>
-                <p className="zone-project-desc">{zone.featuredProject.description}</p>
-                <span className="zone-project-cta">
-                  <span>{isEn ? 'Open project' : 'Projekt öffnen'}</span>
-                  <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-                </span>
-              </a>
-            )}
-
-            <div className="zone-project-card zone-project-wip glass-panel">
-              <div className="zone-project-top">
-                <span className="zone-project-badge">
-                  <Layers size={13} aria-hidden="true" />
-                  <span>{isEn ? 'In Progress' : 'In Arbeit'}</span>
-                </span>
-                <span className="zone-project-host">{zone.host}</span>
+                <h2 id="zone-overview-heading" className="display-heading">
+                  {isEn ? 'FOCUS AREAS' : 'FOKUS & THEMEN'}
+                </h2>
+                <p>{zone.compactDetail}</p>
               </div>
-              <h3 className="display-heading zone-project-title">
-                {isEn ? 'MORE COMING SOON' : 'WEITERE PROJEKTE FOLGEN'}
-              </h3>
-              <p className="zone-project-desc">
-                {isEn
-                  ? 'New entries, showcases, and technical breakdowns for this zone are currently being prepared on the workbench.'
-                  : 'Neue Einträge, Showcases und technische Einblicke für diesen Bereich entstehen gerade auf der Werkbank.'}
-              </p>
-              <a href={getHubHref('kontakt')} className="zone-project-cta">
-                <span>{isEn ? 'Get in touch via ryzone.de' : 'Kontakt über ryzone.de'}</span>
-                <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
-              </a>
+
+              <div className="zone-pillars-grid">
+                {zone.highlights.map((item, idx) => (
+                  <article
+                    key={item.title}
+                    className="zone-pillar-card glass-panel"
+                  >
+                    <div className="zone-pillar-head">
+                      <span className="zone-pillar-index">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="zone-pillar-dot" aria-hidden="true" />
+                    </div>
+                    <h3 className="display-heading zone-pillar-title">{item.title}</h3>
+                    <p className="zone-pillar-desc">{item.description}</p>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+
+          {/* Section 2: Projects & Modular Showcase Slots */}
+          <section id="projects" className="zone-section zone-section-last" aria-labelledby="zone-projects-heading">
+            <div className="container">
+              <div
+                ref={projectsReveal.ref}
+                className="section-header reveal"
+                data-reveal-ready={projectsReveal.ready || undefined}
+                data-visible={projectsReveal.visible || undefined}
+              >
+                <h2 id="zone-projects-heading" className="display-heading">
+                  {isEn ? 'PROJECTS & LABS' : 'PROJEKTE & INHALTE'}
+                </h2>
+                <p>
+                  {isEn
+                    ? `This RYZONE is live and being populated with dedicated builds, write-ups, and releases under ${zone.host}.`
+                    : `Diese RYZONE ist vorbereitet und wird Schritt für Schritt mit eigenen Projekten, Dokus und Releases unter ${zone.host} gefüllt.`}
+                </p>
+              </div>
+
+              <div className="zone-projects-grid">
+                {zone.featuredProject && (
+                  <a
+                    href={zone.featuredProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="zone-project-card zone-project-featured glass-panel"
+                  >
+                    <div className="zone-project-top">
+                      <span className="zone-project-badge is-live">
+                        <Sparkles size={13} aria-hidden="true" />
+                        <span>{zone.featuredProject.badge}</span>
+                      </span>
+                      <span className="zone-project-host">{zone.featuredProject.host}</span>
+                    </div>
+                    <h3 className="display-heading zone-project-title">
+                      {zone.featuredProject.title}
+                    </h3>
+                    <p className="zone-project-desc">{zone.featuredProject.description}</p>
+                    <span className="zone-project-cta">
+                      <span>{isEn ? 'Open project' : 'Projekt öffnen'}</span>
+                      <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                    </span>
+                  </a>
+                )}
+
+                <div className="zone-project-card zone-project-wip glass-panel">
+                  <div className="zone-project-top">
+                    <span className="zone-project-badge">
+                      <Layers size={13} aria-hidden="true" />
+                      <span>{isEn ? 'In Progress' : 'In Arbeit'}</span>
+                    </span>
+                    <span className="zone-project-host">{zone.host}</span>
+                  </div>
+                  <h3 className="display-heading zone-project-title">
+                    {isEn ? 'MORE COMING SOON' : 'WEITERE PROJEKTE FOLGEN'}
+                  </h3>
+                  <p className="zone-project-desc">
+                    {isEn
+                      ? 'New entries, showcases, and technical breakdowns for this zone are currently being prepared on the workbench.'
+                      : 'Neue Einträge, Showcases und technische Einblicke für diesen Bereich entstehen gerade auf der Werkbank.'}
+                  </p>
+                  <a href={getHubHref('kontakt')} className="zone-project-cta">
+                    <span>{isEn ? 'Get in touch via ryzone.de' : 'Kontakt über ryzone.de'}</span>
+                    <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </div>
   );
 }

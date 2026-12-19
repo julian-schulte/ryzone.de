@@ -32,16 +32,27 @@ export function Header({ activeZone = null }: HeaderProps) {
   const hubHref = getHubHref();
 
   const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean }> = activeZone
-    ? [
-        { href: hubHref, label: t('hub', 'Hub') },
-        { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
-        { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
-        {
-          href: 'https://agytmpl.ryzone.de/',
-          label: t('antigravityTemplates', 'Antigravity Templates'),
-          external: true,
-        },
-      ]
+    ? activeZone.slug === 'dev'
+      ? [
+          { href: hubHref, label: t('hub', 'Hub') },
+          { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
+          { href: 'https://github.com/julian-schulte', label: 'GitHub', external: true },
+          {
+            href: 'https://agytmpl.ryzone.de/',
+            label: t('antigravityTemplates', 'Antigravity Templates'),
+            external: true,
+          },
+        ]
+      : [
+          { href: hubHref, label: t('hub', 'Hub') },
+          { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
+          { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
+          {
+            href: 'https://agytmpl.ryzone.de/',
+            label: t('antigravityTemplates', 'Antigravity Templates'),
+            external: true,
+          },
+        ]
     : [
         { href: '#hub', label: t('hub', 'Hub') },
         { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },

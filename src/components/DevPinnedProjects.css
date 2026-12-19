@@ -1,0 +1,848 @@
+.dev-pinned-section {
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(4.5rem, 8vw, 6.75rem);
+}
+
+.dev-pinned-header {
+  margin-bottom: clamp(2rem, 3.8vw, 3rem);
+}
+
+.dev-pinned-header-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.dev-github-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 254, 0, 0.08);
+  border: 1px solid rgba(0, 254, 0, 0.3);
+  color: var(--ry-green);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition:
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.dev-github-pill:hover {
+  background: rgba(0, 254, 0, 0.14);
+  border-color: var(--ry-green);
+  transform: translateY(-1px);
+}
+
+.dev-pinned-title {
+  font-size: var(--text-h2);
+}
+
+.dev-pinned-lead {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--ry-ink-secondary);
+  font-size: var(--text-lead);
+  line-height: 1.58;
+}
+
+/* 2-Column Responsive Showcase Grid */
+.dev-pinned-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+@media (min-width: 920px) {
+  .dev-pinned-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dev-project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    transform var(--dur-mid) var(--ease-expo),
+    border-color var(--dur-mid) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+.dev-project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--ry-green-border);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* ==========================================================================
+   16:9 Live Preview Animation Frame
+   ========================================================================== */
+.dev-preview-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  background: #090b09;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.dev-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dev-preview-chrome {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 30px;
+  padding: 0 0.85rem;
+  background: rgba(16, 19, 16, 0.92);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.dev-preview-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dev-preview-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  display: block;
+}
+
+.dev-preview-dots i:first-child {
+  background: rgba(0, 254, 0, 0.52);
+}
+
+.dev-preview-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.67rem;
+  color: var(--ry-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dev-preview-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+.dev-preview-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ry-green);
+  box-shadow: 0 0 8px var(--ry-green);
+  animation: devPreviewPulse 2.2s ease-in-out infinite;
+}
+
+.dev-scene {
+  position: relative;
+  flex: 1;
+  padding: clamp(0.7rem, 1.5vw, 1.05rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+  overflow: hidden;
+  background: radial-gradient(
+    80% 90% at 50% 45%,
+    rgba(0, 254, 0, 0.07) 0%,
+    rgba(10, 12, 10, 0.96) 72%
+  );
+}
+
+.dev-scene-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* --- Preview Scene 1: Antigravity Templates Registry + CLI Loop --- */
+.agy-demo-topbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.agy-demo-brand {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ry-green);
+}
+
+.agy-demo-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.agy-demo-tab {
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: var(--ry-ink-muted);
+}
+
+.agy-tab-1 {
+  animation: agyTabCycle 8s ease-in-out 0s infinite;
+}
+.agy-tab-2 {
+  animation: agyTabCycle 8s ease-in-out 2s infinite;
+}
+.agy-tab-3 {
+  animation: agyTabCycle 8s ease-in-out 4s infinite;
+}
+.agy-tab-4 {
+  animation: agyTabCycle 8s ease-in-out 6s infinite;
+}
+
+.agy-demo-cards {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.agy-demo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  padding: 0.55rem 0.6rem;
+  border-radius: 9px;
+  background: rgba(18, 22, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.agy-card-1 {
+  animation: agyCardHighlight 8s ease-in-out 0s infinite;
+}
+.agy-card-2 {
+  animation: agyCardHighlight 8s ease-in-out 2s infinite;
+}
+.agy-card-3 {
+  animation: agyCardHighlight 8s ease-in-out 4s infinite;
+}
+
+.agy-card-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ry-green);
+}
+
+.agy-card-name {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agy-card-bar {
+  height: 3px;
+  width: 68%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(0, 254, 0, 0.6), rgba(255, 255, 255, 0.12));
+}
+
+.agy-demo-cli {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 9px;
+  background: rgba(8, 10, 8, 0.94);
+  border: 1px solid rgba(0, 254, 0, 0.26);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.agy-cli-row {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.66rem;
+  color: var(--ry-ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.agy-cli-icon {
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+.agy-cli-cmd {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 1.5px solid var(--ry-green);
+  animation: agyCmdType 8s steps(38, end) infinite;
+}
+
+.agy-cli-progress-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.agy-cli-progress-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #00cc00, #00fe00);
+  animation: agyProgressSweep 8s ease-in-out infinite;
+}
+
+.agy-cli-status {
+  font-size: 0.62rem;
+  color: var(--ry-green);
+  animation: agyStatusFade 8s ease-in-out infinite;
+}
+
+/* --- Preview Scene 2: Bambu Filament Cost Calc Terminal + Telemetry Loop --- */
+.bambu-demo-layout {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+.bambu-demo-terminal {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.65rem 0.72rem;
+  border-radius: 9px;
+  background: rgba(8, 10, 8, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  color: var(--ry-ink-secondary);
+}
+
+.bambu-term-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bambu-prompt {
+  color: var(--ry-green);
+  font-weight: 700;
+}
+
+.bambu-key {
+  color: var(--ry-ink-primary);
+  font-weight: 600;
+}
+
+.bambu-line-1 {
+  animation: bambuStepIn 7s ease-out 0s infinite;
+}
+.bambu-line-2 {
+  animation: bambuStepIn 7s ease-out 0.35s infinite;
+}
+.bambu-line-3 {
+  animation: bambuStepIn 7s ease-out 0.7s infinite;
+}
+.bambu-line-4 {
+  animation: bambuStepIn 7s ease-out 1.05s infinite;
+}
+
+.bambu-term-valid {
+  margin-top: 0.18rem;
+  color: var(--ry-green);
+  font-size: 0.62rem;
+  font-weight: 600;
+  animation: bambuValidGlow 7s ease-in-out infinite;
+}
+
+.bambu-demo-metrics {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.42rem;
+  padding: 0.62rem 0.72rem;
+  border-radius: 9px;
+  background: rgba(16, 20, 16, 0.88);
+  border: 1px solid rgba(0, 254, 0, 0.22);
+}
+
+.bambu-bar-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.bambu-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.61rem;
+  color: var(--ry-ink-secondary);
+}
+
+.bambu-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.bambu-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(0, 254, 0, 0.58), #00fe00);
+}
+
+.bambu-fill-1 {
+  width: 58%;
+  animation: bambuBarFill 7s cubic-bezier(0.22, 1, 0.36, 1) 0s infinite;
+}
+
+.bambu-fill-2 {
+  width: 24%;
+  animation: bambuBarFill 7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s infinite;
+}
+
+.bambu-fill-3 {
+  width: 84%;
+  animation: bambuBarFill 7s cubic-bezier(0.22, 1, 0.36, 1) 0.6s infinite;
+}
+
+.bambu-total-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+  padding: 0.34rem 0.55rem;
+  border-radius: 7px;
+  background: rgba(0, 254, 0, 0.12);
+  border: 1px solid rgba(0, 254, 0, 0.42);
+  animation: bambuTotalPulse 7s ease-in-out infinite;
+}
+
+.bambu-total-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ry-ink-secondary);
+}
+
+.bambu-total-val {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--ry-green);
+}
+
+@media (max-width: 520px) {
+  .bambu-demo-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .agy-demo-tabs {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Project Details, Categorized Labels & Actions
+   ========================================================================== */
+.dev-project-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.dev-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dev-project-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ry-ink-secondary);
+}
+
+.dev-project-badge.is-live {
+  background: rgba(0, 254, 0, 0.1);
+  border-color: rgba(0, 254, 0, 0.4);
+  color: var(--ry-green);
+}
+
+.dev-project-repo {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--ry-ink-muted);
+}
+
+.dev-project-name {
+  font-size: clamp(1.9rem, 2.5vw, 2.35rem);
+  line-height: 0.94;
+}
+
+.dev-project-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ry-ink-secondary);
+  flex: 1;
+}
+
+.dev-project-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  padding-top: 0.2rem;
+}
+
+.dev-tech-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.dev-tech-label.is-language {
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ry-ink-primary);
+}
+
+.dev-tech-label.is-tool {
+  background: rgba(0, 254, 0, 0.07);
+  border: 1px solid rgba(0, 254, 0, 0.26);
+  color: var(--ry-ink-primary);
+}
+
+.dev-tech-label.is-stack {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ry-ink-secondary);
+}
+
+.dev-tech-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dev-project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dev-action-primary,
+.dev-action-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 39px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition:
+    transform var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+.dev-action-primary {
+  background: rgba(8, 12, 8, 0.9);
+  border: 1.5px solid var(--ry-green);
+  color: var(--ry-ink-primary);
+  box-shadow: 0 0 18px -6px rgba(0, 254, 0, 0.36);
+}
+
+.dev-action-primary:hover {
+  transform: translateY(-1.5px);
+  background: var(--ry-green);
+  color: var(--ry-ink-on-green);
+  box-shadow: 0 10px 24px -6px rgba(0, 254, 0, 0.5);
+}
+
+.dev-action-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ry-ink-secondary);
+}
+
+.dev-action-secondary:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--ry-green-border);
+  color: var(--ry-ink-primary);
+}
+
+/* Compact Bottom GitHub Strip */
+.dev-more-bar {
+  margin-top: clamp(1.35rem, 2.5vw, 1.85rem);
+  padding: 1rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dev-more-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ry-ink-secondary);
+  font-size: 0.88rem;
+}
+
+.dev-more-copy svg {
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+.dev-more-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dev-more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ry-green);
+  transition: opacity var(--dur-fast) var(--ease-expo);
+}
+
+.dev-more-link.is-muted {
+  color: var(--ry-ink-secondary);
+}
+
+.dev-more-link:hover {
+  opacity: 0.82;
+}
+
+/* ==========================================================================
+   Preview Loop Keyframes
+   ========================================================================== */
+@keyframes devPreviewPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes agyTabCycle {
+  0%,
+  24% {
+    background: rgba(0, 254, 0, 0.16);
+    border-color: rgba(0, 254, 0, 0.6);
+    color: #00fe00;
+  }
+  28%,
+  100% {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: var(--ry-ink-muted);
+  }
+}
+
+@keyframes agyCardHighlight {
+  0%,
+  24% {
+    border-color: rgba(0, 254, 0, 0.58);
+    box-shadow: 0 0 18px -6px rgba(0, 254, 0, 0.35);
+    transform: translateY(-2px);
+  }
+  30%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: none;
+    transform: translateY(0);
+  }
+}
+
+@keyframes agyCmdType {
+  0%,
+  8% {
+    max-width: 0;
+  }
+  42%,
+  88% {
+    max-width: 44ch;
+  }
+  95%,
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes agyProgressSweep {
+  0%,
+  36% {
+    transform: scaleX(0);
+  }
+  66%,
+  88% {
+    transform: scaleX(1);
+  }
+  96%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes agyStatusFade {
+  0%,
+  62% {
+    opacity: 0.25;
+  }
+  70%,
+  88% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes bambuStepIn {
+  0% {
+    opacity: 0.35;
+  }
+  18%,
+  84% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes bambuBarFill {
+  0%,
+  10% {
+    transform: scaleX(0.08);
+  }
+  38%,
+  84% {
+    transform: scaleX(1);
+  }
+  95%,
+  100% {
+    transform: scaleX(0.08);
+  }
+}
+
+@keyframes bambuValidGlow {
+  0%,
+  30% {
+    opacity: 0.3;
+  }
+  44%,
+  84% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes bambuTotalPulse {
+  0%,
+  44% {
+    box-shadow: none;
+  }
+  58%,
+  82% {
+    box-shadow: 0 0 20px -4px rgba(0, 254, 0, 0.42);
+  }
+  100% {
+    box-shadow: none;
+  }
+}
