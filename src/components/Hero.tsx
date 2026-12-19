@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, RotateCcw, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
-import { HoldLaunchButton } from './HoldLaunchButton';
+import { HoldLaunchButton, type HoldLaunchHandle } from './HoldLaunchButton';
 import { ZoneIcon } from './ZoneIcon';
 import './Hero.css';
 
@@ -11,8 +11,8 @@ const CY = 300;
 const HEX_R = 166;
 const INNER_R = 68;
 const RAY_OUTER_R = 540;
-const MAGNET_RADIUS = 210;
-const MAGNET_MAX_PULL = 14;
+const MAGNET_RADIUS = 185;
+const MAGNET_MAX_PULL = 8.5;
 
 interface HexCornerGeom {
   vx: number;
@@ -92,22 +92,42 @@ const INNER_HEX_POINTS = Array.from({ length: 6 }, (_, i) => {
 
 interface HeroProps {
   isIntro?: boolean;
+  introKey?: number;
+  onReplayIntro?: () => void;
 }
 
-export function Hero({ isIntro = false }: HeroProps) {
+export function Hero({ isIntro = false, introKey = 0, onReplayIntro }: HeroProps) {
   const { t } = useTranslation();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
+  const heroRef = useRef<HTMLElement | null>(null);
   const anchorRefs = useRef<(HTMLDivElement | null)[]>([]);
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const desktopHeaderBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const mobileHeaderBtnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const desktopLaunchRefs = useRef<(HoldLaunchHandle | null)[]>([]);
+  const mobileLaunchRefs = useRef<(HoldLaunchHandle | null)[]>([]);
   const magnetRafRef = useRef<number | null>(null);
   const pointerPosRef = useRef<{ x: number; y: number } | null>(null);
 
   const activeIndex = selectedIndex !== null ? selectedIndex : hoveredIndex;
   const activeZone = activeIndex !== null ? hexZones[activeIndex] : null;
   const hasSelection = selectedIndex !== null;
+
+  const getLaunchHandle = useCallback((index: number): HoldLaunchHandle | null => {
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768;
+    return isDesktop ? desktopLaunchRefs.current[index] : mobileLaunchRefs.current[index];
+  }, []);
+
+  const focusBadgeHeader = useCallback((index: number) => {
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768;
+    const btn = isDesktop
+      ? desktopHeaderBtnRefs.current[index]
+      : mobileHeaderBtnRefs.current[index];
+    btn?.focus({ preventScroll: true });
+  }, []);
 
   const resetMagnets = useCallback(() => {
     if (magnetRafRef.current !== null) {
@@ -142,9 +162,9 @@ export function Hero({ isIntro = false }: HeroProps) {
       const dist = Math.hypot(dx, dy);
 
       if (dist < MAGNET_RADIUS) {
-        const strength = Math.pow(1 - dist / MAGNET_RADIUS, 1.35);
-        const pullX = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dx * 0.17 * strength));
-        const pullY = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dy * 0.17 * strength));
+        const strength = Math.pow(1 - dist / MAGNET_RADIUS, 1.5);
+        const pullX = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dx * 0.11 * strength));
+        const pullY = Math.max(-MAGNET_MAX_PULL, Math.min(MAGNET_MAX_PULL, dy * 0.11 * strength));
         node.style.setProperty('--mag-x', `${pullX.toFixed(2)}px`);
         node.style.setProperty('--mag-y', `${pullY.toFixed(2)}px`);
       } else {
@@ -173,16 +193,94 @@ export function Hero({ isIntro = false }: HeroProps) {
     }
   }, [hasSelection, isIntro, resetMagnets]);
 
+  /* Keyboard Navigation: ArrowLeft / ArrowRight cycle Hexagon, Enter opens card, Hold Enter launches */
   useEffect(() => {
-    if (!hasSelection) return;
+    if (isIntro) return;
+
+    const isHeroKeyboardContext = () => {
+      if (document.querySelector('[role="dialog"]')) return false;
+      if (window.scrollY > window.innerHeight * 0.65) return false;
+
+      const activeEl = document.activeElement as HTMLElement | null;
+      if (!activeEl || activeEl === document.body || activeEl === document.documentElement) {
+        return true;
+      }
+
+      const tag = activeEl.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || activeEl.isContentEditable) {
+        return false;
+      }
+
+      if (!heroRef.current?.contains(activeEl)) return false;
+      if (activeEl.classList.contains('hero-replay-btn') || activeEl.classList.contains('hero-scroll-btn')) {
+        return false;
+      }
+
+      return true;
+    };
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && selectedIndex !== null) {
+        e.preventDefault();
+        getLaunchHandle(selectedIndex)?.cancelHold();
+        const prevIdx = selectedIndex;
         setSelectedIndex(null);
+        setHoveredIndex(prevIdx);
+        window.requestAnimationFrame(() => focusBadgeHeader(prevIdx));
+        return;
+      }
+
+      if (!isHeroKeyboardContext()) return;
+
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const step = e.key === 'ArrowRight' ? 1 : -1;
+        const count = hexZones.length;
+        const base = selectedIndex !== null ? selectedIndex : hoveredIndex;
+        const next = base === null ? (step === 1 ? 0 : count - 1) : (base + step + count) % count;
+
+        if (selectedIndex !== null) {
+          getLaunchHandle(selectedIndex)?.cancelHold();
+          setSelectedIndex(next);
+          window.requestAnimationFrame(() => getLaunchHandle(next)?.focus());
+        } else {
+          setHoveredIndex(next);
+          focusBadgeHeader(next);
+        }
+        return;
+      }
+
+      if (e.key === 'Enter') {
+        if (selectedIndex === null) {
+          if (!e.repeat && hoveredIndex !== null) {
+            e.preventDefault();
+            const targetIdx = hoveredIndex;
+            setSelectedIndex(targetIdx);
+            window.requestAnimationFrame(() => getLaunchHandle(targetIdx)?.focus());
+          }
+          return;
+        }
+
+        if (!e.repeat) {
+          e.preventDefault();
+          getLaunchHandle(selectedIndex)?.startHold();
+        }
       }
     };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
-  }, [hasSelection]);
+
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === 'Enter' && selectedIndex !== null) {
+        getLaunchHandle(selectedIndex)?.cancelHold();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, [focusBadgeHeader, getLaunchHandle, hexZones.length, hoveredIndex, isIntro, selectedIndex]);
 
   useEffect(() => {
     return () => {
@@ -197,8 +295,17 @@ export function Hero({ isIntro = false }: HeroProps) {
     setSelectedIndex((prev) => (prev === index ? null : index));
   };
 
+  const handleReplayClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    setSelectedIndex(null);
+    setHoveredIndex(null);
+    resetMagnets();
+    onReplayIntro?.();
+  };
+
   return (
     <section
+      ref={heroRef}
       id="top"
       className={`hero-section${isIntro ? ' is-intro' : ''}`}
       aria-label={t('ryzoneHubStartbereich', 'RYZONE Hub Startbereich')}
@@ -219,7 +326,7 @@ export function Hero({ isIntro = false }: HeroProps) {
 
       {/* Dynamic Blueprint Backdrop centered on the full-viewport canvas */}
       <div className="hero-blueprint-backdrop" aria-hidden="true">
-        <div className="hero-blueprint-layer">
+        <div key={introKey} className="hero-blueprint-layer">
           <div className="hero-blueprint-grid" />
           <div className="hero-blueprint-scan" />
           <div className="hero-blueprint-vignette" />
@@ -227,9 +334,25 @@ export function Hero({ isIntro = false }: HeroProps) {
         </div>
       </div>
 
+      {/* Subtle top-right Replay Intro trigger (Desktop only) */}
+      {onReplayIntro && (
+        <button
+          type="button"
+          className="hero-replay-btn"
+          onClick={handleReplayClick}
+          disabled={isIntro}
+          tabIndex={isIntro ? -1 : 0}
+          aria-label={t('introWiederholen', 'Intro wiederholen')}
+        >
+          <RotateCcw size={12} strokeWidth={2} aria-hidden="true" />
+          <span>{t('introWiederholen', 'Intro wiederholen')}</span>
+        </button>
+      )}
+
       <div className="hero-canvas">
         {/* Centered Interactive 6-Corner RYZONE Hexagon */}
         <div
+          key={introKey}
           className={`hero-hex-stage${activeIndex !== null ? ' has-active' : ''}${hasSelection ? ' has-selection' : ''}${isIntro ? ' is-intro' : ''}`}
           onMouseLeave={() => {
             if (!hasSelection) setHoveredIndex(null);
@@ -348,7 +471,7 @@ export function Hero({ isIntro = false }: HeroProps) {
                 <g
                   key={zone.id}
                   role="button"
-                  tabIndex={isIntro ? -1 : 0}
+                  tabIndex={-1}
                   aria-expanded={selectedIndex === i}
                   aria-label={t('shortLabelHostOffnen', '{{shortLabel}} ({{host}}) öffnen', {
                     shortLabel: zone.shortLabel,
@@ -359,22 +482,9 @@ export function Hero({ isIntro = false }: HeroProps) {
                   onMouseEnter={() => {
                     if (!hasSelection) setHoveredIndex(i);
                   }}
-                  onFocus={() => {
-                    if (!hasSelection) setHoveredIndex(i);
-                  }}
-                  onBlur={() => {
-                    if (!hasSelection) setHoveredIndex((prev) => (prev === i ? null : prev));
-                  }}
                   onClick={(e) => {
                     e.stopPropagation();
                     toggleSelect(i);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      toggleSelect(i);
-                    }
                   }}
                 >
                   <polygon points={g.sectorPoints} className="hex-sector-fill" />
@@ -456,8 +566,12 @@ export function Hero({ isIntro = false }: HeroProps) {
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
+                    ref={(el) => {
+                      desktopHeaderBtnRefs.current[i] = el;
+                    }}
                     type="button"
                     className="hex-node-header"
+                    tabIndex={isIntro ? -1 : 0}
                     aria-expanded={isSelected}
                     aria-label={
                       isSelected
@@ -468,6 +582,12 @@ export function Hero({ isIntro = false }: HeroProps) {
                           })
                     }
                     onClick={() => toggleSelect(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        // Handled by unified keyboard handler (opens card or holds Launch button)
+                        e.preventDefault();
+                      }
+                    }}
                     onFocus={() => {
                       if (!hasSelection) setHoveredIndex(i);
                     }}
@@ -502,6 +622,9 @@ export function Hero({ isIntro = false }: HeroProps) {
                         ))}
                       </div>
                       <HoldLaunchButton
+                        ref={(handle) => {
+                          desktopLaunchRefs.current[i] = handle;
+                        }}
                         label={zone.launchLabel}
                         hint={t('holdToLaunch', 'Halten')}
                         url={zone.url}
@@ -537,6 +660,9 @@ export function Hero({ isIntro = false }: HeroProps) {
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
+                  ref={(el) => {
+                    mobileHeaderBtnRefs.current[i] = el;
+                  }}
                   type="button"
                   className="hero-mobile-zone-header"
                   aria-expanded={isSelected}
@@ -549,6 +675,17 @@ export function Hero({ isIntro = false }: HeroProps) {
                         })
                   }
                   onClick={() => toggleSelect(i)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                    }
+                  }}
+                  onFocus={() => {
+                    if (!hasSelection) setHoveredIndex(i);
+                  }}
+                  onBlur={() => {
+                    if (!hasSelection) setHoveredIndex((prev) => (prev === i ? null : prev));
+                  }}
                 >
                   <span className="hero-mobile-zone-icon">
                     <ZoneIcon name={zone.icon} size={17} />
@@ -575,6 +712,9 @@ export function Hero({ isIntro = false }: HeroProps) {
                       ))}
                     </div>
                     <HoldLaunchButton
+                      ref={(handle) => {
+                        mobileLaunchRefs.current[i] = handle;
+                      }}
                       label={zone.launchLabel}
                       hint={t('holdToLaunch', 'Halten')}
                       url={zone.url}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -20,6 +20,7 @@ export function App() {
   const { t } = useTranslation();
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const [isIntro, setIsIntro] = useState<boolean>(shouldPlayDesktopIntro);
+  const [introKey, setIntroKey] = useState<number>(0);
 
   useEffect(() => {
     if (!isIntro) return;
@@ -27,7 +28,13 @@ export function App() {
       setIsIntro(false);
     }, INTRO_DURATION_MS);
     return () => window.clearTimeout(timer);
-  }, [isIntro]);
+  }, [isIntro, introKey]);
+
+  const handleReplayIntro = useCallback(() => {
+    if (!shouldPlayDesktopIntro()) return;
+    setIntroKey((prev) => prev + 1);
+    setIsIntro(true);
+  }, []);
 
   return (
     <>
@@ -35,12 +42,12 @@ export function App() {
         {t('zumHauptinhaltSpringen', 'Zum Hauptinhalt springen')}
       </a>
 
-      <LiquidBackdrop isIntro={isIntro} />
+      <LiquidBackdrop isIntro={isIntro} introKey={introKey} />
 
       <Header />
 
       <main id="main-content">
-        <Hero isIntro={isIntro} />
+        <Hero isIntro={isIntro} introKey={introKey} onReplayIntro={handleReplayIntro} />
         <HubGrid />
         <VisionSection />
         <ContactSection />
