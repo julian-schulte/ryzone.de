@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -7,9 +8,11 @@ import { HubGrid } from './components/HubGrid';
 import { LegalDialog, type LegalDocType } from './components/LegalDialog';
 import { LiquidBackdrop } from './components/LiquidBackdrop';
 import { VisionSection } from './components/VisionSection';
-import { useTranslation } from 'react-i18next';
+import { ZoneLandingPage } from './components/ZoneLandingPage';
+import { detectActiveZone } from './utils/zoneRouting';
 
-const INTRO_DURATION_MS = 6950;
+const HUB_INTRO_DURATION_MS = 6950;
+const ZONE_INTRO_DURATION_MS = 2600;
 
 function shouldPlayDesktopIntro(): boolean {
   if (typeof window === 'undefined') return false;
@@ -18,17 +21,25 @@ function shouldPlayDesktopIntro(): boolean {
 
 export function App() {
   const { t } = useTranslation();
+  const activeZone = useMemo(() => detectActiveZone(), []);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
   const [isIntro, setIsIntro] = useState<boolean>(shouldPlayDesktopIntro);
   const [introKey, setIntroKey] = useState<number>(0);
+
+  const introDuration = activeZone ? ZONE_INTRO_DURATION_MS : HUB_INTRO_DURATION_MS;
+
+  useEffect(() => {
+    if (!activeZone) return;
+    document.title = `${activeZone.host} | RYZONE — ${activeZone.title}`;
+  }, [activeZone]);
 
   useEffect(() => {
     if (!isIntro) return;
     const timer = window.setTimeout(() => {
       setIsIntro(false);
-    }, INTRO_DURATION_MS);
+    }, introDuration);
     return () => window.clearTimeout(timer);
-  }, [isIntro, introKey]);
+  }, [introDuration, isIntro, introKey]);
 
   const handleReplayIntro = useCallback(() => {
     if (!shouldPlayDesktopIntro()) return;
@@ -42,15 +53,34 @@ export function App() {
         {t('zumHauptinhaltSpringen', 'Zum Hauptinhalt springen')}
       </a>
 
-      <LiquidBackdrop isIntro={isIntro} introKey={introKey} />
+      <LiquidBackdrop
+        isIntro={isIntro}
+        isZone={Boolean(activeZone)}
+        introKey={introKey}
+      />
 
-      <Header />
+      <Header activeZone={activeZone} />
 
       <main id="main-content">
-        <Hero isIntro={isIntro} introKey={introKey} onReplayIntro={handleReplayIntro} />
-        <HubGrid />
-        <VisionSection />
-        <ContactSection />
+        {activeZone ? (
+          <ZoneLandingPage
+            zone={activeZone}
+            isIntro={isIntro}
+            introKey={introKey}
+            onReplayIntro={handleReplayIntro}
+          />
+        ) : (
+          <>
+            <Hero
+              isIntro={isIntro}
+              introKey={introKey}
+              onReplayIntro={handleReplayIntro}
+            />
+            <HubGrid />
+            <VisionSection />
+            <ContactSection />
+          </>
+        )}
       </main>
 
       <Footer onOpenLegal={setLegalDoc} />

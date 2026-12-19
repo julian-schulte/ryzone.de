@@ -290,7 +290,8 @@
     border-color var(--dur-fast) var(--ease-expo);
 }
 
-.switcher-item:hover {
+.switcher-item:hover,
+.switcher-item.is-current {
   background: rgba(0, 254, 0, 0.08);
   border-color: rgba(0, 254, 0, 0.28);
 }

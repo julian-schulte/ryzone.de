@@ -17,7 +17,8 @@ Central hub for all **RYZONES**. Connects six separate project zones from a sing
 - **RYZONE Hub**: Six modular frosted-glass cards with technical blueprint vector backdrops and a cursor-localized 3D lift hover effect.
 - **About RYZO**: Elevated dark band with a 4:5 portrait placeholder and a compact profile summary.
 - **Contact**: Form with a visual math captcha, honeypot field, and server-side PHP mail delivery to `hi@ryzone.de`.
-- **Footer**: Direct links to all RYZONES, social links, and modal placeholders for legal notice and privacy policy.
+- **Footer**: Direct links to all RYZONES, social links, and protected legal notice / privacy policy modals (bilingual DE/EN with Canvas + click-to-reveal anti-scraper protection).
+- **Subdomain Landing Pages**: Shared Tech-Noir layout automatically generated for all six RYZONES (`dev`, `tech`, `3d`, `design`, `audio`, `gaming`) with custom animated blueprint backdrops, kinetic hero headers, and local `?zone=<slug>` preview support.
 
 ## Directory Layout
 
