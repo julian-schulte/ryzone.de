@@ -1,0 +1,220 @@
+.zone-bp-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.zone-bp-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, filter, transform;
+}
+
+.zone-bp-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 72% 68% at 50% 48%, #000 18%, rgba(0, 0, 0, 0.44) 56%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 72% 68% at 50% 48%, #000 18%, rgba(0, 0, 0, 0.44) 56%, transparent 90%);
+}
+
+.zone-bp-trace {
+  stroke: rgba(0, 254, 0, 0.22);
+  stroke-width: 1.35;
+}
+
+.zone-bp-pulse {
+  stroke: var(--ry-green);
+  stroke-opacity: 0.72;
+  stroke-width: 2;
+  stroke-dasharray: 96 760;
+  animation: zoneTraceFlow 7.5s linear infinite;
+}
+
+.zone-bp-pulse-b {
+  stroke-opacity: 0.56;
+  animation-duration: 9.5s;
+  animation-delay: -2.8s;
+}
+
+.zone-bp-pulse-c {
+  stroke-opacity: 0.62;
+  animation-duration: 11s;
+  animation-delay: -5.4s;
+}
+
+.zone-bp-nodes circle {
+  fill: var(--ry-green);
+  fill-opacity: 0.52;
+  stroke: rgba(12, 14, 12, 0.9);
+  stroke-width: 1.5;
+}
+
+.zone-bp-orbit-slow {
+  transform-origin: 800px 450px;
+  animation: zoneOrbitSpin 84s linear infinite;
+}
+
+.zone-bp-orbit-rev {
+  transform-origin: 800px 450px;
+  animation: zoneOrbitSpinRev 68s linear infinite;
+}
+
+.zone-bp-layer-scan {
+  stroke: var(--ry-green);
+  stroke-opacity: 0.38;
+  stroke-width: 1.6;
+  animation: zoneCadScan 6.4s ease-in-out infinite alternate;
+}
+
+.zone-bp-eq-bar {
+  stroke-opacity: 0.34;
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: zoneEqPulse 2.8s ease-in-out infinite alternate;
+}
+
+.zone-bp-playhead {
+  stroke: var(--ry-green);
+  stroke-opacity: 0.26;
+  stroke-width: 1.4;
+  stroke-dasharray: 6 6;
+  animation: zonePlayheadSweep 12s ease-in-out infinite alternate;
+}
+
+/* Soft green center glow matching main hero */
+.zone-bp-scan {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    42% 48% at 50% 48%,
+    rgba(0, 254, 0, 0.08) 0%,
+    rgba(0, 254, 0, 0.044) 24%,
+    rgba(0, 254, 0, 0.018) 46%,
+    rgba(0, 254, 0, 0.005) 62%,
+    transparent 76%
+  );
+  animation: blueprintBreath 8s ease-in-out infinite alternate;
+}
+
+/* Multi-stop dark edge vignette */
+.zone-bp-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 60% 58% at 50% 48%,
+      rgba(0, 0, 0, 0) 16%,
+      rgba(2, 3, 2, 0.16) 34%,
+      rgba(2, 3, 2, 0.38) 52%,
+      rgba(1, 2, 1, 0.62) 68%,
+      rgba(0, 0, 0, 0.82) 84%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.48) 0%,
+      rgba(0, 0, 0, 0.18) 12%,
+      transparent 26%
+    );
+}
+
+/* Anti-banding film grain on top of vignette */
+.zone-bp-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.075;
+  mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.12' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.86' intercept='-0.06'/%3E%3CfeFuncG type='linear' slope='0.86' intercept='-0.06'/%3E%3CfeFuncB type='linear' slope='0.86' intercept='-0.06'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 150px 150px;
+}
+
+/* Synced Desktop Intro: blur -> sharp reveal */
+@media (min-width: 768px) {
+  .zone-hero-section.is-intro .zone-bp-layer {
+    animation: zoneBlueprintReveal 2.2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  }
+}
+
+@keyframes zoneBlueprintReveal {
+  0% {
+    opacity: 0;
+    filter: blur(18px);
+    transform: scale(1.05);
+  }
+  42% {
+    opacity: 0.72;
+    filter: blur(8px);
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
+  }
+}
+
+@keyframes zoneTraceFlow {
+  from {
+    stroke-dashoffset: 856;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes zoneOrbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes zoneOrbitSpinRev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes zoneCadScan {
+  0% {
+    transform: translateY(-190px);
+    stroke-opacity: 0.14;
+  }
+  50% {
+    stroke-opacity: 0.5;
+  }
+  100% {
+    transform: translateY(190px);
+    stroke-opacity: 0.14;
+  }
+}
+
+@keyframes zoneEqPulse {
+  0% {
+    transform: scaleY(0.45);
+    stroke-opacity: 0.2;
+  }
+  100% {
+    transform: scaleY(1.08);
+    stroke-opacity: 0.55;
+  }
+}
+
+@keyframes zonePlayheadSweep {
+  0% {
+    transform: translateX(-460px);
+  }
+  100% {
+    transform: translateX(460px);
+  }
+}

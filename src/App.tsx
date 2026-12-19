@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -7,11 +8,44 @@ import { HubGrid } from './components/HubGrid';
 import { LegalDialog, type LegalDocType } from './components/LegalDialog';
 import { LiquidBackdrop } from './components/LiquidBackdrop';
 import { VisionSection } from './components/VisionSection';
-import { useTranslation } from 'react-i18next'
+import { ZoneLandingPage } from './components/ZoneLandingPage';
+import { detectActiveZone } from './utils/zoneRouting';
+
+const HUB_INTRO_DURATION_MS = 6950;
+const ZONE_INTRO_DURATION_MS = 2600;
+
+function shouldPlayDesktopIntro(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
+}
 
 export function App() {
-  const { t } = useTranslation()
+  const { t } = useTranslation();
+  const activeZone = useMemo(() => detectActiveZone(), []);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+  const [isIntro, setIsIntro] = useState<boolean>(shouldPlayDesktopIntro);
+  const [introKey, setIntroKey] = useState<number>(0);
+
+  const introDuration = activeZone ? ZONE_INTRO_DURATION_MS : HUB_INTRO_DURATION_MS;
+
+  useEffect(() => {
+    if (!activeZone) return;
+    document.title = `${activeZone.host} | RYZONE — ${activeZone.title}`;
+  }, [activeZone]);
+
+  useEffect(() => {
+    if (!isIntro) return;
+    const timer = window.setTimeout(() => {
+      setIsIntro(false);
+    }, introDuration);
+    return () => window.clearTimeout(timer);
+  }, [introDuration, isIntro, introKey]);
+
+  const handleReplayIntro = useCallback(() => {
+    if (!shouldPlayDesktopIntro()) return;
+    setIntroKey((prev) => prev + 1);
+    setIsIntro(true);
+  }, []);
 
   return (
     <>
@@ -19,20 +53,43 @@ export function App() {
         {t('zumHauptinhaltSpringen', 'Zum Hauptinhalt springen')}
       </a>
 
-      <LiquidBackdrop />
+      <LiquidBackdrop
+        isIntro={isIntro}
+        isZone={Boolean(activeZone)}
+        introKey={introKey}
+      />
 
-      <Header />
+      <Header activeZone={activeZone} />
 
       <main id="main-content">
-        <Hero />
-        <HubGrid />
-        <VisionSection />
-        <ContactSection />
+        {activeZone ? (
+          <ZoneLandingPage
+            zone={activeZone}
+            isIntro={isIntro}
+            introKey={introKey}
+            onReplayIntro={handleReplayIntro}
+          />
+        ) : (
+          <>
+            <Hero
+              isIntro={isIntro}
+              introKey={introKey}
+              onReplayIntro={handleReplayIntro}
+            />
+            <HubGrid />
+            <VisionSection />
+            <ContactSection />
+          </>
+        )}
       </main>
 
       <Footer onOpenLegal={setLegalDoc} />
 
-      <LegalDialog docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      <LegalDialog
+        docType={legalDoc}
+        onClose={() => setLegalDoc(null)}
+        onSwitchDoc={setLegalDoc}
+      />
     </>
   );
 }

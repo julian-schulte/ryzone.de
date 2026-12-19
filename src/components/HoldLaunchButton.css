@@ -1,0 +1,128 @@
+.hold-launch-btn {
+  --hold-progress: 0;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1.5px solid rgba(0, 254, 0, 0.72);
+  background: rgba(8, 10, 8, 0.92);
+  color: var(--ry-ink-primary);
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  box-shadow:
+    0 6px 20px -10px rgba(0, 0, 0, 0.85),
+    0 0 18px -8px rgba(0, 254, 0, 0.32),
+    inset 0 1px 0 rgba(0, 254, 0, 0.16);
+  transition:
+    transform 150ms var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-fast) var(--ease-expo);
+}
+
+.hold-launch-btn:hover,
+.hold-launch-btn:focus-visible {
+  border-color: var(--ry-green);
+  box-shadow:
+    0 10px 26px -10px rgba(0, 0, 0, 0.9),
+    0 0 22px -5px rgba(0, 254, 0, 0.48),
+    inset 0 1px 0 rgba(0, 254, 0, 0.28);
+}
+
+.hold-launch-btn.is-holding {
+  transform: scale(0.985);
+  border-color: var(--ry-green);
+  box-shadow:
+    0 0 28px -4px rgba(0, 254, 0, 0.58),
+    inset 0 0 14px -4px rgba(0, 254, 0, 0.35);
+}
+
+.hold-launch-btn.is-launched {
+  border-color: var(--ry-green);
+  box-shadow:
+    0 0 34px -2px rgba(0, 254, 0, 0.75),
+    inset 0 0 18px rgba(0, 254, 0, 0.45);
+}
+
+.hold-launch-content,
+.hold-launch-fill-layer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  width: 100%;
+  height: 100%;
+  padding: 0 0.84rem;
+}
+
+.hold-launch-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* Vibrant Green Progress Fill sweeping left -> right with crisp inverted dark text */
+.hold-launch-fill-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, #00d400 0%, #00fe00 100%);
+  color: var(--ry-ink-on-green);
+  pointer-events: none;
+  clip-path: inset(0 calc((1 - var(--hold-progress, 0)) * 100%) 0 0);
+  -webkit-clip-path: inset(0 calc((1 - var(--hold-progress, 0)) * 100%) 0 0);
+  will-change: clip-path;
+}
+
+/* Teko ALL-CAPS optical vertical centering: compensate Teko's tall em-box descender offset */
+.hold-launch-label {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  line-height: 0.82;
+  padding-top: 0.14em;
+}
+
+.hold-launch-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.hold-launch-hint {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0.72;
+}
+
+.hold-launch-arrow {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hold-launch-content .hold-launch-hint,
+.hold-launch-content .hold-launch-arrow {
+  color: var(--ry-green);
+}
+
+.hold-launch-fill-layer .hold-launch-hint,
+.hold-launch-fill-layer .hold-launch-arrow {
+  color: var(--ry-ink-on-green);
+  opacity: 0.88;
+}

@@ -11,8 +11,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  background-color: var(--ry-bg-deep);
-  scrollbar-color: var(--ry-onyx) var(--ry-bg-deep);
+  background-color: #000000;
+  scrollbar-color: var(--ry-onyx) #000000;
   scrollbar-width: thin;
 }
 
@@ -96,6 +96,18 @@ svg {
 
 .skip-link:focus {
   top: 1rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Layout Container */

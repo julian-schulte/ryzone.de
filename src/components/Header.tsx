@@ -1,16 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { ZONES } from '../data/zones';
+import { ZONES, type ZoneItem } from '../data/zones';
+import { getHubHref, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import { ZoneIcon } from './ZoneIcon';
 import './Header.css';
+
+interface HeaderProps {
+  activeZone?: ZoneItem | null;
+}
 
 const LANGUAGE_OPTIONS: ReadonlyArray<{ code: 'de' | 'en'; label: string }> = [
   { code: 'de', label: 'DE' },
   { code: 'en', label: 'EN' },
 ];
 
-export function Header() {
+export function Header({ activeZone = null }: HeaderProps) {
   const { t, i18n } = useTranslation();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -23,14 +28,33 @@ export function Header() {
     ? 'en'
     : 'de';
 
-  const navLinks = [
-    { href: '#hub', label: t('hub', 'Hub') },
-    { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
-    { href: '#kontakt', label: t('kontakt', 'Kontakt') },
-  ];
+  const localPreview = isLocalPreview();
+  const hubHref = getHubHref();
+
+  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean }> = activeZone
+    ? [
+        { href: hubHref, label: t('hub', 'Hub') },
+        { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
+        { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
+        {
+          href: 'https://agytmpl.ryzone.de/',
+          label: t('antigravityTemplates', 'Antigravity Templates'),
+          external: true,
+        },
+      ]
+    : [
+        { href: '#hub', label: t('hub', 'Hub') },
+        { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
+        { href: '#kontakt', label: t('kontakt', 'Kontakt') },
+        {
+          href: 'https://agytmpl.ryzone.de/',
+          label: t('antigravityTemplates', 'Antigravity Templates'),
+          external: true,
+        },
+      ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -61,9 +85,13 @@ export function Header() {
   };
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="container header-inner">
-        <a href="#top" className="brand-link" aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}>
+        <a
+          href={activeZone ? hubHref : '#top'}
+          className="brand-link"
+          aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}
+        >
           <img
             src="./brand/ryzone-full-white.svg"
             alt={t('ryzone', 'RYZONE')}
@@ -82,8 +110,17 @@ export function Header() {
 
         <nav className="header-nav" aria-label={t('hauptnavigation', 'Hauptnavigation')}>
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="header-nav-link">
-              {link.label}
+            <a
+              key={link.href}
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              className={`header-nav-link${link.external ? ' is-external' : ''}`}
+            >
+              <span>{link.label}</span>
+              {link.external && (
+                <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
+              )}
             </a>
           ))}
         </nav>
@@ -127,26 +164,31 @@ export function Header() {
                 className="switcher-popover"
                 aria-label={t('direktZuDenRyzonesWechseln', 'Direkt zu den RYZONES wechseln')}
               >
-                {ZONES.map((item) => (
-                  <a
-                    key={item.id}
-                    href={item.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    role="menuitem"
-                    className="switcher-item"
-                    onClick={() => setSwitcherOpen(false)}
-                  >
-                    <span className="switcher-item-icon">
-                      <ZoneIcon name={item.icon} size={17} />
-                    </span>
-                    <span className="switcher-item-text">
-                      <span className="switcher-item-domain">{item.host}</span>
-                      <span className="switcher-item-title">{item.title}</span>
-                    </span>
-                    <ArrowUpRight size={15} className="switcher-item-arrow" aria-hidden="true" />
-                  </a>
-                ))}
+                {ZONES.map((item) => {
+                  const isCurrent = activeZone?.id === item.id;
+                  const openExternal = !isCurrent && !localPreview;
+                  return (
+                    <a
+                      key={item.id}
+                      href={isCurrent ? '#top' : getZoneHref(item)}
+                      target={openExternal ? '_blank' : undefined}
+                      rel={openExternal ? 'noopener noreferrer' : undefined}
+                      role="menuitem"
+                      aria-current={isCurrent ? 'page' : undefined}
+                      className={`switcher-item${isCurrent ? ' is-current' : ''}`}
+                      onClick={() => setSwitcherOpen(false)}
+                    >
+                      <span className="switcher-item-icon">
+                        <ZoneIcon name={item.icon} size={17} />
+                      </span>
+                      <span className="switcher-item-text">
+                        <span className="switcher-item-domain">{item.host}</span>
+                        <span className="switcher-item-title">{item.title}</span>
+                      </span>
+                      <ArrowUpRight size={15} className="switcher-item-arrow" aria-hidden="true" />
+                    </a>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -173,10 +215,15 @@ export function Header() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="mobile-anchor-link"
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    className={`mobile-anchor-link${link.external ? ' is-external' : ''}`}
                     onClick={() => setMobileOpen(false)}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {link.external && (
+                      <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
+                    )}
                   </a>
                 ))}
               </nav>
@@ -201,25 +248,30 @@ export function Header() {
             </div>
 
             <div className="mobile-subdomain-list" aria-label={t('alleRyzones', 'Alle RYZONES')}>
-              {ZONES.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="switcher-item"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  <span className="switcher-item-icon">
-                    <ZoneIcon name={item.icon} size={17} />
-                  </span>
-                  <span className="switcher-item-text">
-                    <span className="switcher-item-domain">{item.host}</span>
-                    <span className="switcher-item-title">{item.title}</span>
-                  </span>
-                  <ArrowUpRight size={15} className="switcher-item-arrow" aria-hidden="true" />
-                </a>
-              ))}
+              {ZONES.map((item) => {
+                const isCurrent = activeZone?.id === item.id;
+                const openExternal = !isCurrent && !localPreview;
+                return (
+                  <a
+                    key={item.id}
+                    href={isCurrent ? '#top' : getZoneHref(item)}
+                    target={openExternal ? '_blank' : undefined}
+                    rel={openExternal ? 'noopener noreferrer' : undefined}
+                    aria-current={isCurrent ? 'page' : undefined}
+                    className={`switcher-item${isCurrent ? ' is-current' : ''}`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    <span className="switcher-item-icon">
+                      <ZoneIcon name={item.icon} size={17} />
+                    </span>
+                    <span className="switcher-item-text">
+                      <span className="switcher-item-domain">{item.host}</span>
+                      <span className="switcher-item-title">{item.title}</span>
+                    </span>
+                    <ArrowUpRight size={15} className="switcher-item-arrow" aria-hidden="true" />
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
