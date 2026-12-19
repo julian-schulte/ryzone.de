@@ -79,26 +79,54 @@
   gap: 0.35rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 960px) {
   .header-nav {
     display: flex;
   }
 }
 
 .header-nav-link {
-  padding: 0.5rem 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.5rem 0.9rem;
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
   color: var(--ry-ink-secondary);
   transition:
     color var(--dur-fast) var(--ease-expo),
-    background-color var(--dur-fast) var(--ease-expo);
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo);
 }
 
 .header-nav-link:hover {
   color: var(--ry-ink-primary);
   background: rgba(255, 255, 255, 0.06);
+}
+
+.header-nav-link.is-external {
+  border: 1px solid rgba(0, 254, 0, 0.24);
+  background: rgba(0, 254, 0, 0.06);
+  color: var(--ry-ink-primary);
+}
+
+.header-nav-link.is-external:hover {
+  border-color: var(--ry-green-border);
+  background: rgba(0, 254, 0, 0.12);
+  color: var(--ry-green);
+}
+
+.header-nav-external-icon {
+  color: var(--ry-green);
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-expo);
+}
+
+.header-nav-link.is-external:hover .header-nav-external-icon,
+.mobile-anchor-link.is-external:hover .header-nav-external-icon {
+  transform: translate(1.5px, -1.5px);
 }
 
 .header-actions {
@@ -325,7 +353,7 @@
   border-color: var(--ry-green-border);
 }
 
-@media (min-width: 820px) {
+@media (min-width: 960px) {
   .mobile-menu-toggle {
     display: none;
   }
@@ -339,7 +367,7 @@
   padding: 1rem 0 1.25rem;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 960px) {
   .mobile-drawer {
     display: none;
   }
@@ -358,12 +386,20 @@
 }
 
 .mobile-anchor-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   padding: 0.55rem 0.9rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.9rem;
   font-weight: 500;
+}
+
+.mobile-anchor-link.is-external {
+  border-color: rgba(0, 254, 0, 0.28);
+  background: rgba(0, 254, 0, 0.08);
 }
 
 .mobile-subdomain-list {

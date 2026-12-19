@@ -23,10 +23,15 @@ export function Header() {
     ? 'en'
     : 'de';
 
-  const navLinks = [
+  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean }> = [
     { href: '#hub', label: t('hub', 'Hub') },
     { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
     { href: '#kontakt', label: t('kontakt', 'Kontakt') },
+    {
+      href: 'https://agytmpl.ryzone.de/',
+      label: t('antigravityTemplates', 'Antigravity Templates'),
+      external: true,
+    },
   ];
 
   useEffect(() => {
@@ -82,8 +87,17 @@ export function Header() {
 
         <nav className="header-nav" aria-label={t('hauptnavigation', 'Hauptnavigation')}>
           {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className="header-nav-link">
-              {link.label}
+            <a
+              key={link.href}
+              href={link.href}
+              target={link.external ? '_blank' : undefined}
+              rel={link.external ? 'noopener noreferrer' : undefined}
+              className={`header-nav-link${link.external ? ' is-external' : ''}`}
+            >
+              <span>{link.label}</span>
+              {link.external && (
+                <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
+              )}
             </a>
           ))}
         </nav>
@@ -173,10 +187,15 @@ export function Header() {
                   <a
                     key={link.href}
                     href={link.href}
-                    className="mobile-anchor-link"
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                    className={`mobile-anchor-link${link.external ? ' is-external' : ''}`}
                     onClick={() => setMobileOpen(false)}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
+                    {link.external && (
+                      <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
+                    )}
                   </a>
                 ))}
               </nav>
