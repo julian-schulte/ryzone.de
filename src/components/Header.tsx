@@ -35,7 +35,7 @@ export function Header() {
   ];
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -66,7 +66,7 @@ export function Header() {
   };
 
   return (
-    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}${mobileOpen ? ' is-menu-open' : ''}`}>
       <div className="container header-inner">
         <a href="#top" className="brand-link" aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}>
           <img

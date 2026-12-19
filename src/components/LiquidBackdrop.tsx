@@ -1,10 +1,17 @@
 import './LiquidBackdrop.css';
 
-export function LiquidBackdrop() {
+interface LiquidBackdropProps {
+  isIntro?: boolean;
+}
+
+export function LiquidBackdrop({ isIntro = false }: LiquidBackdropProps) {
   return (
-    <div className="liquid-backdrop" aria-hidden="true">
-      <div className="backdrop-gradient" />
-      <div className="backdrop-grain" />
+    <div className={`liquid-backdrop${isIntro ? ' is-intro' : ''}`} aria-hidden="true">
+      <div className="backdrop-layers">
+        <div className="backdrop-gradient" />
+        <div className="backdrop-grain" />
+        <div className="backdrop-vignette" />
+      </div>
     </div>
   );
 }

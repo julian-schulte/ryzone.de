@@ -18,26 +18,32 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 76%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.hero-blueprint-layer {
+  position: absolute;
+  inset: 0;
+  will-change: opacity, filter, transform;
 }
 
 .hero-blueprint-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(0, 254, 0, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 254, 0, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.042) 1px, transparent 1px),
+    linear-gradient(to right, rgba(0, 254, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 254, 0, 0.03) 1px, transparent 1px);
   background-size:
     24px 24px,
     24px 24px,
     120px 120px,
     120px 120px;
   background-position: center center;
-  mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 62%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 22%, rgba(0, 0, 0, 0.45) 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 10%, rgba(0, 0, 0, 0.34) 48%, transparent 84%);
+  -webkit-mask-image: radial-gradient(ellipse 62% 60% at 50% 50%, #000 10%, rgba(0, 0, 0, 0.34) 48%, transparent 84%);
 }
 
 /* Subtle Blueprint Radar / Signal Sweep */
@@ -45,12 +51,30 @@
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    46% 52% at 50% 50%,
-    rgba(0, 254, 0, 0.085) 0%,
-    rgba(0, 254, 0, 0.025) 45%,
-    transparent 74%
+    42% 48% at 50% 50%,
+    rgba(0, 254, 0, 0.075) 0%,
+    rgba(0, 254, 0, 0.02) 44%,
+    transparent 70%
   );
   animation: blueprintBreath 8s ease-in-out infinite alternate;
+}
+
+/* Zusätzliche dunkle Rand-Abdunklung im Hero-Screen (inkl. sanfter Abdunklung oben unter transparenter Navbar) */
+.hero-blueprint-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 58% 58% at 50% 50%,
+      transparent 20%,
+      rgba(2, 3, 2, 0.48) 62%,
+      rgba(0, 0, 0, 0.88) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.48) 0%,
+      transparent 24%
+    );
 }
 
 .hero-canvas {
@@ -498,8 +522,8 @@
   }
 
   .hero-blueprint-grid {
-    mask-image: radial-gradient(ellipse 96% 72% at 50% 36%, #000 18%, rgba(0, 0, 0, 0.42) 64%, transparent 100%);
-    -webkit-mask-image: radial-gradient(ellipse 96% 72% at 50% 36%, #000 18%, rgba(0, 0, 0, 0.42) 64%, transparent 100%);
+    mask-image: radial-gradient(ellipse 84% 62% at 50% 36%, #000 12%, rgba(0, 0, 0, 0.32) 52%, transparent 88%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 62% at 50% 36%, #000 12%, rgba(0, 0, 0, 0.32) 52%, transparent 88%);
   }
 
   .hero-blueprint-scan {
@@ -743,9 +767,9 @@
     animation: introMarkCenter 1.0s var(--ease-expo) 1.35s both;
   }
 
-  /* Ambient core glow awakens gently with logo */
+  /* Ambient core glow awakens gently as background begins emerging */
   .hero-hex-stage.is-intro .hero-hex-ambient {
-    animation: introAmbientIn 2.4s ease-out 0.1s both;
+    animation: introAmbientIn 2.6s ease-out 1.05s both;
   }
 
   /* Permanent core logo takes over seamlessly right as morph lands */
@@ -833,12 +857,35 @@
     animation: introNodeIn 0.62s var(--ease-expo) calc(5.45s + var(--idx, 0) * 115ms) both;
   }
 
-  .hero-section.is-intro .hero-blueprint-grid {
-    animation: introFadeIn 1.8s ease-out 0.6s both;
+  .hero-section.is-intro .hero-blueprint-layer {
+    animation: introBlueprintFocusIn 3.9s cubic-bezier(0.22, 1, 0.36, 1) 1.35s both;
   }
 
   .hero-section.is-intro .hero-scroll-btn {
     animation: introScrollBtnIn 0.65s var(--ease-expo) 6.25s both;
+  }
+}
+
+@keyframes introBlueprintFocusIn {
+  0% {
+    opacity: 0;
+    filter: blur(18px);
+    transform: scale(1.05);
+  }
+  34% {
+    opacity: 0.68;
+    filter: blur(10px);
+    transform: scale(1.025);
+  }
+  72% {
+    opacity: 0.94;
+    filter: blur(3px);
+    transform: scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: scale(1);
   }
 }
 

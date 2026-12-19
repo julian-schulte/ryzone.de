@@ -11,8 +11,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  background-color: var(--ry-bg-deep);
-  scrollbar-color: var(--ry-onyx) var(--ry-bg-deep);
+  background-color: #000000;
+  scrollbar-color: var(--ry-onyx) #000000;
   scrollbar-width: thin;
 }
 

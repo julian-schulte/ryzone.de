@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
@@ -10,7 +10,6 @@ const CY = 300;
 const HEX_R = 166;
 const INNER_R = 68;
 const RAY_OUTER_R = 540;
-const INTRO_DURATION_MS = 6950;
 
 interface HexCornerGeom {
   vx: number;
@@ -88,25 +87,15 @@ const INNER_HEX_POINTS = Array.from({ length: 6 }, (_, i) => {
   return `${(CX + INNER_R * Math.cos(angle)).toFixed(1)},${(CY + INNER_R * Math.sin(angle)).toFixed(1)}`;
 }).join(' ');
 
-function shouldPlayDesktopIntro(): boolean {
-  if (typeof window === 'undefined') return false;
-  return window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches;
+interface HeroProps {
+  isIntro?: boolean;
 }
 
-export function Hero() {
+export function Hero({ isIntro = false }: HeroProps) {
   const { t } = useTranslation();
   const hexZones: ZoneItem[] = ZONES.slice(0, 6);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [isIntro, setIsIntro] = useState<boolean>(shouldPlayDesktopIntro);
   const activeZone = activeIndex !== null ? hexZones[activeIndex] : null;
-
-  useEffect(() => {
-    if (!isIntro) return;
-    const timer = window.setTimeout(() => {
-      setIsIntro(false);
-    }, INTRO_DURATION_MS);
-    return () => window.clearTimeout(timer);
-  }, [isIntro]);
 
   return (
     <section
@@ -120,8 +109,11 @@ export function Hero() {
 
       {/* Dynamic Blueprint Backdrop centered on the full-viewport canvas */}
       <div className="hero-blueprint-backdrop" aria-hidden="true">
-        <div className="hero-blueprint-grid" />
-        <div className="hero-blueprint-scan" />
+        <div className="hero-blueprint-layer">
+          <div className="hero-blueprint-grid" />
+          <div className="hero-blueprint-scan" />
+          <div className="hero-blueprint-vignette" />
+        </div>
       </div>
 
       <div className="hero-canvas">
