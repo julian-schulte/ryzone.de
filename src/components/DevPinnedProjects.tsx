@@ -7,7 +7,7 @@ import {
   type ProjectPreviewKind,
 } from '../data/devProjects';
 import { useReveal } from '../hooks/useReveal';
-import { getHubHref } from '../utils/zoneRouting';
+import { getAgyTmplHref, getHubHref, isLocalPreview } from '../utils/zoneRouting';
 import './DevPinnedProjects.css';
 
 function GitHubGlyph({ size = 16 }: { size?: number }) {
@@ -186,6 +186,7 @@ function PreviewScene({ kind }: { kind: ProjectPreviewKind }) {
 
 export function DevPinnedProjects() {
   const { i18n } = useTranslation();
+  const localPreview = isLocalPreview();
   const isEn = (i18n.resolvedLanguage || i18n.language || 'de')
     .toLowerCase()
     .startsWith('en');
@@ -274,9 +275,9 @@ export function DevPinnedProjects() {
                 <div className="dev-project-actions">
                   {project.liveUrl && (
                     <a
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={project.liveHost === 'agytmpl.ryzone.de' ? getAgyTmplHref() : project.liveUrl}
+                      target={localPreview && project.liveHost === 'agytmpl.ryzone.de' ? undefined : '_blank'}
+                      rel={localPreview && project.liveHost === 'agytmpl.ryzone.de' ? undefined : 'noopener noreferrer'}
                       className="dev-action-primary"
                     >
                       <span>{isEn ? 'Open live' : 'Live ansehen'}</span>

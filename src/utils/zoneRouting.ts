@@ -10,6 +10,10 @@ export function getZoneHref(zone: ZoneItem): string {
   return isLocalPreview() ? `?zone=${zone.slug}` : zone.url;
 }
 
+export function getAgyTmplHref(): string {
+  return isLocalPreview() ? '/agytmpl-preview/' : 'https://agytmpl.ryzone.de/';
+}
+
 export function getHubHref(hash?: string): string {
   const suffix = hash ? `#${hash}` : '';
   if (isLocalPreview()) {

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
-import { getHubHref, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
+import { getAgyTmplHref, getHubHref, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import { ZoneIcon } from './ZoneIcon';
 import './Header.css';
 
@@ -30,17 +30,19 @@ export function Header({ activeZone = null }: HeaderProps) {
 
   const localPreview = isLocalPreview();
   const hubHref = getHubHref();
+  const agyTmplHref = getAgyTmplHref();
 
-  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean }> = activeZone
+  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean; accent?: boolean }> = activeZone
     ? activeZone.slug === 'dev'
       ? [
           { href: hubHref, label: t('hub', 'Hub') },
           { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
           { href: 'https://github.com/julian-schulte', label: 'GitHub', external: true },
           {
-            href: 'https://agytmpl.ryzone.de/',
+            href: agyTmplHref,
             label: t('antigravityTemplates', 'Antigravity Templates'),
-            external: true,
+            external: !localPreview,
+            accent: true,
           },
         ]
       : [
@@ -48,9 +50,10 @@ export function Header({ activeZone = null }: HeaderProps) {
           { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
           { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
           {
-            href: 'https://agytmpl.ryzone.de/',
+            href: agyTmplHref,
             label: t('antigravityTemplates', 'Antigravity Templates'),
-            external: true,
+            external: !localPreview,
+            accent: true,
           },
         ]
     : [
@@ -58,9 +61,10 @@ export function Header({ activeZone = null }: HeaderProps) {
         { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
         { href: '#kontakt', label: t('kontakt', 'Kontakt') },
         {
-          href: 'https://agytmpl.ryzone.de/',
+          href: agyTmplHref,
           label: t('antigravityTemplates', 'Antigravity Templates'),
-          external: true,
+          external: !localPreview,
+          accent: true,
         },
       ];
 
@@ -126,10 +130,10 @@ export function Header({ activeZone = null }: HeaderProps) {
               href={link.href}
               target={link.external ? '_blank' : undefined}
               rel={link.external ? 'noopener noreferrer' : undefined}
-              className={`header-nav-link${link.external ? ' is-external' : ''}`}
+              className={`header-nav-link${link.accent || link.external ? ' is-external' : ''}`}
             >
               <span>{link.label}</span>
-              {link.external && (
+              {(link.accent || link.external) && (
                 <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
               )}
             </a>
@@ -228,11 +232,11 @@ export function Header({ activeZone = null }: HeaderProps) {
                     href={link.href}
                     target={link.external ? '_blank' : undefined}
                     rel={link.external ? 'noopener noreferrer' : undefined}
-                    className={`mobile-anchor-link${link.external ? ' is-external' : ''}`}
+                    className={`mobile-anchor-link${link.accent || link.external ? ' is-external' : ''}`}
                     onClick={() => setMobileOpen(false)}
                   >
                     <span>{link.label}</span>
-                    {link.external && (
+                    {(link.accent || link.external) && (
                       <ArrowUpRight size={14} strokeWidth={2.1} className="header-nav-external-icon" aria-hidden="true" />
                     )}
                   </a>

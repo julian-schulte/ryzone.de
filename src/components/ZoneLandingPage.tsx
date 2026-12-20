@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUpRight, Layers, RotateCcw, Sparkles } from 
 import { useTranslation } from 'react-i18next';
 import type { ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
-import { getHubHref } from '../utils/zoneRouting';
+import { getAgyTmplHref, getHubHref, isLocalPreview } from '../utils/zoneRouting';
 import { DevPinnedProjects } from './DevPinnedProjects';
 import { ZoneBlueprintBackdrop } from './ZoneBlueprintBackdrop';
 import { ZoneIcon } from './ZoneIcon';
@@ -30,6 +30,7 @@ export function ZoneLandingPage({
   const projectsReveal = useReveal<HTMLDivElement>(0.12);
 
   const isDevZone = zone.slug === 'dev';
+  const localPreview = isLocalPreview();
   const subdomainPrefix = zone.host.replace(/\.ryzone\.de$/i, '');
 
   return (
@@ -135,9 +136,9 @@ export function ZoneLandingPage({
 
             {zone.featuredProject && (
               <a
-                href={zone.featuredProject.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={zone.featuredProject.host === 'agytmpl.ryzone.de' ? getAgyTmplHref() : zone.featuredProject.url}
+                target={localPreview && zone.featuredProject.host === 'agytmpl.ryzone.de' ? undefined : '_blank'}
+                rel={localPreview && zone.featuredProject.host === 'agytmpl.ryzone.de' ? undefined : 'noopener noreferrer'}
                 className="zone-btn-accent"
               >
                 <span>{zone.featuredProject.title}</span>
