@@ -1,6 +1,7 @@
 # Dependencies & build output
 node_modules/
 dist/
+dist-staging/
 *.tsbuildinfo
 
 # Local brand source assets (excluded from Git)
