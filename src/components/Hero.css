@@ -524,8 +524,8 @@
 .hex-node {
   --mag-x: 0px;
   --mag-y: 0px;
-  width: clamp(184px, 14.4vw, 224px);
-  max-width: min(336px, calc(100vw - 2.5rem));
+  width: clamp(max(184px, 11.5rem), 14.4vw, max(224px, 14rem));
+  max-width: min(max(336px, 21rem), calc(100vw - 2.5rem));
   border-radius: clamp(11px, 1vw, 15px);
   background: rgba(20, 22, 20, 0.84);
   backdrop-filter: blur(18px) saturate(140%);
@@ -561,8 +561,8 @@
 }
 
 .hex-node.is-selected {
-  width: clamp(276px, 23vw, 336px);
-  max-width: min(336px, calc(100vw - 2.5rem));
+  width: clamp(max(276px, 17.25rem), 23vw, max(336px, 21rem));
+  max-width: min(max(336px, 21rem), calc(100vw - 2.5rem));
   background: rgba(15, 19, 15, 0.95);
   border-color: var(--ry-green);
   box-shadow:
