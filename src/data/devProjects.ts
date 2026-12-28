@@ -1,3 +1,5 @@
+import type { DevProductSlug } from '../utils/zoneRouting';
+
 export type TechLabelKind = 'language' | 'tool' | 'stack';
 
 export interface TechLabel {
@@ -6,7 +8,7 @@ export interface TechLabel {
   color?: string;
 }
 
-export type ProjectPreviewKind = 'agytmpl' | 'bambu-calc';
+export type ProjectPreviewKind = 'miralite' | 'agytmpl' | 'bambu-calc';
 
 export interface DevPinnedProject {
   id: string;
@@ -15,12 +17,15 @@ export interface DevPinnedProject {
   repoUrl: string;
   liveUrl?: string;
   liveHost?: string;
+  productSlug?: DevProductSlug;
+  featured?: boolean;
   badgeDe: string;
   badgeEn: string;
   title: string;
   descriptionDe: string;
   descriptionEn: string;
   previewKind: ProjectPreviewKind;
+  previewImage?: string;
   videoSrc?: string;
   labels: TechLabel[];
 }
@@ -28,6 +33,31 @@ export interface DevPinnedProject {
 export const GITHUB_PROFILE_URL = 'https://github.com/julian-schulte';
 
 export const DEV_PINNED_PROJECTS: DevPinnedProject[] = [
+  {
+    id: 'miralite',
+    repoName: 'MiraLite',
+    repoPath: 'julian-schulte/MiraLite',
+    repoUrl: 'https://github.com/julian-schulte/MiraLite',
+    productSlug: 'miralite',
+    featured: true,
+    badgeDe: 'Neu · Produktseite',
+    badgeEn: 'New · Product Page',
+    title: 'MIRALITE',
+    descriptionDe:
+      'Nativer Rust-Controller für Desk-Displays wie das Mirabox D69 / D69SE, Turing Smart Screen, HDMI-Mini-Monitore und Tablets — als ~12 MB Binary statt 1,5 GB Electron-Software. Mit 12×4-Grid-Editor, 8 Display-Themes, Plugin-Registry und lokalem Bambu-Lab-MQTT.',
+    descriptionEn:
+      'Native Rust controller for desk displays like Mirabox D69 / D69SE, Turing Smart Screen, HDMI mini-monitors, and tablets — a ~12 MB binary instead of 1.5 GB of Electron bloat. Ships with a 12×4 grid editor, 8 display themes, plugin registry, and local Bambu Lab MQTT.',
+    previewKind: 'miralite',
+    previewImage: 'media/miralite/themes/ryzone-original.png',
+    labels: [
+      { name: 'Rust', kind: 'language', color: '#DEA584' },
+      { name: 'egui / eframe', kind: 'stack' },
+      { name: 'USB-HID', kind: 'tool' },
+      { name: 'Windows & macOS', kind: 'tool' },
+      { name: 'MQTT / TLS', kind: 'stack' },
+      { name: 'MIT License', kind: 'stack' },
+    ],
+  },
   {
     id: 'antigravity-templates',
     repoName: 'antigravity-templates',

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Pin, Terminal } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Pin, Terminal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import {
   DEV_PINNED_PROJECTS,
@@ -7,7 +7,13 @@ import {
   type ProjectPreviewKind,
 } from '../data/devProjects';
 import { useReveal } from '../hooks/useReveal';
-import { getAgyTmplHref, getHubHref, isLocalPreview } from '../utils/zoneRouting';
+import {
+  getAgyTmplHref,
+  getAssetBase,
+  getDevProductHref,
+  getHubHref,
+  isLocalPreview,
+} from '../utils/zoneRouting';
 import './DevPinnedProjects.css';
 
 function GitHubGlyph({ size = 16 }: { size?: number }) {
@@ -30,6 +36,8 @@ function GitHubGlyph({ size = 16 }: { size?: number }) {
 }
 
 function ProjectPreviewStage({ project }: { project: DevPinnedProject }) {
+  const assetBase = getAssetBase();
+
   if (project.videoSrc) {
     return (
       <div className="dev-preview-frame">
@@ -60,7 +68,26 @@ function ProjectPreviewStage({ project }: { project: DevPinnedProject }) {
         </span>
       </div>
 
-      <PreviewScene kind={project.previewKind} />
+      {project.previewKind === 'miralite' && project.previewImage ? (
+        <div className="dev-scene dev-scene-miralite">
+          <div className="dev-scene-grid-bg" />
+          <div className="mira-card-bezel">
+            <div className="mira-card-bezel-head">
+              <span>MIRABOX D69 // 1280×480</span>
+              <span className="mira-card-theme-tag">RYZONE ORIGINAL</span>
+            </div>
+            <img
+              src={`${assetBase}${project.previewImage}`}
+              alt=""
+              width={1280}
+              height={480}
+              className="mira-card-screen"
+            />
+          </div>
+        </div>
+      ) : (
+        <PreviewScene kind={project.previewKind} />
+      )}
     </div>
   );
 }
@@ -231,13 +258,16 @@ export function DevPinnedProjects() {
 
         <div className="dev-pinned-grid">
           {DEV_PINNED_PROJECTS.map((project) => (
-            <article key={project.id} className="dev-project-card glass-panel">
+            <article
+              key={project.id}
+              className={`dev-project-card glass-panel${project.featured ? ' is-featured' : ''}`}
+            >
               <ProjectPreviewStage project={project} />
 
               <div className="dev-project-body">
                 <div className="dev-project-meta">
                   <span
-                    className={`dev-project-badge${project.liveUrl ? ' is-live' : ''}`}
+                    className={`dev-project-badge${project.liveUrl || project.productSlug ? ' is-live' : ''}`}
                   >
                     <Pin size={12} aria-hidden="true" />
                     <span>{isEn ? project.badgeEn : project.badgeDe}</span>
@@ -273,6 +303,16 @@ export function DevPinnedProjects() {
                 </div>
 
                 <div className="dev-project-actions">
+                  {project.productSlug && (
+                    <a
+                      href={getDevProductHref(project.productSlug)}
+                      className="dev-action-primary"
+                    >
+                      <span>{isEn ? 'Open product page' : 'Produktseite öffnen'}</span>
+                      <ArrowRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                    </a>
+                  )}
+
                   {project.liveUrl && (
                     <a
                       href={project.liveHost === 'agytmpl.ryzone.de' ? getAgyTmplHref() : project.liveUrl}
@@ -289,7 +329,11 @@ export function DevPinnedProjects() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={project.liveUrl ? 'dev-action-secondary' : 'dev-action-primary'}
+                    className={
+                      project.liveUrl || project.productSlug
+                        ? 'dev-action-secondary'
+                        : 'dev-action-primary'
+                    }
                   >
                     <GitHubGlyph size={15} />
                     <span>{isEn ? 'GitHub' : 'Auf GitHub'}</span>

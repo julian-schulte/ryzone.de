@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { SOCIAL_LINKS, ZONES } from '../data/zones';
-import { getZoneHref, isLocalPreview } from '../utils/zoneRouting';
+import { getAssetBase, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
 import type { LegalDocType } from './LegalDialog';
 import './Footer.css';
 import { useTranslation } from 'react-i18next'
@@ -41,6 +41,7 @@ function SocialGlyph({ id }: { id: string }) {
 export function Footer({ onOpenLegal }: FooterProps) {
   const { t } = useTranslation()
   const localPreview = isLocalPreview();
+  const assetBase = getAssetBase();
   const year = new Date().getFullYear();
 
   return (
@@ -49,7 +50,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         <div className="footer-brand">
           <a href="#top" className="footer-logo-link" aria-label={t('nachObenZuRyzone', 'Nach oben zu RYZONE')}>
             <img
-              src="./brand/ryzone-full-white.svg"
+              src={`${assetBase}brand/ryzone-full-white.svg`}
               alt={t('ryzone', 'RYZONE')}
               width={156}
               height={45}

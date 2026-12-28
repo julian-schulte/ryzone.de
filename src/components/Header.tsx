@@ -2,12 +2,21 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ZONES, type ZoneItem } from '../data/zones';
-import { getAgyTmplHref, getHubHref, getZoneHref, isLocalPreview } from '../utils/zoneRouting';
+import {
+  getAgyTmplHref,
+  getAssetBase,
+  getDevZoneHref,
+  getHubHref,
+  getZoneHref,
+  isLocalPreview,
+  type DevProductSlug,
+} from '../utils/zoneRouting';
 import { ZoneIcon } from './ZoneIcon';
 import './Header.css';
 
 interface HeaderProps {
   activeZone?: ZoneItem | null;
+  activeProduct?: DevProductSlug | null;
 }
 
 const LANGUAGE_OPTIONS: ReadonlyArray<{ code: 'de' | 'en'; label: string }> = [
@@ -15,7 +24,7 @@ const LANGUAGE_OPTIONS: ReadonlyArray<{ code: 'de' | 'en'; label: string }> = [
   { code: 'en', label: 'EN' },
 ];
 
-export function Header({ activeZone = null }: HeaderProps) {
+export function Header({ activeZone = null, activeProduct = null }: HeaderProps) {
   const { t, i18n } = useTranslation();
   const [switcherOpen, setSwitcherOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -29,44 +38,60 @@ export function Header({ activeZone = null }: HeaderProps) {
     : 'de';
 
   const localPreview = isLocalPreview();
+  const assetBase = getAssetBase();
   const hubHref = getHubHref();
+  const devHref = getDevZoneHref();
   const agyTmplHref = getAgyTmplHref();
 
-  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean; accent?: boolean }> = activeZone
-    ? activeZone.slug === 'dev'
-      ? [
-          { href: hubHref, label: t('hub', 'Hub') },
-          { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
-          { href: 'https://github.com/julian-schulte', label: 'GitHub', external: true },
-          {
-            href: agyTmplHref,
-            label: t('antigravityTemplates', 'Antigravity Templates'),
-            external: !localPreview,
-            accent: true,
-          },
-        ]
-      : [
-          { href: hubHref, label: t('hub', 'Hub') },
-          { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
-          { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
-          {
-            href: agyTmplHref,
-            label: t('antigravityTemplates', 'Antigravity Templates'),
-            external: !localPreview,
-            accent: true,
-          },
-        ]
-    : [
-        { href: '#hub', label: t('hub', 'Hub') },
-        { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
-        { href: '#kontakt', label: t('kontakt', 'Kontakt') },
+  const navLinks: ReadonlyArray<{ href: string; label: string; external?: boolean; accent?: boolean }> = activeProduct === 'miralite'
+    ? [
+        { href: devHref, label: 'dev.ryzone.de' },
+        { href: '#themes', label: 'Themes' },
+        { href: '#displays', label: 'Displays' },
+        { href: '#widgets', label: 'Widgets' },
+        { href: '#quickstart', label: 'Quick Start' },
         {
-          href: agyTmplHref,
-          label: t('antigravityTemplates', 'Antigravity Templates'),
-          external: !localPreview,
+          href: 'https://github.com/julian-schulte/MiraLite',
+          label: 'GitHub',
+          external: true,
           accent: true,
         },
-      ];
+      ]
+    : activeZone
+      ? activeZone.slug === 'dev'
+        ? [
+            { href: hubHref, label: t('hub', 'Hub') },
+            { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
+            { href: 'https://github.com/julian-schulte', label: 'GitHub', external: true },
+            {
+              href: agyTmplHref,
+              label: t('antigravityTemplates', 'Antigravity Templates'),
+              external: !localPreview,
+              accent: true,
+            },
+          ]
+        : [
+            { href: hubHref, label: t('hub', 'Hub') },
+            { href: '#overview', label: activeLang === 'en' ? 'Focus' : 'Fokus' },
+            { href: '#projects', label: activeLang === 'en' ? 'Projects' : 'Projekte' },
+            {
+              href: agyTmplHref,
+              label: t('antigravityTemplates', 'Antigravity Templates'),
+              external: !localPreview,
+              accent: true,
+            },
+          ]
+      : [
+          { href: '#hub', label: t('hub', 'Hub') },
+          { href: '#ueber', label: t('uberRyzo2', 'Über RYZO') },
+          { href: '#kontakt', label: t('kontakt', 'Kontakt') },
+          {
+            href: agyTmplHref,
+            label: t('antigravityTemplates', 'Antigravity Templates'),
+            external: !localPreview,
+            accent: true,
+          },
+        ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -108,14 +133,14 @@ export function Header({ activeZone = null }: HeaderProps) {
           aria-label={t('ryzoneHubStartseite', 'RYZONE Hub Startseite')}
         >
           <img
-            src="./brand/ryzone-full-white.svg"
+            src={`${assetBase}brand/ryzone-full-white.svg`}
             alt={t('ryzone', 'RYZONE')}
             width={156}
             height={45}
             className="brand-logo-full"
           />
           <img
-            src="./brand/ryzone-ico-green.svg"
+            src={`${assetBase}brand/ryzone-ico-green.svg`}
             alt={t('ryzone', 'RYZONE')}
             width={34}
             height={34}
@@ -180,12 +205,12 @@ export function Header({ activeZone = null }: HeaderProps) {
                 aria-label={t('direktZuDenRyzonesWechseln', 'Direkt zu den RYZONES wechseln')}
               >
                 {ZONES.map((item) => {
-                  const isCurrent = activeZone?.id === item.id;
-                  const openExternal = !isCurrent && !localPreview;
+                  const isCurrent = activeZone?.id === item.id && !activeProduct;
+                  const openExternal = !isCurrent && !localPreview && !(item.slug === 'dev' && activeProduct);
                   return (
                     <a
                       key={item.id}
-                      href={isCurrent ? '#top' : getZoneHref(item)}
+                      href={isCurrent ? '#top' : item.slug === 'dev' && activeProduct ? devHref : getZoneHref(item)}
                       target={openExternal ? '_blank' : undefined}
                       rel={openExternal ? 'noopener noreferrer' : undefined}
                       role="menuitem"
@@ -264,12 +289,12 @@ export function Header({ activeZone = null }: HeaderProps) {
 
             <div className="mobile-subdomain-list" aria-label={t('alleRyzones', 'Alle RYZONES')}>
               {ZONES.map((item) => {
-                const isCurrent = activeZone?.id === item.id;
-                const openExternal = !isCurrent && !localPreview;
+                const isCurrent = activeZone?.id === item.id && !activeProduct;
+                const openExternal = !isCurrent && !localPreview && !(item.slug === 'dev' && activeProduct);
                 return (
                   <a
                     key={item.id}
-                    href={isCurrent ? '#top' : getZoneHref(item)}
+                    href={isCurrent ? '#top' : item.slug === 'dev' && activeProduct ? devHref : getZoneHref(item)}
                     target={openExternal ? '_blank' : undefined}
                     rel={openExternal ? 'noopener noreferrer' : undefined}
                     aria-current={isCurrent ? 'page' : undefined}

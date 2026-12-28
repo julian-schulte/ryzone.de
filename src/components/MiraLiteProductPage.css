@@ -1,0 +1,906 @@
+/* ==========================================================================
+   MiraLite Product Page (dev.ryzone.de/miralite/)
+   ========================================================================== */
+
+.mira-page {
+  position: relative;
+  z-index: 1;
+  --mira-theme-accent: var(--ry-green);
+}
+
+/* --- Hero & Hardware Display Stage --- */
+.mira-hero {
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(var(--header-height) + clamp(1.75rem, 3.6vw, 3rem));
+  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+}
+
+.mira-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.mira-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mira-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ry-ink-secondary);
+  transition:
+    color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.mira-back-link:hover {
+  color: var(--ry-green);
+  transform: translateX(-2px);
+}
+
+.mira-spec-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--ry-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.mira-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 72ch;
+}
+
+.mira-hero-title {
+  font-size: clamp(3.8rem, 7vw, 5.6rem);
+  line-height: 0.88;
+  letter-spacing: 0.02em;
+}
+
+.mira-hero-lead {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.3vw, 1.18rem);
+  line-height: 1.62;
+  color: var(--ry-ink-secondary);
+  max-width: 66ch;
+}
+
+.mira-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 0.35rem;
+}
+
+.mira-btn-primary,
+.mira-btn-secondary,
+.mira-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  height: 44px;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.89rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+.mira-btn-primary {
+  background: var(--ry-green);
+  color: var(--ry-ink-on-green);
+  border: 1.5px solid var(--ry-green);
+  box-shadow: 0 10px 28px -10px rgba(0, 254, 0, 0.55);
+}
+
+.mira-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -8px rgba(0, 254, 0, 0.72);
+}
+
+.mira-btn-secondary {
+  background: rgba(12, 16, 12, 0.85);
+  color: var(--ry-ink-primary);
+  border: 1px solid rgba(0, 254, 0, 0.42);
+}
+
+.mira-btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.1);
+}
+
+.mira-btn-ghost {
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ry-ink-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mira-btn-ghost:hover {
+  transform: translateY(-2px);
+  color: var(--ry-ink-primary);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* --- Hardware Desk Display Bezel --- */
+.mira-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.mira-bezel {
+  position: relative;
+  padding: clamp(0.65rem, 1.35vw, 1.15rem);
+  border-radius: 20px;
+  background: linear-gradient(165deg, #1b1e1b 0%, #0d0f0d 55%, #070807 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 34px 72px -24px rgba(0, 0, 0, 0.88),
+    0 12px 34px -18px color-mix(in srgb, var(--mira-theme-accent) 32%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
+  transition: box-shadow 420ms var(--ease-expo);
+}
+
+.mira-bezel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.35rem 0.6rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--ry-ink-muted);
+}
+
+.mira-bezel-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--ry-ink-secondary);
+  font-weight: 600;
+}
+
+.mira-bezel-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mira-theme-accent);
+  box-shadow: 0 0 10px var(--mira-theme-accent);
+  transition:
+    background-color 280ms var(--ease-expo),
+    box-shadow 280ms var(--ease-expo);
+}
+
+.mira-screen-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1280 / 480;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #060706;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mira-screen-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: miraScreenSwap 320ms var(--ease-expo);
+}
+
+.mira-screen-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.015) 32%,
+    transparent 52%
+  );
+}
+
+@keyframes miraScreenSwap {
+  from {
+    opacity: 0.32;
+    transform: scale(0.996);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Theme Switcher Strip */
+.mira-theme-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1rem, 2vw, 1.35rem);
+}
+
+.mira-theme-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.mira-theme-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+}
+
+.mira-theme-label svg {
+  color: var(--ry-green);
+}
+
+.mira-skill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ry-green);
+  transition: opacity var(--dur-fast) var(--ease-expo);
+}
+
+.mira-skill-link:hover {
+  opacity: 0.8;
+}
+
+.mira-theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.mira-theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 36px;
+  padding: 0 0.82rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ry-ink-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.mira-theme-pill:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--ry-ink-primary);
+  transform: translateY(-1px);
+}
+
+.mira-theme-pill.is-active {
+  background: rgba(0, 254, 0, 0.1);
+  border-color: var(--mira-theme-accent);
+  color: var(--ry-ink-primary);
+}
+
+.mira-theme-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.mira-theme-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ry-ink-secondary);
+  max-width: 78ch;
+}
+
+.mira-theme-desc strong {
+  color: var(--ry-ink-primary);
+}
+
+/* --- Shared Content Sections --- */
+.mira-section {
+  padding-top: clamp(3.25rem, 6vw, 5.25rem);
+  padding-bottom: clamp(1rem, 2.2vw, 2rem);
+}
+
+.mira-section-last {
+  padding-bottom: clamp(4.5rem, 7.5vw, 6.5rem);
+}
+
+.mira-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.mira-h2 {
+  font-size: var(--text-h2);
+}
+
+.mira-h3 {
+  font-size: clamp(1.7rem, 2.2vw, 2.05rem);
+  line-height: 0.96;
+}
+
+.mira-section-lead {
+  margin: 0;
+  max-width: 68ch;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--ry-ink-secondary);
+}
+
+/* --- Comparison Table --- */
+.mira-compare-card {
+  overflow: hidden;
+}
+
+.mira-compare-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.mira-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.93rem;
+}
+
+.mira-compare-table th,
+.mira-compare-table td {
+  padding: 1.05rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  vertical-align: middle;
+}
+
+.mira-compare-table thead th {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--ry-ink-muted);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.mira-compare-table thead th.is-miralite {
+  color: var(--ry-green);
+}
+
+.mira-compare-table tbody tr:last-child th,
+.mira-compare-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mira-compare-table tbody th {
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+  white-space: nowrap;
+}
+
+.mira-cell-old {
+  color: var(--ry-ink-muted);
+}
+
+.mira-cell-new {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.mira-cell-new svg {
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+/* --- Multi-Display & Architecture Split --- */
+.mira-arch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
+}
+
+@media (min-width: 960px) {
+  .mira-arch-grid {
+    grid-template-columns: 1.15fr 0.95fr;
+  }
+}
+
+.mira-displays-panel,
+.mira-workflow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: clamp(1.3rem, 2.4vw, 1.85rem);
+}
+
+.mira-panel-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mira-panel-title-row svg {
+  color: var(--ry-green);
+  flex-shrink: 0;
+}
+
+.mira-spec-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mira-spec-item {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.mira-spec-item:first-child {
+  padding-top: 0.2rem;
+  border-top: 0;
+}
+
+.mira-spec-item:last-child {
+  padding-bottom: 0;
+}
+
+.mira-spec-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.mira-spec-name {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+}
+
+.mira-spec-transport {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.73rem;
+  color: var(--ry-green);
+}
+
+.mira-spec-detail {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.58;
+  color: var(--ry-ink-secondary);
+}
+
+.mira-workflow-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ry-ink-secondary);
+  flex: 1;
+}
+
+.mira-workflow-list strong {
+  color: var(--ry-ink-primary);
+}
+
+.mira-inline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ry-green);
+  font-weight: 600;
+  text-underline-offset: 3px;
+  transition: opacity var(--dur-fast) var(--ease-expo);
+}
+
+.mira-inline-link:hover {
+  opacity: 0.82;
+  text-decoration: underline;
+}
+
+.mira-stack-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mira-stack-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.64rem;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--ry-ink-secondary);
+}
+
+.mira-stack-chip svg {
+  color: var(--ry-green);
+}
+
+/* --- Widgets Interactive Split --- */
+.mira-widgets-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.15rem, 2.2vw, 1.6rem);
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .mira-widgets-split {
+    grid-template-columns: 0.82fr 1.18fr;
+  }
+}
+
+.mira-widget-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mira-widget-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  width: 100%;
+  padding: 0.9rem 1.05rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(20, 22, 20, 0.62);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.mira-widget-tab:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(28, 31, 28, 0.76);
+}
+
+.mira-widget-tab.is-selected {
+  border-color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.08);
+}
+
+.mira-widget-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.mira-widget-tab-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ry-ink-primary);
+}
+
+.mira-widget-kind {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.16rem 0.48rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 254, 0, 0.12);
+  color: var(--ry-green);
+}
+
+.mira-widget-kind.is-optional {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--ry-ink-secondary);
+}
+
+.mira-widget-tab-short {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--ry-ink-secondary);
+}
+
+.mira-widget-stage {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mira-widget-frame {
+  padding: clamp(0.65rem, 1.3vw, 1rem);
+  background: #080908;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mira-widget-img {
+  width: 100%;
+  aspect-ratio: 1280 / 480;
+  object-fit: cover;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: miraScreenSwap 300ms var(--ease-expo);
+}
+
+.mira-widget-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: clamp(1.2rem, 2.2vw, 1.65rem);
+}
+
+.mira-widget-meta-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.mira-widget-caption {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--ry-ink-muted);
+}
+
+.mira-widget-detail {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ry-ink-secondary);
+}
+
+.mira-widget-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.mira-widget-tag {
+  padding: 0.24rem 0.62rem;
+  border-radius: 7px;
+  background: rgba(0, 254, 0, 0.07);
+  border: 1px solid rgba(0, 254, 0, 0.24);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.73rem;
+  color: var(--ry-ink-primary);
+}
+
+/* --- Quick Start & CLI --- */
+.mira-quickstart-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.25rem, 2.4vw, 1.75rem);
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .mira-quickstart-grid {
+    grid-template-columns: 1.25fr 0.85fr;
+  }
+}
+
+.mira-terminal-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.mira-terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(12, 14, 12, 0.9);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.mira-os-tabs {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.mira-os-tab {
+  height: 32px;
+  padding: 0 0.78rem;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ry-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    border-color var(--dur-fast) var(--ease-expo);
+}
+
+.mira-os-tab:hover {
+  color: var(--ry-ink-primary);
+}
+
+.mira-os-tab.is-active {
+  background: rgba(0, 254, 0, 0.12);
+  border-color: rgba(0, 254, 0, 0.4);
+  color: var(--ry-green);
+}
+
+.mira-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 32px;
+  padding: 0 0.8rem;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ry-ink-primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo);
+}
+
+.mira-copy-btn:hover {
+  border-color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.1);
+}
+
+.mira-code-block {
+  margin: 0;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--ry-ink-primary);
+  background: rgba(8, 10, 8, 0.86);
+  flex: 1;
+}
+
+.mira-flags-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.mira-flags-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.mira-flag-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.mira-flag-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.mira-flag-row dt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ry-green);
+}
+
+.mira-flag-row dd {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.52;
+  color: var(--ry-ink-secondary);
+}
+
+/* Bottom Navigation Strip */
+.mira-bottom-strip {
+  margin-top: clamp(1.5rem, 2.8vw, 2.25rem);
+  padding: 1.05rem 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.mira-bottom-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .mira-compare-table th,
+  .mira-compare-table td {
+    padding: 0.8rem 0.85rem;
+    font-size: 0.84rem;
+  }
+
+  .mira-bezel {
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mira-screen-img,
+  .mira-widget-img {
+    animation: none;
+  }
+}

@@ -7,9 +7,10 @@ import { Hero } from './components/Hero';
 import { HubGrid } from './components/HubGrid';
 import { LegalDialog, type LegalDocType } from './components/LegalDialog';
 import { LiquidBackdrop } from './components/LiquidBackdrop';
+import { MiraLiteProductPage } from './components/MiraLiteProductPage';
 import { VisionSection } from './components/VisionSection';
 import { ZoneLandingPage } from './components/ZoneLandingPage';
-import { detectActiveZone } from './utils/zoneRouting';
+import { detectActiveDevProduct, detectActiveZone } from './utils/zoneRouting';
 
 const HUB_INTRO_DURATION_MS = 6950;
 const ZONE_INTRO_DURATION_MS = 2600;
@@ -22,16 +23,26 @@ function shouldPlayDesktopIntro(): boolean {
 export function App() {
   const { t } = useTranslation();
   const activeZone = useMemo(() => detectActiveZone(), []);
+  const activeDevProduct = useMemo(
+    () => (activeZone?.slug === 'dev' ? detectActiveDevProduct() : null),
+    [activeZone],
+  );
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
-  const [isIntro, setIsIntro] = useState<boolean>(shouldPlayDesktopIntro);
+  const [isIntro, setIsIntro] = useState<boolean>(
+    () => !activeDevProduct && shouldPlayDesktopIntro(),
+  );
   const [introKey, setIntroKey] = useState<number>(0);
 
   const introDuration = activeZone ? ZONE_INTRO_DURATION_MS : HUB_INTRO_DURATION_MS;
 
   useEffect(() => {
+    if (activeDevProduct === 'miralite') {
+      document.title = 'MiraLite | dev.ryzone.de — RYZONE';
+      return;
+    }
     if (!activeZone) return;
     document.title = `${activeZone.host} | RYZONE — ${activeZone.title}`;
-  }, [activeZone]);
+  }, [activeZone, activeDevProduct]);
 
   useEffect(() => {
     if (!isIntro) return;
@@ -59,10 +70,12 @@ export function App() {
         introKey={introKey}
       />
 
-      <Header activeZone={activeZone} />
+      <Header activeZone={activeZone} activeProduct={activeDevProduct} />
 
       <main id="main-content">
-        {activeZone ? (
+        {activeDevProduct === 'miralite' ? (
+          <MiraLiteProductPage />
+        ) : activeZone ? (
           <ZoneLandingPage
             zone={activeZone}
             isIntro={isIntro}
