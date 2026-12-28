@@ -483,7 +483,6 @@ export function MiraLiteProductPage() {
                   alt={isEn ? activeWidget.captionEn : activeWidget.captionDe}
                   width={1280}
                   height={480}
-                  loading="lazy"
                   className="mira-widget-img"
                 />
               </div>
