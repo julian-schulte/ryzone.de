@@ -150,6 +150,26 @@
   box-shadow: 0 0 0 3px rgba(0, 254, 0, 0.14);
 }
 
+.contact-input.is-invalid {
+  border-color: rgba(255, 110, 110, 0.72);
+  background: rgba(42, 16, 16, 0.52);
+}
+
+.contact-input.is-invalid:focus {
+  border-color: #ff6e6e;
+  box-shadow: 0 0 0 3px rgba(255, 110, 110, 0.2);
+}
+
+.contact-field-error {
+  font-size: 0.79rem;
+  color: #ffaeae;
+  line-height: 1.4;
+}
+
+.captcha-box.is-invalid {
+  border-color: rgba(255, 110, 110, 0.58);
+}
+
 .contact-textarea {
   resize: vertical;
   min-height: 120px;
@@ -252,8 +272,30 @@
 
 .contact-feedback.is-success {
   background: rgba(0, 254, 0, 0.1);
-  border: 1px solid rgba(0, 254, 0, 0.36);
+  border: 1px solid rgba(0, 254, 0, 0.42);
   color: #dfffe0;
+  animation: contactSuccessPulse 620ms var(--ease-expo);
+}
+
+.contact-check-svg {
+  color: var(--ry-green);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@keyframes contactSuccessPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 254, 0, 0.45);
+    transform: scale(0.985);
+  }
+  55% {
+    box-shadow: 0 0 0 10px rgba(0, 254, 0, 0);
+    transform: scale(1.005);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 254, 0, 0);
+    transform: scale(1);
+  }
 }
 
 .contact-feedback.is-error {

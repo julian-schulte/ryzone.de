@@ -62,10 +62,7 @@ function ProjectPreviewStage({ project }: { project: DevPinnedProject }) {
           <i />
         </span>
         <span className="dev-preview-path">{project.repoPath}</span>
-        <span className="dev-preview-live-tag">
-          <span className="dev-preview-pulse-dot" />
-          PREVIEW
-        </span>
+        <span className="dev-preview-live-tag">PREVIEW</span>
       </div>
 
       {project.previewKind === 'miralite' && project.previewImage ? (

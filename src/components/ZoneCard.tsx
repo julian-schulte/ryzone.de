@@ -1,5 +1,5 @@
 import { type CSSProperties, type PointerEvent, useRef } from 'react';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { CardBackdropKind, ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
 import { getZoneHref, isLocalPreview } from '../utils/zoneRouting';
@@ -254,9 +254,6 @@ export function ZoneCard({ item, index }: ZoneCardProps) {
             </span>
             <span className="portal-card-domain">{item.host}</span>
           </div>
-          <span className="portal-card-ext" aria-hidden="true">
-            <ArrowUpRight size={17} strokeWidth={2} />
-          </span>
         </div>
 
         <div className="portal-card-copy">

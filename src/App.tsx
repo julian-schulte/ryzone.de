@@ -90,7 +90,9 @@ export function App() {
               onReplayIntro={handleReplayIntro}
             />
             <HubGrid />
+            <div className="ry-section-seam" aria-hidden="true" />
             <VisionSection />
+            <div className="ry-section-seam" aria-hidden="true" />
             <ContactSection />
           </>
         )}

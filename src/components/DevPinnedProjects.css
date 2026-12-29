@@ -130,9 +130,16 @@
   flex-direction: column;
   overflow: hidden;
   transition:
+    opacity 260ms var(--ease-expo),
     transform var(--dur-mid) var(--ease-expo),
     border-color var(--dur-mid) var(--ease-expo),
     box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+@media (hover: hover) {
+  .dev-pinned-grid:has(.dev-project-card:hover) .dev-project-card:not(:hover) {
+    opacity: 0.74;
+  }
 }
 
 .dev-project-card:hover {

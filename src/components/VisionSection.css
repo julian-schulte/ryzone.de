@@ -34,8 +34,8 @@
   }
 }
 
-/* Portrait Placeholder Card */
-.about-portrait {
+/* Workbench Monogram Panel */
+.about-monogram {
   padding: 0.75rem;
   border-radius: 22px;
   max-width: 400px;
@@ -43,16 +43,17 @@
   margin-inline: auto;
 }
 
-.portrait-frame {
+.monogram-frame {
   position: relative;
   aspect-ratio: 4 / 5;
   border-radius: 15px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 40%, rgba(0, 254, 0, 0.08) 0%, rgba(15, 17, 15, 0.96) 72%);
+    radial-gradient(circle at 50% 38%, rgba(0, 254, 0, 0.08) 0%, rgba(13, 15, 13, 0.97) 72%);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
 }
 
 .portrait-blueprint {
@@ -63,39 +64,79 @@
   pointer-events: none;
 }
 
-.portrait-placeholder-content {
+.monogram-content {
   position: relative;
   z-index: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   text-align: center;
-  gap: 0.65rem;
-  padding: 1.5rem;
+  padding: 2.25rem 1.4rem 1.45rem;
 }
 
-.portrait-icon-wrap {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+.monogram-crest {
+  width: 96px;
+  height: 96px;
+  margin-top: 2.2rem;
+  border-radius: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(18, 21, 18, 0.85);
-  border: 1px solid rgba(0, 254, 0, 0.34);
-  color: var(--ry-green);
-  box-shadow: 0 10px 26px -8px rgba(0, 0, 0, 0.7);
+  background: rgba(14, 17, 14, 0.86);
+  border: 1px solid rgba(0, 254, 0, 0.36);
+  box-shadow:
+    0 16px 36px -12px rgba(0, 0, 0, 0.78),
+    0 0 28px -10px rgba(0, 254, 0, 0.3);
 }
 
-.portrait-placeholder-title {
-  font-size: 1.5rem;
+.monogram-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.monogram-title {
+  font-size: 1.9rem;
   letter-spacing: 0.05em;
   color: var(--ry-ink-primary);
 }
 
-.portrait-placeholder-sub {
-  font-size: 0.83rem;
+.monogram-sub {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ry-ink-muted);
+}
+
+.monogram-zones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.monogram-zone-chip {
+  padding: 0.26rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ry-ink-secondary);
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo);
+}
+
+.monogram-zone-chip:hover {
+  border-color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.1);
+  color: var(--ry-green);
 }
 
 /* Bio & Steckbrief */
@@ -183,4 +224,17 @@
   font-size: 0.93rem;
   color: var(--ry-ink-primary);
   line-height: 1.5;
+}
+
+.profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ry-green);
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.profile-link:hover {
+  text-decoration: underline;
 }

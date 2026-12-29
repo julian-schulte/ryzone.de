@@ -164,24 +164,80 @@ svg {
   box-shadow: var(--glass-shadow);
 }
 
-/* Scroll Reveal (Always Visible Default; Smooth Staggered Rise When Scrolling) */
+/* Flowing Luminous Section Seam Divider */
+.ry-section-seam {
+  position: relative;
+  height: 1px;
+  width: min(100% - clamp(2rem, 6vw, 5rem), var(--container-max));
+  margin-inline: auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(0, 254, 0, 0.34) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+}
+
+/* Tactile Press Feedback (< 200ms) */
+.btn-primary:active,
+.btn-glass:active,
+.zone-btn-primary:active,
+.zone-btn-accent:active,
+.zone-btn-ghost:active,
+.dev-action-primary:active,
+.dev-action-secondary:active {
+  transform: scale(0.975);
+}
+
+/* Animated Checkmark Draw (Circle closes, then tick draws) */
+.ry-check-draw-circle {
+  stroke-dasharray: 64;
+  stroke-dashoffset: 64;
+  animation: ryCheckCircle 360ms var(--ease-expo) forwards;
+}
+
+.ry-check-draw-tick {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: ryCheckTick 260ms var(--ease-expo) 220ms forwards;
+}
+
+@keyframes ryCheckCircle {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ryCheckTick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mask-Wipe Scroll Reveal (Always Visible Default; Crisp Upward Wipe When Scrolling) */
 .reveal {
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
   transition:
     opacity var(--dur-reveal) var(--ease-expo),
-    transform var(--dur-reveal) var(--ease-expo);
+    transform var(--dur-reveal) var(--ease-expo),
+    clip-path var(--dur-reveal) var(--ease-expo);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .reveal[data-reveal-ready='true']:not([data-visible='true']) {
-  opacity: 0.08;
-  transform: translateY(24px);
+  opacity: 0.14;
+  transform: translateY(18px);
+  clip-path: inset(0 0 10% 0);
 }
 
 .reveal[data-visible='true'] {
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
 }
 
 @keyframes heroRise {

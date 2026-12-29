@@ -51,10 +51,18 @@
   transform-style: preserve-3d;
   will-change: transform;
   transition:
+    opacity 260ms var(--ease-expo),
     transform 240ms var(--ease-expo),
     border-color var(--dur-mid) var(--ease-expo),
     box-shadow var(--dur-mid) var(--ease-expo),
     background-color var(--dur-mid) var(--ease-expo);
+}
+
+/* Staged Focus: subtly dim non-hovered sibling cards so active card owns focus */
+@media (hover: hover) {
+  .portal-bento-grid:has(.portal-card:hover) .portal-card:not(:hover) {
+    opacity: 0.72;
+  }
 }
 
 .portal-card:hover {
@@ -62,6 +70,10 @@
   border-color: var(--ry-green-border);
   background: var(--glass-bg-hover);
   box-shadow: var(--glass-shadow-hover);
+}
+
+.portal-card:active {
+  transform: perspective(950px) scale(0.988);
 }
 
 .portal-card:focus-visible {

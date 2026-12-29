@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowUpRight, Layers, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUpRight, Layers, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { ZoneItem } from '../data/zones';
 import { useReveal } from '../hooks/useReveal';
@@ -75,12 +75,6 @@ export function ZoneLandingPage({
             </span>
           </div>
 
-          {/* Animated Blueprint Status Eyebrow */}
-          <div className="zone-hero-eyebrow">
-            <span className="zone-eyebrow-dot" aria-hidden="true" />
-            <span>{zone.blueprintCode}</span>
-          </div>
-
           {/* Kinetic Animated Display Header */}
           <div className="zone-hero-title-wrap">
             <h1 id="zone-hero-heading" className="display-heading zone-hero-title">
@@ -131,7 +125,6 @@ export function ZoneLandingPage({
                     ? 'Explore zone'
                     : 'Bereich ansehen'}
               </span>
-              <ArrowDown size={15} strokeWidth={2.2} aria-hidden="true" />
             </a>
 
             {zone.featuredProject && (
@@ -199,18 +192,9 @@ export function ZoneLandingPage({
                 <p>{zone.compactDetail}</p>
               </div>
 
-              <div className="zone-pillars-grid">
-                {zone.highlights.map((item, idx) => (
-                  <article
-                    key={item.title}
-                    className="zone-pillar-card glass-panel"
-                  >
-                    <div className="zone-pillar-head">
-                      <span className="zone-pillar-index">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span className="zone-pillar-dot" aria-hidden="true" />
-                    </div>
+              <div className="zone-pillars-strip glass-panel">
+                {zone.highlights.map((item) => (
+                  <article key={item.title} className="zone-pillar-col">
                     <h3 className="display-heading zone-pillar-title">{item.title}</h3>
                     <p className="zone-pillar-desc">{item.description}</p>
                   </article>
@@ -218,6 +202,8 @@ export function ZoneLandingPage({
               </div>
             </div>
           </section>
+
+          <div className="ry-section-seam" aria-hidden="true" />
 
           {/* Section 2: Projects & Modular Showcase Slots */}
           <section id="projects" className="zone-section zone-section-last" aria-labelledby="zone-projects-heading">
@@ -248,7 +234,6 @@ export function ZoneLandingPage({
                   >
                     <div className="zone-project-top">
                       <span className="zone-project-badge is-live">
-                        <Sparkles size={13} aria-hidden="true" />
                         <span>{zone.featuredProject.badge}</span>
                       </span>
                       <span className="zone-project-host">{zone.featuredProject.host}</span>
