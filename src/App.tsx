@@ -37,11 +37,11 @@ export function App() {
 
   useEffect(() => {
     if (activeDevProduct === 'miralite') {
-      document.title = 'MiraLite | dev.ryzone.de — RYZONE';
+      document.title = 'MiraLite | dev.ryzone.de | RYZONE';
       return;
     }
     if (!activeZone) return;
-    document.title = `${activeZone.host} | RYZONE — ${activeZone.title}`;
+    document.title = `${activeZone.host} | RYZONE | ${activeZone.title}`;
   }, [activeZone, activeDevProduct]);
 
   useEffect(() => {
