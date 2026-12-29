@@ -219,7 +219,7 @@ export const ZONES: ZoneItem[] = [
     slug: '3d',
     host: '3d.ryzone.de',
     url: 'https://3d.ryzone.de',
-    shortLabel: 'Prints',
+    shortLabel: '3D',
     get title() {
       return i18next.t('3ddruckCad', '3D-Druck & CAD');
     },
