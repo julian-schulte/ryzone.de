@@ -1,8 +1,17 @@
-import { useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent as ReactPointerEvent,
+} from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Cpu,
   Layers,
@@ -58,24 +67,116 @@ export function MiraLiteProductPage() {
   const agyBase = getAgyTmplHref().replace(/\/+$/, '');
   const themeCreatorHref = `${agyBase}/skills/miralite-theme-creator`;
 
-  const [activeThemeId, setActiveThemeId] = useState<string>(MIRALITE_THEMES[0].id);
+  const pageRef = useRef<HTMLDivElement | null>(null);
+  const bezelRef = useRef<HTMLDivElement | null>(null);
+
+  const [activeThemeIndex, setActiveThemeIndex] = useState<number>(0);
   const [activeWidgetId, setActiveWidgetId] = useState<string>(MIRALITE_WIDGETS[0].id);
   const [activeOs, setActiveOs] = useState<'windows' | 'macos'>('windows');
   const [copied, setCopied] = useState(false);
 
-  const activeTheme =
-    MIRALITE_THEMES.find((t) => t.id === activeThemeId) ?? MIRALITE_THEMES[0];
+  const activeTheme = MIRALITE_THEMES[activeThemeIndex] ?? MIRALITE_THEMES[0];
   const activeWidget =
     MIRALITE_WIDGETS.find((w) => w.id === activeWidgetId) ?? MIRALITE_WIDGETS[0];
 
   const comparisonReveal = useReveal<HTMLDivElement>(0.12);
+  const compareCardReveal = useReveal<HTMLDivElement>(0.12);
   const displaysReveal = useReveal<HTMLDivElement>(0.12);
+  const archGridReveal = useReveal<HTMLDivElement>(0.1);
   const widgetsReveal = useReveal<HTMLDivElement>(0.12);
+  const widgetsSplitReveal = useReveal<HTMLDivElement>(0.1);
   const quickstartReveal = useReveal<HTMLDivElement>(0.12);
+  const quickstartGridReveal = useReveal<HTMLDivElement>(0.1);
 
   const quickstartCode = isEn
     ? MIRALITE_QUICKSTART_EN[activeOs]
     : MIRALITE_QUICKSTART[activeOs];
+
+  useEffect(() => {
+    const el = pageRef.current;
+    if (!el || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    const updateScrollVars = () => {
+      rafId = 0;
+      const y = window.scrollY || 0;
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const progress = Math.min(1, Math.max(0, y / maxScroll));
+      const heroShift = Math.min(120, y * 0.14);
+      const bezelLift = Math.min(18, y * 0.025);
+
+      el.style.setProperty('--mira-read-progress', progress.toFixed(4));
+      el.style.setProperty('--mira-parallax-bg', `${heroShift.toFixed(1)}px`);
+      el.style.setProperty('--mira-bezel-parallax', `${(-bezelLift).toFixed(1)}px`);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateScrollVars);
+    };
+
+    updateScrollVars();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
+
+  const handleBezelPointerMove = useCallback(
+    (e: ReactPointerEvent<HTMLDivElement>) => {
+      if (e.pointerType !== 'mouse') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const node = bezelRef.current;
+      if (!node) return;
+
+      const rect = node.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 2.4;
+      const ry = (px - 0.5) * 3.0;
+
+      node.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+      node.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+      node.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      node.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      node.dataset.hovering = 'true';
+    },
+    [],
+  );
+
+  const handleBezelPointerLeave = useCallback(() => {
+    const node = bezelRef.current;
+    if (!node) return;
+    node.style.setProperty('--rx', '0deg');
+    node.style.setProperty('--ry', '0deg');
+    delete node.dataset.hovering;
+  }, []);
+
+  const handleCardPointerMove = useCallback(
+    (e: ReactPointerEvent<HTMLElement>) => {
+      if (e.pointerType !== 'mouse') return;
+      const target = e.currentTarget;
+      const rect = target.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      target.style.setProperty('--cx', `${x.toFixed(1)}px`);
+      target.style.setProperty('--cy', `${y.toFixed(1)}px`);
+    },
+    [],
+  );
+
+  const stepTheme = useCallback((delta: number) => {
+    setActiveThemeIndex(
+      (prev) => (prev + delta + MIRALITE_THEMES.length) % MIRALITE_THEMES.length,
+    );
+  }, []);
 
   const handleCopyCode = async () => {
     try {
@@ -89,21 +190,32 @@ export function MiraLiteProductPage() {
 
   return (
     <div
+      ref={pageRef}
       className="mira-page"
       style={{ '--mira-theme-accent': activeTheme.accent } as CSSProperties}
     >
+      {/* Subtle Top Scroll Progress Hairline */}
+      <div className="mira-progress-track" aria-hidden="true">
+        <span className="mira-progress-bar" />
+      </div>
+
       {/* Hero + Interactive Desk Display Hardware Stage */}
       <section id="top" className="mira-hero" aria-labelledby="mira-hero-heading">
-        <ZoneBlueprintBackdrop kind="code-grid" introKey={0} />
+        <div className="mira-hero-parallax-layer" aria-hidden="true">
+          <ZoneBlueprintBackdrop kind="code-grid" introKey={0} />
+        </div>
 
         <div className="container mira-hero-inner">
-          <div className="mira-top-bar">
+          <div className="mira-top-bar mira-enter" style={{ '--enter-i': 0 } as CSSProperties}>
             <a href={devHref} className="mira-back-link">
               <ArrowLeft size={15} strokeWidth={2.1} aria-hidden="true" />
               <span>{isEn ? 'Back to dev.ryzone.de' : 'Zurück zu dev.ryzone.de'}</span>
             </a>
 
-            <div className="mira-spec-strip" aria-label={isEn ? 'Project specifications' : 'Eckdaten'}>
+            <div
+              className="mira-spec-strip"
+              aria-label={isEn ? 'Project specifications' : 'Eckdaten'}
+            >
               <span>Rust</span>
               <span aria-hidden="true">·</span>
               <span>~12 MB Binary</span>
@@ -114,7 +226,7 @@ export function MiraLiteProductPage() {
             </div>
           </div>
 
-          <div className="mira-hero-copy">
+          <div className="mira-hero-copy mira-enter" style={{ '--enter-i': 1 } as CSSProperties}>
             <h1 id="mira-hero-heading" className="display-heading mira-hero-title">
               MIRALITE
             </h1>
@@ -133,7 +245,7 @@ export function MiraLiteProductPage() {
               >
                 <GitHubGlyph size={16} />
                 <span>{isEn ? 'View on GitHub' : 'Auf GitHub ansehen'}</span>
-                <ArrowUpRight size={15} strokeWidth={2.2} aria-hidden="true" />
+                <ArrowUpRight size={15} strokeWidth={2.2} className="mira-icon-arrow" aria-hidden="true" />
               </a>
 
               <a href="#quickstart" className="mira-btn-secondary">
@@ -149,40 +261,79 @@ export function MiraLiteProductPage() {
               >
                 <Layers size={15} strokeWidth={2} aria-hidden="true" />
                 <span>MiraLite-Plugins</span>
-                <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
+                <ArrowUpRight size={14} strokeWidth={2} className="mira-icon-arrow" aria-hidden="true" />
               </a>
             </div>
           </div>
 
           {/* Signature Interactive 1280x480 Hardware Display Showcase */}
-          <div id="themes" className="mira-stage-wrap">
-            <div className="mira-bezel">
-              <div className="mira-bezel-top">
-                <span className="mira-bezel-model">MIRABOX D69 // 1280×480</span>
-                <span className="mira-bezel-status">
-                  <span className="mira-bezel-led" aria-hidden="true" />
-                  <span>{isEn ? activeTheme.nameEn : activeTheme.nameDe}</span>
-                </span>
-              </div>
+          <div id="themes" className="mira-stage-wrap mira-enter" style={{ '--enter-i': 2 } as CSSProperties}>
+            <div className="mira-bezel-scene">
+              <div
+                ref={bezelRef}
+                className="mira-bezel"
+                onPointerMove={handleBezelPointerMove}
+                onPointerLeave={handleBezelPointerLeave}
+              >
+                <div className="mira-bezel-sheen" aria-hidden="true" />
 
-              <div className="mira-screen-viewport">
-                <img
-                  key={activeTheme.id}
-                  src={`${assetBase}${activeTheme.imagePath}`}
-                  alt={
-                    isEn
-                      ? `MiraLite display preview in ${activeTheme.nameEn} theme`
-                      : `MiraLite Display-Vorschau im Theme ${activeTheme.nameDe}`
-                  }
-                  width={1280}
-                  height={480}
-                  className="mira-screen-img"
-                />
-                <div className="mira-screen-glare" aria-hidden="true" />
+                <div className="mira-bezel-top">
+                  <span className="mira-bezel-model">MIRABOX D69 // 1280×480</span>
+
+                  <div className="mira-bezel-controls">
+                    <span className="mira-bezel-status">
+                      <span className="mira-bezel-led" aria-hidden="true" />
+                      <span>{isEn ? activeTheme.nameEn : activeTheme.nameDe}</span>
+                    </span>
+
+                    <div className="mira-bezel-nav" aria-label={isEn ? 'Cycle themes' : 'Themes durchschalten'}>
+                      <button
+                        type="button"
+                        className="mira-bezel-step"
+                        onClick={() => stepTheme(-1)}
+                        aria-label={isEn ? 'Previous theme' : 'Vorheriges Theme'}
+                      >
+                        <ChevronLeft size={14} strokeWidth={2.2} aria-hidden="true" />
+                      </button>
+                      <span className="mira-bezel-counter">
+                        {String(activeThemeIndex + 1).padStart(2, '0')}/
+                        {String(MIRALITE_THEMES.length).padStart(2, '0')}
+                      </span>
+                      <button
+                        type="button"
+                        className="mira-bezel-step"
+                        onClick={() => stepTheme(1)}
+                        aria-label={isEn ? 'Next theme' : 'Nächstes Theme'}
+                      >
+                        <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mira-screen-viewport">
+                  <img
+                    key={activeTheme.id}
+                    src={`${assetBase}${activeTheme.imagePath}`}
+                    alt={
+                      isEn
+                        ? `MiraLite display preview in ${activeTheme.nameEn} theme`
+                        : `MiraLite Display-Vorschau im Theme ${activeTheme.nameDe}`
+                    }
+                    width={1280}
+                    height={480}
+                    className="mira-screen-img"
+                  />
+                  <div className="mira-screen-glare" aria-hidden="true" />
+                  <div className="mira-screen-scan" key={`scan-${activeTheme.id}`} aria-hidden="true" />
+                </div>
               </div>
             </div>
 
-            <div className="mira-theme-controls glass-panel">
+            <div
+              className="mira-theme-controls glass-panel mira-spot-card"
+              onPointerMove={handleCardPointerMove}
+            >
               <div className="mira-theme-head">
                 <div className="mira-theme-label">
                   <Palette size={15} strokeWidth={2} aria-hidden="true" />
@@ -199,7 +350,7 @@ export function MiraLiteProductPage() {
                   className="mira-skill-link"
                 >
                   <span>miralite-theme-creator Skill</span>
-                  <ArrowUpRight size={13} strokeWidth={2.1} aria-hidden="true" />
+                  <ArrowUpRight size={13} strokeWidth={2.1} className="mira-icon-arrow" aria-hidden="true" />
                 </a>
               </div>
 
@@ -208,15 +359,15 @@ export function MiraLiteProductPage() {
                 role="group"
                 aria-label={isEn ? 'Select MiraLite display theme' : 'MiraLite Display-Theme wählen'}
               >
-                {MIRALITE_THEMES.map((theme) => {
-                  const isActive = theme.id === activeTheme.id;
+                {MIRALITE_THEMES.map((theme, idx) => {
+                  const isActive = idx === activeThemeIndex;
                   return (
                     <button
                       key={theme.id}
                       type="button"
                       className={`mira-theme-pill${isActive ? ' is-active' : ''}`}
                       aria-pressed={isActive}
-                      onClick={() => setActiveThemeId(theme.id)}
+                      onClick={() => setActiveThemeIndex(idx)}
                     >
                       <span
                         className="mira-theme-swatch"
@@ -229,7 +380,7 @@ export function MiraLiteProductPage() {
                 })}
               </div>
 
-              <p className="mira-theme-desc">
+              <p className="mira-theme-desc" key={`desc-${activeTheme.id}`}>
                 <strong>{isEn ? activeTheme.nameEn : activeTheme.nameDe}:</strong>{' '}
                 {isEn ? activeTheme.descEn : activeTheme.descDe}
               </p>
@@ -237,6 +388,12 @@ export function MiraLiteProductPage() {
           </div>
         </div>
       </section>
+
+      <div
+        className="mira-section-seam"
+        data-visible={comparisonReveal.visible || undefined}
+        aria-hidden="true"
+      />
 
       {/* Section 1: Factual Comparison */}
       <section
@@ -261,7 +418,13 @@ export function MiraLiteProductPage() {
             </p>
           </div>
 
-          <div className="mira-compare-card glass-panel">
+          <div
+            ref={compareCardReveal.ref}
+            className="mira-compare-card glass-panel mira-spot-card mira-stagger-group"
+            data-reveal-ready={compareCardReveal.ready || undefined}
+            data-visible={compareCardReveal.visible || undefined}
+            onPointerMove={handleCardPointerMove}
+          >
             <div className="mira-compare-table-wrap">
               <table className="mira-compare-table">
                 <thead>
@@ -274,8 +437,12 @@ export function MiraLiteProductPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {MIRALITE_COMPARISON.map((row) => (
-                    <tr key={row.metricEn}>
+                  {MIRALITE_COMPARISON.map((row, idx) => (
+                    <tr
+                      key={row.metricEn}
+                      className="mira-stagger-item"
+                      style={{ '--stagger-i': idx } as CSSProperties}
+                    >
                       <th scope="row">{isEn ? row.metricEn : row.metricDe}</th>
                       <td className="mira-cell-old">
                         {isEn ? row.originalEn : row.originalDe}
@@ -292,6 +459,12 @@ export function MiraLiteProductPage() {
           </div>
         </div>
       </section>
+
+      <div
+        className="mira-section-seam"
+        data-visible={displaysReveal.visible || undefined}
+        aria-hidden="true"
+      />
 
       {/* Section 2: Multi-Display Architecture & Desktop Workflow */}
       <section
@@ -316,8 +489,17 @@ export function MiraLiteProductPage() {
             </p>
           </div>
 
-          <div className="mira-arch-grid">
-            <div className="mira-displays-panel glass-panel">
+          <div
+            ref={archGridReveal.ref}
+            className="mira-arch-grid mira-stagger-group"
+            data-reveal-ready={archGridReveal.ready || undefined}
+            data-visible={archGridReveal.visible || undefined}
+          >
+            <div
+              className="mira-displays-panel glass-panel mira-spot-card mira-stagger-item"
+              style={{ '--stagger-i': 0 } as CSSProperties}
+              onPointerMove={handleCardPointerMove}
+            >
               <div className="mira-panel-title-row">
                 <Monitor size={18} strokeWidth={2} aria-hidden="true" />
                 <h3 className="display-heading mira-h3">
@@ -342,7 +524,11 @@ export function MiraLiteProductPage() {
               </ul>
             </div>
 
-            <div className="mira-workflow-panel glass-panel">
+            <div
+              className="mira-workflow-panel glass-panel mira-spot-card mira-stagger-item"
+              style={{ '--stagger-i': 1 } as CSSProperties}
+              onPointerMove={handleCardPointerMove}
+            >
               <div className="mira-panel-title-row">
                 <SlidersHorizontal size={18} strokeWidth={2} aria-hidden="true" />
                 <h3 className="display-heading mira-h3">
@@ -387,7 +573,7 @@ export function MiraLiteProductPage() {
                     className="mira-inline-link"
                   >
                     PROTOCOL.md
-                    <ArrowUpRight size={13} aria-hidden="true" />
+                    <ArrowUpRight size={13} className="mira-icon-arrow" aria-hidden="true" />
                   </a>
                 </li>
               </ul>
@@ -410,6 +596,12 @@ export function MiraLiteProductPage() {
           </div>
         </div>
       </section>
+
+      <div
+        className="mira-section-seam"
+        data-visible={widgetsReveal.visible || undefined}
+        aria-hidden="true"
+      />
 
       {/* Section 3: Interactive Widgets & Plugin Registry */}
       <section
@@ -434,13 +626,18 @@ export function MiraLiteProductPage() {
             </p>
           </div>
 
-          <div className="mira-widgets-split">
+          <div
+            ref={widgetsSplitReveal.ref}
+            className="mira-widgets-split mira-stagger-group"
+            data-reveal-ready={widgetsSplitReveal.ready || undefined}
+            data-visible={widgetsSplitReveal.visible || undefined}
+          >
             <div
               className="mira-widget-list"
               role="tablist"
               aria-label={isEn ? 'Widget previews' : 'Widget-Vorschauen'}
             >
-              {MIRALITE_WIDGETS.map((widget) => {
+              {MIRALITE_WIDGETS.map((widget, idx) => {
                 const isSelected = widget.id === activeWidget.id;
                 return (
                   <button
@@ -448,7 +645,8 @@ export function MiraLiteProductPage() {
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
-                    className={`mira-widget-tab${isSelected ? ' is-selected' : ''}`}
+                    className={`mira-widget-tab mira-stagger-item${isSelected ? ' is-selected' : ''}`}
+                    style={{ '--stagger-i': idx } as CSSProperties}
                     onClick={() => setActiveWidgetId(widget.id)}
                   >
                     <div className="mira-widget-tab-top">
@@ -459,9 +657,7 @@ export function MiraLiteProductPage() {
                         className={`mira-widget-kind${widget.optional ? ' is-optional' : ''}`}
                       >
                         {widget.optional
-                          ? isEn
-                            ? 'Optional'
-                            : 'Optional'
+                          ? 'Optional'
                           : isEn
                             ? 'Core'
                             : 'Basis'}
@@ -475,19 +671,27 @@ export function MiraLiteProductPage() {
               })}
             </div>
 
-            <div className="mira-widget-stage glass-panel" role="tabpanel">
+            <div
+              className="mira-widget-stage glass-panel mira-spot-card mira-stagger-item"
+              style={{ '--stagger-i': 2 } as CSSProperties}
+              role="tabpanel"
+              onPointerMove={handleCardPointerMove}
+            >
               <div className="mira-widget-frame">
-                <img
-                  key={activeWidget.id}
-                  src={`${assetBase}${activeWidget.imagePath}`}
-                  alt={isEn ? activeWidget.captionEn : activeWidget.captionDe}
-                  width={1280}
-                  height={480}
-                  className="mira-widget-img"
-                />
+                <div className="mira-widget-screen-wrap">
+                  <img
+                    key={activeWidget.id}
+                    src={`${assetBase}${activeWidget.imagePath}`}
+                    alt={isEn ? activeWidget.captionEn : activeWidget.captionDe}
+                    width={1280}
+                    height={480}
+                    className="mira-widget-img"
+                  />
+                  <div className="mira-screen-scan" key={`wscan-${activeWidget.id}`} aria-hidden="true" />
+                </div>
               </div>
 
-              <div className="mira-widget-meta">
+              <div className="mira-widget-meta" key={`wmeta-${activeWidget.id}`}>
                 <div className="mira-widget-meta-head">
                   <h3 className="display-heading mira-h3">
                     {isEn ? activeWidget.nameEn : activeWidget.nameDe}
@@ -514,6 +718,12 @@ export function MiraLiteProductPage() {
         </div>
       </section>
 
+      <div
+        className="mira-section-seam"
+        data-visible={quickstartReveal.visible || undefined}
+        aria-hidden="true"
+      />
+
       {/* Section 4: Quick Start & CLI */}
       <section
         id="quickstart"
@@ -537,8 +747,17 @@ export function MiraLiteProductPage() {
             </p>
           </div>
 
-          <div className="mira-quickstart-grid">
-            <div className="mira-terminal-card glass-panel">
+          <div
+            ref={quickstartGridReveal.ref}
+            className="mira-quickstart-grid mira-stagger-group"
+            data-reveal-ready={quickstartGridReveal.ready || undefined}
+            data-visible={quickstartGridReveal.visible || undefined}
+          >
+            <div
+              className="mira-terminal-card glass-panel mira-spot-card mira-stagger-item"
+              style={{ '--stagger-i': 0 } as CSSProperties}
+              onPointerMove={handleCardPointerMove}
+            >
               <div className="mira-terminal-bar">
                 <div
                   className="mira-os-tabs"
@@ -565,7 +784,7 @@ export function MiraLiteProductPage() {
 
                 <button
                   type="button"
-                  className="mira-copy-btn"
+                  className={`mira-copy-btn${copied ? ' is-copied' : ''}`}
                   onClick={handleCopyCode}
                 >
                   {copied ? (
@@ -582,12 +801,16 @@ export function MiraLiteProductPage() {
                 </button>
               </div>
 
-              <pre className="mira-code-block">
+              <pre className="mira-code-block" key={activeOs}>
                 <code>{quickstartCode}</code>
               </pre>
             </div>
 
-            <div className="mira-flags-card glass-panel">
+            <div
+              className="mira-flags-card glass-panel mira-spot-card mira-stagger-item"
+              style={{ '--stagger-i': 1 } as CSSProperties}
+              onPointerMove={handleCardPointerMove}
+            >
               <h3 className="display-heading mira-h3">
                 {isEn ? 'CLI DIAGNOSTICS' : 'CLI-DIAGNOSE & FLAGS'}
               </h3>
@@ -603,7 +826,10 @@ export function MiraLiteProductPage() {
           </div>
 
           {/* Bottom Navigation Strip */}
-          <div className="mira-bottom-strip glass-panel">
+          <div
+            className="mira-bottom-strip glass-panel mira-spot-card"
+            onPointerMove={handleCardPointerMove}
+          >
             <a href={devHref} className="mira-back-link">
               <ArrowLeft size={15} strokeWidth={2.1} aria-hidden="true" />
               <span>{isEn ? 'All projects on dev.ryzone.de' : 'Alle Projekte auf dev.ryzone.de'}</span>
@@ -618,7 +844,7 @@ export function MiraLiteProductPage() {
               >
                 <GitHubGlyph size={15} />
                 <span>julian-schulte/MiraLite</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <ArrowUpRight size={14} className="mira-icon-arrow" aria-hidden="true" />
               </a>
               <a
                 href={MIRALITE_LINKS.pluginsRepo}
@@ -627,7 +853,7 @@ export function MiraLiteProductPage() {
                 className="mira-inline-link"
               >
                 <span>MiraLite-Plugins</span>
-                <ArrowUpRight size={14} aria-hidden="true" />
+                <ArrowUpRight size={14} className="mira-icon-arrow" aria-hidden="true" />
               </a>
             </div>
           </div>

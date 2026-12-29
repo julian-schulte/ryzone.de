@@ -1,5 +1,7 @@
 /* ==========================================================================
    MiraLite Product Page (dev.ryzone.de/miralite/)
+   High-craft hardware showcase: scroll progress, subtle parallax, specular
+   cursor interactions, dynamic screen reveals & tactile micro-interactions.
    ========================================================================== */
 
 .mira-page {
@@ -7,6 +9,143 @@
   z-index: 1;
   overflow-x: clip;
   --mira-theme-accent: var(--ry-green);
+  --mira-read-progress: 0;
+  --mira-parallax-bg: 0px;
+  --mira-bezel-parallax: 0px;
+}
+
+/* --- Subtle Scroll Progress Hairline --- */
+.mira-progress-track {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 45;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mira-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(var(--mira-read-progress));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--mira-theme-accent) 45%, transparent),
+    var(--mira-theme-accent)
+  );
+  box-shadow: 0 0 12px color-mix(in srgb, var(--mira-theme-accent) 65%, transparent);
+  transition: background-color 320ms var(--ease-expo);
+  will-change: transform;
+}
+
+/* --- Smooth Hero Entrance Choreography --- */
+.mira-enter {
+  animation: miraHeroEnter 680ms var(--ease-expo) backwards;
+  animation-delay: calc(var(--enter-i, 0) * 90ms);
+}
+
+@keyframes miraHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+/* --- Flowing Section Transition Seams --- */
+.mira-section-seam {
+  position: relative;
+  height: 1px;
+  width: min(100% - clamp(2rem, 6vw, 5rem), var(--container-max));
+  margin: clamp(1.25rem, 2.5vw, 2rem) auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 20%,
+    color-mix(in srgb, var(--mira-theme-accent) 36%, rgba(255, 255, 255, 0.14)) 50%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent 100%
+  );
+  transform: scaleX(0.35);
+  opacity: 0.3;
+  transition:
+    transform 900ms var(--ease-expo),
+    opacity 700ms var(--ease-expo);
+}
+
+.mira-section-seam[data-visible='true'] {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* --- Progressive Scroll Stagger Group --- */
+.mira-stagger-group[data-reveal-ready='true'] .mira-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+}
+
+.mira-stagger-group .mira-stagger-item {
+  transition:
+    opacity 580ms var(--ease-expo) calc(var(--stagger-i, 0) * 65ms),
+    transform 640ms var(--ease-expo) calc(var(--stagger-i, 0) * 65ms),
+    border-color var(--dur-fast) var(--ease-expo),
+    background-color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+.mira-stagger-group[data-visible='true'] .mira-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* --- Cursor-Reactive Glass Specular Spotlight --- */
+.mira-spot-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.mira-spot-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--cx, 50%) var(--cy, 50%),
+    color-mix(in srgb, var(--mira-theme-accent) 11%, transparent),
+    transparent 68%
+  );
+  transition: opacity 320ms var(--ease-expo);
+}
+
+.mira-spot-card:hover::before {
+  opacity: 1;
+}
+
+.mira-spot-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Micro-Interaction Arrow Nudge --- */
+.mira-icon-arrow {
+  transition: transform var(--dur-fast) var(--ease-expo);
+}
+
+a:hover > .mira-icon-arrow,
+button:hover > .mira-icon-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* --- Hero & Hardware Display Stage --- */
@@ -14,7 +153,15 @@
   position: relative;
   overflow: hidden;
   padding-top: calc(var(--header-height) + clamp(1.75rem, 3.6vw, 3rem));
-  padding-bottom: clamp(3.5rem, 6vw, 5.25rem);
+  padding-bottom: clamp(3rem, 5.5vw, 4.75rem);
+}
+
+.mira-hero-parallax-layer {
+  position: absolute;
+  inset: -60px 0 0 0;
+  pointer-events: none;
+  transform: translate3d(0, var(--mira-parallax-bg), 0);
+  will-change: transform;
 }
 
 .mira-hero-inner {
@@ -47,7 +194,7 @@
 
 .mira-back-link:hover {
   color: var(--ry-green);
-  transform: translateX(-2px);
+  transform: translateX(-3px);
 }
 
 .mira-spec-strip {
@@ -111,6 +258,16 @@
     box-shadow var(--dur-mid) var(--ease-expo);
 }
 
+.mira-btn-primary:active,
+.mira-btn-secondary:active,
+.mira-btn-ghost:active,
+.mira-theme-pill:active,
+.mira-bezel-step:active,
+.mira-copy-btn:active,
+.mira-os-tab:active {
+  transform: scale(0.97);
+}
+
 .mira-btn-primary {
   background: var(--ry-green);
   color: var(--ry-ink-on-green);
@@ -120,7 +277,7 @@
 
 .mira-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 34px -8px rgba(0, 254, 0, 0.72);
+  box-shadow: 0 16px 36px -8px rgba(0, 254, 0, 0.72);
 }
 
 .mira-btn-secondary {
@@ -147,7 +304,7 @@
   border-color: rgba(255, 255, 255, 0.24);
 }
 
-/* --- Hardware Desk Display Bezel --- */
+/* --- Hardware Desk Display Bezel (3D Micro-Tilt + Parallax + Specular Sheen) --- */
 .mira-stage-wrap {
   display: flex;
   flex-direction: column;
@@ -156,31 +313,77 @@
   min-width: 0;
 }
 
+.mira-bezel-scene {
+  perspective: 1400px;
+  transform: translate3d(0, var(--mira-bezel-parallax), 0);
+  will-change: transform;
+}
+
 .mira-bezel {
   position: relative;
   min-width: 0;
+  overflow: hidden;
   padding: clamp(0.65rem, 1.35vw, 1.15rem);
   border-radius: 20px;
-  background: linear-gradient(165deg, #1b1e1b 0%, #0d0f0d 55%, #070807 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(165deg, #1d211d 0%, #0d0f0d 55%, #070807 100%);
+  border: 1px solid color-mix(in srgb, var(--mira-theme-accent) 22%, rgba(255, 255, 255, 0.12));
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
   box-shadow:
-    0 34px 72px -24px rgba(0, 0, 0, 0.88),
-    0 12px 34px -18px color-mix(in srgb, var(--mira-theme-accent) 32%, transparent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.8);
-  transition: box-shadow 420ms var(--ease-expo);
+    0 34px 72px -24px rgba(0, 0, 0, 0.9),
+    0 14px 38px -18px color-mix(in srgb, var(--mira-theme-accent) 34%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.82);
+  transition:
+    transform 420ms var(--ease-expo),
+    box-shadow 420ms var(--ease-expo),
+    border-color 420ms var(--ease-expo);
+}
+
+.mira-bezel[data-hovering='true'] {
+  transition:
+    transform 120ms ease-out,
+    box-shadow 420ms var(--ease-expo),
+    border-color 420ms var(--ease-expo);
+}
+
+.mira-bezel-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.085),
+    transparent 62%
+  );
+  transition: opacity 280ms var(--ease-expo);
+}
+
+.mira-bezel[data-hovering='true'] .mira-bezel-sheen {
+  opacity: 1;
 }
 
 .mira-bezel-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0 0.35rem 0.6rem;
+  flex-wrap: wrap;
+  padding: 0 0.35rem 0.65rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--ry-ink-muted);
+}
+
+.mira-bezel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
 }
 
 .mira-bezel-status {
@@ -202,8 +405,48 @@
     box-shadow 280ms var(--ease-expo);
 }
 
+.mira-bezel-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mira-bezel-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--ry-ink-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
+}
+
+.mira-bezel-step:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--ry-ink-primary);
+}
+
+.mira-bezel-counter {
+  font-size: 0.66rem;
+  color: var(--ry-ink-muted);
+  padding: 0 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .mira-screen-viewport {
   position: relative;
+  z-index: 1;
   width: 100%;
   aspect-ratio: 1280 / 480;
   border-radius: 10px;
@@ -218,7 +461,7 @@
   aspect-ratio: 1280 / 480;
   object-fit: cover;
   display: block;
-  animation: miraScreenSwap 320ms var(--ease-expo);
+  animation: miraScreenSwap 380ms var(--ease-expo);
 }
 
 .mira-screen-glare {
@@ -233,14 +476,41 @@
   );
 }
 
+.mira-screen-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, var(--mira-theme-accent) 18%, transparent) 48%,
+    transparent 100%
+  );
+  transform: translateY(-100%);
+  animation: miraScanSweep 520ms var(--ease-expo) forwards;
+}
+
 @keyframes miraScreenSwap {
   from {
-    opacity: 0.32;
-    transform: scale(0.996);
+    opacity: 0.35;
+    transform: scale(0.992);
+    filter: brightness(1.12);
   }
   to {
     opacity: 1;
     transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+@keyframes miraScanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
   }
 }
 
@@ -249,6 +519,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+  min-width: 0;
   padding: clamp(1rem, 2vw, 1.35rem);
 }
 
@@ -285,7 +556,7 @@
 }
 
 .mira-skill-link:hover {
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .mira-theme-pills {
@@ -311,19 +582,21 @@
     background-color var(--dur-fast) var(--ease-expo),
     border-color var(--dur-fast) var(--ease-expo),
     color var(--dur-fast) var(--ease-expo),
+    box-shadow var(--dur-fast) var(--ease-expo),
     transform var(--dur-fast) var(--ease-expo);
 }
 
 .mira-theme-pill:hover {
-  border-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.26);
   color: var(--ry-ink-primary);
-  transform: translateY(-1px);
+  transform: translateY(-1.5px);
 }
 
 .mira-theme-pill.is-active {
-  background: rgba(0, 254, 0, 0.1);
+  background: color-mix(in srgb, var(--mira-theme-accent) 13%, rgba(16, 18, 16, 0.7));
   border-color: var(--mira-theme-accent);
   color: var(--ry-ink-primary);
+  box-shadow: 0 6px 20px -10px color-mix(in srgb, var(--mira-theme-accent) 65%, transparent);
 }
 
 .mira-theme-swatch {
@@ -340,15 +613,27 @@
   line-height: 1.58;
   color: var(--ry-ink-secondary);
   max-width: 78ch;
+  animation: miraCopyFade 260ms var(--ease-expo);
 }
 
 .mira-theme-desc strong {
   color: var(--ry-ink-primary);
 }
 
+@keyframes miraCopyFade {
+  from {
+    opacity: 0.25;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* --- Shared Content Sections --- */
 .mira-section {
-  padding-top: clamp(3.25rem, 6vw, 5.25rem);
+  padding-top: clamp(3rem, 5.5vw, 4.75rem);
   padding-bottom: clamp(1rem, 2.2vw, 2rem);
 }
 
@@ -404,6 +689,14 @@
   padding: 1.05rem 1.25rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   vertical-align: middle;
+}
+
+.mira-compare-table tbody tr {
+  transition: background-color var(--dur-fast) var(--ease-expo);
+}
+
+.mira-compare-table tbody tr:hover {
+  background: rgba(0, 254, 0, 0.035);
 }
 
 .mira-compare-table thead th {
@@ -468,6 +761,14 @@
   gap: 1.2rem;
   min-width: 0;
   padding: clamp(1.3rem, 2.4vw, 1.85rem);
+  transition:
+    border-color var(--dur-mid) var(--ease-expo),
+    box-shadow var(--dur-mid) var(--ease-expo);
+}
+
+.mira-displays-panel:hover,
+.mira-workflow-panel:hover {
+  border-color: rgba(0, 254, 0, 0.28);
 }
 
 .mira-panel-title-row {
@@ -495,6 +796,11 @@
   display: flex;
   flex-direction: column;
   gap: 0.42rem;
+  transition: transform var(--dur-fast) var(--ease-expo);
+}
+
+.mira-spec-item:hover {
+  transform: translateX(3px);
 }
 
 .mira-spec-item:first-child {
@@ -561,7 +867,7 @@
 }
 
 .mira-inline-link:hover {
-  opacity: 0.82;
+  opacity: 0.85;
   text-decoration: underline;
 }
 
@@ -584,6 +890,14 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.74rem;
   color: var(--ry-ink-secondary);
+  transition:
+    border-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo);
+}
+
+.mira-stack-chip:hover {
+  border-color: rgba(0, 254, 0, 0.35);
+  color: var(--ry-ink-primary);
 }
 
 .mira-stack-chip svg {
@@ -622,20 +936,18 @@
   background: rgba(20, 22, 20, 0.62);
   text-align: left;
   cursor: pointer;
-  transition:
-    background-color var(--dur-fast) var(--ease-expo),
-    border-color var(--dur-fast) var(--ease-expo),
-    transform var(--dur-fast) var(--ease-expo);
 }
 
 .mira-widget-tab:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(28, 31, 28, 0.76);
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(28, 31, 28, 0.8);
+  transform: translateX(3px);
 }
 
 .mira-widget-tab.is-selected {
   border-color: var(--ry-green);
-  background: rgba(0, 254, 0, 0.08);
+  background: rgba(0, 254, 0, 0.09);
+  box-shadow: 0 10px 26px -16px rgba(0, 254, 0, 0.45);
 }
 
 .mira-widget-tab-top {
@@ -685,6 +997,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.mira-widget-screen-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
 .mira-widget-img {
   width: 100%;
   height: auto;
@@ -693,7 +1011,7 @@
   display: block;
   border-radius: 8px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  animation: miraScreenSwap 300ms var(--ease-expo);
+  animation: miraScreenSwap 340ms var(--ease-expo);
 }
 
 .mira-widget-meta {
@@ -701,6 +1019,7 @@
   flex-direction: column;
   gap: 0.85rem;
   padding: clamp(1.2rem, 2.2vw, 1.65rem);
+  animation: miraCopyFade 260ms var(--ease-expo);
 }
 
 .mira-widget-meta-head {
@@ -790,7 +1109,8 @@
   transition:
     color var(--dur-fast) var(--ease-expo),
     background-color var(--dur-fast) var(--ease-expo),
-    border-color var(--dur-fast) var(--ease-expo);
+    border-color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
 }
 
 .mira-os-tab:hover {
@@ -818,12 +1138,20 @@
   cursor: pointer;
   transition:
     border-color var(--dur-fast) var(--ease-expo),
-    background-color var(--dur-fast) var(--ease-expo);
+    background-color var(--dur-fast) var(--ease-expo),
+    color var(--dur-fast) var(--ease-expo),
+    transform var(--dur-fast) var(--ease-expo);
 }
 
 .mira-copy-btn:hover {
   border-color: var(--ry-green);
   background: rgba(0, 254, 0, 0.1);
+}
+
+.mira-copy-btn.is-copied {
+  border-color: var(--ry-green);
+  background: rgba(0, 254, 0, 0.18);
+  color: var(--ry-green);
 }
 
 .mira-code-block {
@@ -836,6 +1164,7 @@
   color: var(--ry-ink-primary);
   background: rgba(8, 10, 8, 0.86);
   flex: 1;
+  animation: miraCopyFade 240ms var(--ease-expo);
 }
 
 .mira-flags-card {
@@ -920,8 +1249,29 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mira-enter,
   .mira-screen-img,
-  .mira-widget-img {
+  .mira-widget-img,
+  .mira-screen-scan,
+  .mira-theme-desc,
+  .mira-widget-meta,
+  .mira-code-block {
     animation: none;
+  }
+
+  .mira-hero-parallax-layer,
+  .mira-bezel-scene,
+  .mira-bezel {
+    transform: none !important;
+  }
+
+  .mira-section-seam {
+    transform: none;
+    opacity: 1;
+  }
+
+  .mira-stagger-group[data-reveal-ready='true'] .mira-stagger-item {
+    opacity: 1;
+    transform: none;
   }
 }

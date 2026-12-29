@@ -2,6 +2,12 @@
    RYZONE Global Base, Tech-Noir Backdrop & Utility Surfaces
    ========================================================================== */
 
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 *,
 *::before,
 *::after {
