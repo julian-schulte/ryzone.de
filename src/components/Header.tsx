@@ -57,7 +57,21 @@ export function Header({ activeZone = null, activeProduct = null }: HeaderProps)
           accent: true,
         },
       ]
-    : activeZone
+    : activeProduct === 'crimsontree'
+      ? [
+          { href: devHref, label: 'dev.ryzone.de' },
+          { href: '#features', label: 'Features' },
+          { href: '#comparison', label: 'Blood vs. Rust' },
+          { href: '#architecture', label: activeLang === 'en' ? 'Architecture' : 'Architektur' },
+          { href: '#download', label: 'Download' },
+          {
+            href: 'https://github.com/julian-schulte/crimson-tree',
+            label: 'GitHub',
+            external: true,
+            accent: true,
+          },
+        ]
+      : activeZone
       ? activeZone.slug === 'dev'
         ? [
             { href: hubHref, label: t('hub', 'Hub') },

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="CrimsonTree Logo">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171615"/>
+      <stop offset="100%" stop-color="#090909"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="50%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#DC1F3A" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#DC1F3A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dropGrad" x1="0.2" y1="0.08" x2="0.82" y2="0.96">
+      <stop offset="0%" stop-color="#EE2D4A"/>
+      <stop offset="48%" stop-color="#DC1F3A"/>
+      <stop offset="100%" stop-color="#960E24"/>
+    </linearGradient>
+    <clipPath id="dropClip">
+      <path d="M 256 68 C 256 68 386 218 386 312 A 130 130 0 1 1 126 312 C 126 218 256 68 256 68 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Editorial Ink Badge -->
+  <rect x="20" y="20" width="472" height="472" rx="84" fill="url(#bgGrad)"/>
+  <rect x="20" y="20" width="472" height="472" rx="84" fill="url(#crimsonGlow)"/>
+  <rect x="23" y="23" width="466" height="466" rx="81" fill="none" stroke="#302D2A" stroke-width="6"/>
+
+  <!-- Sculptural Blood Drop Silhouette -->
+  <path d="M 256 68 C 256 68 386 218 386 312 A 130 130 0 1 1 126 312 C 126 218 256 68 256 68 Z" fill="url(#dropGrad)"/>
+
+  <!-- Carved Obsidian Branching Tree (Cleanly Clipped to Drop Silhouette) -->
+  <g clip-path="url(#dropClip)" stroke="#0A0A0A" stroke-linecap="round" stroke-linejoin="round" fill="#0A0A0A">
+    <line x1="256" y1="452" x2="256" y2="196" stroke-width="24"/>
+    <line x1="256" y1="354" x2="188" y2="290" stroke-width="18"/>
+    <line x1="256" y1="354" x2="324" y2="290" stroke-width="18"/>
+    <line x1="256" y1="278" x2="210" y2="234" stroke-width="15"/>
+    <line x1="256" y1="278" x2="302" y2="234" stroke-width="15"/>
+    <circle cx="256" cy="192" r="14" stroke="none"/>
+    <circle cx="186" cy="288" r="12.5" stroke="none"/>
+    <circle cx="326" cy="288" r="12.5" stroke="none"/>
+    <circle cx="208" cy="232" r="10.5" stroke="none"/>
+    <circle cx="304" cy="232" r="10.5" stroke="none"/>
+  </g>
+</svg>

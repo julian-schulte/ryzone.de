@@ -8,7 +8,7 @@ export interface TechLabel {
   color?: string;
 }
 
-export type ProjectPreviewKind = 'miralite' | 'agytmpl' | 'bambu-calc';
+export type ProjectPreviewKind = 'crimsontree' | 'miralite' | 'agytmpl' | 'bambu-calc';
 
 export interface DevPinnedProject {
   id: string;
@@ -33,6 +33,31 @@ export interface DevPinnedProject {
 export const GITHUB_PROFILE_URL = 'https://github.com/julian-schulte';
 
 export const DEV_PINNED_PROJECTS: DevPinnedProject[] = [
+  {
+    id: 'crimsontree',
+    repoName: 'crimson-tree',
+    repoPath: 'julian-schulte/crimson-tree',
+    repoUrl: 'https://github.com/julian-schulte/crimson-tree',
+    productSlug: 'crimsontree',
+    featured: true,
+    badgeDe: 'Neu · v0.2.0 Produktseite',
+    badgeEn: 'New · v0.2.0 Product Page',
+    title: 'CRIMSONTREE',
+    descriptionDe:
+      'Nativer Windows-Speicherplatz-Analyzer in Blood (v0.0.28) mit Direct3D 12 + DirectWrite GPU-UI — als ~3,6 MB Binary ohne Electron oder Telemetrie. Mit echter Win32-Belegung, interaktiver Speicherkarte (Treemap), Simple/Advanced Mode und Streaming-SHA-256-Duplikatsuche.',
+    descriptionEn:
+      'Native Windows disk space analyzer written in Blood (v0.0.28) with a Direct3D 12 + DirectWrite GPU UI — a ~3.6 MB standalone binary with zero Electron or telemetry. Ships with true Win32 allocation, interactive treemap, Simple/Advanced modes, and streaming SHA-256 duplicate search.',
+    previewKind: 'crimsontree',
+    previewImage: 'media/crimsontree/app-overview.png',
+    labels: [
+      { name: 'Blood', kind: 'language', color: '#DC1F3A' },
+      { name: 'Direct3D 12', kind: 'stack' },
+      { name: 'Win32 C-FFI', kind: 'tool' },
+      { name: 'Windows x64', kind: 'tool' },
+      { name: 'SHA-256 Streaming', kind: 'stack' },
+      { name: 'MIT License', kind: 'stack' },
+    ],
+  },
   {
     id: 'miralite',
     repoName: 'MiraLite',

@@ -1,8 +1,11 @@
 import { ZONES, type ZoneItem } from '../data/zones';
 
-export type DevProductSlug = 'miralite';
+export type DevProductSlug = 'miralite' | 'crimsontree';
 
-const KNOWN_DEV_PRODUCTS: ReadonlySet<string> = new Set<DevProductSlug>(['miralite']);
+const KNOWN_DEV_PRODUCTS: ReadonlySet<string> = new Set<DevProductSlug>([
+  'miralite',
+  'crimsontree',
+]);
 
 export function isStagingHost(): boolean {
   if (typeof window === 'undefined') return false;

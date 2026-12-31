@@ -78,6 +78,58 @@
   }
 }
 
+/* --- Preview Scene 0a: CrimsonTree Native Window Preview --- */
+.dev-scene-crimsontree {
+  justify-content: center;
+  align-items: center;
+  padding: clamp(0.85rem, 1.8vw, 1.35rem);
+  background: radial-gradient(
+    80% 90% at 50% 45%,
+    rgba(220, 31, 58, 0.14) 0%,
+    rgba(10, 10, 11, 0.97) 72%
+  );
+}
+
+.ct-card-window {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0.55rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, #1d1618 0%, #0b090a 100%);
+  border: 1px solid rgba(220, 31, 58, 0.34);
+  box-shadow:
+    0 20px 42px -18px rgba(0, 0, 0, 0.88),
+    0 6px 22px -10px rgba(220, 31, 58, 0.32);
+}
+
+.ct-card-window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.25rem 0.4rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  color: var(--ry-ink-muted);
+}
+
+.ct-card-lang-tag {
+  color: #ff5c72;
+  font-weight: 700;
+}
+
+.ct-card-screen {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1360 / 840;
+  object-fit: cover;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 /* --- Preview Scene 0: MiraLite Real Hardware Bezel Preview --- */
 .dev-scene-miralite {
   justify-content: center;

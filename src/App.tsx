@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ContactSection } from './components/ContactSection';
+import { CrimsonTreeProductPage } from './components/CrimsonTreeProductPage';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -40,6 +41,10 @@ export function App() {
       document.title = 'MiraLite | dev.ryzone.de | RYZONE';
       return;
     }
+    if (activeDevProduct === 'crimsontree') {
+      document.title = 'CrimsonTree | dev.ryzone.de | RYZONE';
+      return;
+    }
     if (!activeZone) return;
     document.title = `${activeZone.host} | RYZONE | ${activeZone.title}`;
   }, [activeZone, activeDevProduct]);
@@ -75,6 +80,8 @@ export function App() {
       <main id="main-content">
         {activeDevProduct === 'miralite' ? (
           <MiraLiteProductPage />
+        ) : activeDevProduct === 'crimsontree' ? (
+          <CrimsonTreeProductPage />
         ) : activeZone ? (
           <ZoneLandingPage
             zone={activeZone}

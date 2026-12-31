@@ -65,7 +65,24 @@ function ProjectPreviewStage({ project }: { project: DevPinnedProject }) {
         <span className="dev-preview-live-tag">PREVIEW</span>
       </div>
 
-      {project.previewKind === 'miralite' && project.previewImage ? (
+      {project.previewKind === 'crimsontree' && project.previewImage ? (
+        <div className="dev-scene dev-scene-crimsontree">
+          <div className="dev-scene-grid-bg" />
+          <div className="ct-card-window">
+            <div className="ct-card-window-head">
+              <span>CRIMSONTREE v0.2.0 // D3D12 + DIRECTWRITE</span>
+              <span className="ct-card-lang-tag">BLOOD v0.0.28</span>
+            </div>
+            <img
+              src={`${assetBase}${project.previewImage}`}
+              alt=""
+              width={1360}
+              height={840}
+              className="ct-card-screen"
+            />
+          </div>
+        </div>
+      ) : project.previewKind === 'miralite' && project.previewImage ? (
         <div className="dev-scene dev-scene-miralite">
           <div className="dev-scene-grid-bg" />
           <div className="mira-card-bezel">
